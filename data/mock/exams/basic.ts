@@ -307,306 +307,528 @@ export const basicExams: Exam[] = [
     ],
   },
   {
-    id: "basic-chao-hoi-3",
-    topicId: "basic-chao-hoi",
-    levelId: "basic",
-    title: "Hỏi thăm sức khỏe & Lời chúc",
-    description: "Hỏi thăm: 身体好吗, 最近怎么样, 祝你.",
-    questions: [
+    "id": "basic-chao-hoi-3",
+    "topicId": "basic-chao-hoi",
+    "levelId": "basic",
+    "title": "HSK 1–2 chuẩn: Đối đáp, Danh xưng & Năng lực",
+    "description": "Câu hỏi luyện tập chuẩn HSK 1–2 (H20901 & Đề cương khung mới) về giao tiếp, học tập và hỏi thăm.",
+    "questions": [
       {
-        id: "b-ch-3-1",
-        type: "multiple_choice",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["thành_ngữ_chúc_mừng"],
-        prompt: "Đáp lại lời '祝你生日快乐！' (Chúc bạn sinh nhật vui vẻ!), bạn nên nói gì?",
-        options: ["对不起！", "没关系！", "谢谢！", "不客气！"],
-        correctAnswer: "谢谢！",
-        explanation: "Khi nhận được lời chúc tốt đẹp, câu đáp lại phù hợp nhất luôn là '谢谢！' (Cảm ơn).",
-      },
-      {
-        id: "b-ch-3-2",
-        type: "fill_in_blank",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["phó_từ_chỉ_mức_độ"],
-        prompt: "Điền phó từ chỉ mức độ: '我最近___忙。' (Gần đây tôi rất bận.)",
-        options: ["吗", "呢", "个", "很"],
-        correctAnswer: "很",
-        explanation: "Phó từ '很' (hěn - rất) đứng trước hình dung từ (tính từ) như '忙' (bận).",
-      },
-      {
-        id: "b-ch-3-3",
-        type: "word_order",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp thành câu: 'Gần đây bạn khỏe không?'",
-        tiles: ["你", "最近", "身体", "好吗", "？"],
-        correctAnswer: ["你", "最近", "身体", "好吗", "？"],
-        explanation: "Cấu trúc hỏi thăm: Chủ ngữ + trạng từ thời gian (最近) + 身体好吗？ (Sức khỏe tốt không?).",
-        pinyin: "Nǐ zuìjìn shēntǐ hǎo ma?",
-      },
-      {
-        id: "b-ch-3-4",
-        type: "matching",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["lời_đáp_lễ"],
-        prompt: "Ghép câu nói với lời hồi đáp tương ứng:",
-        pairs: [
-          { id: "r1", left: "谢谢你！(Xièxie nǐ!)", right: "不客气！(Bú kèqi!)" },
-          { id: "r2", left: "对不起！(Duìbuqǐ!)", right: "没关系！(Méi guānxi!)" },
-          { id: "r3", left: "再见！(Zàijiàn!)", right: "明天见！(Míngtiān jiàn!)" },
+        "id": "b-ch-3-1",
+        "type": "listen_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h20901",
+          "luyện_nghe"
         ],
-        correctAnswer: { r1: "不客气！(Bú kèqi!)", r2: "没关系！(Méi guānxi!)", r3: "明天见！(Míngtiān jiàn!)" },
-        explanation: "Các cặp thoại giao tiếp phản xạ căn bản trong đời sống hàng ngày.",
+        "prompt": "Nghe (H20901 · Đọc/Nghe) — Hai người nói chuyện về điều gì?",
+        "chineseText": "大家好！我姓王，今天很高兴认识大家。",
+        "pinyin": "Dàjiā hǎo! Wǒ xìng Wáng, jīntiān hěn gāoxìng rènshi dàjiā.",
+        "options": [
+          "Chào hỏi và giới thiệu họ của mình",
+          "Hỏi đường đến ga tàu",
+          "Mua vé xem phim",
+          "Hẹn giờ ăn cơm tối"
+        ],
+        "correctAnswer": "Chào hỏi và giới thiệu họ của mình",
+        "explanation": "大家好 (chào mọi người), 我姓王 (tôi họ Vương), 很高兴认识大家 (rất vui được làm quen với mọi người)."
       },
       {
-        id: "b-ch-3-5",
-        type: "listen_choice",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，选出说话人所说的内容：",
-        chineseText: "今天天气很好。",
-        pinyin: "Jīntiān tiānqì hěn hǎo.",
-        options: ["今天天气很好", "明天天气好", "今天我很高兴", "今天下大雨"],
-        correctAnswer: "今天天气很好",
-        explanation: "今天 (hôm nay), 天气 (thời tiết), 很好 (rất tốt/đẹp).",
+        "id": "b-ch-3-2",
+        "type": "fill_in_blank",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "hsk2_khung_mới",
+          "ngữ_pháp"
+        ],
+        "prompt": "Hoàn thành câu chuẩn HSK 2: \"她______我以前的学生，现在也是医生了。\"",
+        "options": [
+          "是",
+          "有",
+          "在",
+          "去"
+        ],
+        "correctAnswer": "是",
+        "explanation": "是 dùng để nối chủ ngữ và danh từ định danh: 她是我以前的学生 (Cô ấy là học sinh trước đây của tôi)."
       },
       {
-        id: "b-ch-3-6",
-        type: "pinyin_choice",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["phiên_âm"],
-        prompt: "Pinyin của chữ '对不起' (xin lỗi) là gì?",
-        options: ["dùibuqǐ", "duìbuqǐ", "duǐbuqí", "duìbùqí"],
-        correctAnswer: "duìbuqǐ",
-        explanation: "Chữ '不' ở giữa cụm đọc thanh nhẹ: duìbuqǐ.",
+        "id": "b-ch-3-3",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h20901",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H20901: \"A: 喂，请问张老师在吗？ B: 他去北京了，下星期才回来。\" — Thầy Trương đang ở đâu?",
+        "options": [
+          "Đang ở văn phòng",
+          "Đã đi Bắc Kinh rồi",
+          "Đang ở nhà",
+          "Đang dạy trên lớp"
+        ],
+        "correctAnswer": "Đã đi Bắc Kinh rồi",
+        "explanation": "他去北京了，下星期才回来 = Thầy ấy đi Bắc Kinh rồi, tuần sau mới về."
       },
       {
-        id: "b-ch-3-7",
-        type: "short_translate",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["dịch_câu"],
-        prompt: "Dịch câu sau sang tiếng Trung: 'Không có chi!' (đáp lại lời cảm ơn)",
-        correctAnswer: ["不客气", "不客气！", "不用谢"],
-        explanation: "'不客气' (bú kèqi) hoặc '不用谢' (bú yòng xiè) đều có nghĩa là đừng khách sáo / không có gì.",
+        "id": "b-ch-3-4",
+        "type": "matching",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "hsk1_2_khung_mới",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng xưng hô & giao tiếp chuẩn HSK 1–2:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "同学",
+            "right": "Bạn học"
+          },
+          {
+            "id": "p2",
+            "left": "同事",
+            "right": "Đồng nghiệp"
+          },
+          {
+            "id": "p3",
+            "left": "介绍",
+            "right": "Giới thiệu"
+          },
+          {
+            "id": "p4",
+            "left": "欢迎",
+            "right": "Hoan nghênh / Chào đón"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Bạn học",
+          "p2": "Đồng nghiệp",
+          "p3": "Giới thiệu",
+          "p4": "Hoan nghênh / Chào đón"
+        },
+        "explanation": "同学 (tóngxué), 同事 (tóngshì - HSK 2), 介绍 (jièshào), 欢迎 (huānyíng)."
       },
       {
-        id: "b-ch-3-8",
-        type: "listen_word_order",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["luyện_nghe"],
-        chineseText: "我们明天见！",
-        pinyin: "Wǒmen míngtiān jiàn!",
-        prompt: "Nghe và sắp xếp lại các từ vừa nghe:",
-        tiles: ["明天", "见", "我们", "！"],
-        correctAnswer: ["我们", "明天", "见", "！"],
-        explanation: "Cấu trúc hẹn gặp: Thời gian + 见. '明天见' = Ngày mai gặp lại.",
+        "id": "b-ch-3-5",
+        "type": "listen_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h20901",
+          "luyện_nghe"
+        ],
+        "prompt": "Nghe và chọn câu trả lời phù hợp nhất:",
+        "chineseText": "谢谢您帮了我这么多忙！",
+        "pinyin": "Xièxie nín bāng le wǒ zhème duō máng!",
+        "options": [
+          "不客气，这是我应该做的。",
+          "对不起，我不知道。",
+          "没关系，请坐。",
+          "再见，明天见。"
+        ],
+        "correctAnswer": "不客气，这是我应该做的。",
+        "explanation": "Đáp lại lời cảm ơn \"谢谢\" bằng \"不客气\" (Đừng khách sáo)."
       },
       {
-        id: "b-ch-3-9",
-        type: "multiple_choice",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["từ_vựng"],
-        prompt: "Từ '高兴' (gāoxìng) đồng nghĩa với từ nào sau đây?",
-        options: ["难过", "生气", "快乐", "着急"],
-        correctAnswer: "快乐",
-        explanation: "高兴 (vui vẻ/phấn khởi) tương đồng ngữ nghĩa với 快乐 (hạnh phúc/vui sướng).",
+        "id": "b-ch-3-6",
+        "type": "pinyin_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "hsk2_khung_mới",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của từ \"帮助\" (giúp đỡ):",
+        "options": [
+          "bāngzhù",
+          "bǎngzhù",
+          "bāngzhǔ",
+          "bàngzhù"
+        ],
+        "correctAnswer": "bāngzhù",
+        "explanation": "帮 (bāng, thanh 1) + 助 (zhù, thanh 4)."
       },
       {
-        id: "b-ch-3-10",
-        type: "word_order",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp thành câu: 'Anh ấy hôm nay không vui.'",
-        tiles: ["他", "今天", "不", "高兴", "。"],
-        correctAnswer: ["他", "今天", "不", "高兴", "。"],
-        explanation: "Phó từ phủ định '不' đứng trước tính từ '高兴'.",
-        pinyin: "Tā jīntiān bù gāoxìng.",
+        "id": "b-ch-3-7",
+        "type": "short_translate",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "hsk1_khung_mới",
+          "dịch_câu"
+        ],
+        "prompt": "Dịch sang tiếng Trung: \"Tôi rất vui được quen biết bạn.\"",
+        "correctAnswer": [
+          "认识你很高兴",
+          "我认识你很高兴",
+          "认识你我很高兴",
+          "很高兴认识你",
+          "很高兴认识你。"
+        ],
+        "explanation": "Mẫu câu kinh điển HSK 1: 认识你很高兴 / 很高兴认识你 (Hěn gāoxìng rènshi nǐ)."
       },
-    ],
+      {
+        "id": "b-ch-3-8",
+        "type": "listen_word_order",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "hsk2_khung_mới",
+          "xếp_câu"
+        ],
+        "chineseText": "请问，您贵姓？",
+        "pinyin": "Qǐngwèn, nín guìxìng?",
+        "prompt": "Nghe và sắp xếp lại câu hỏi lịch sự:",
+        "tiles": [
+          "贵姓",
+          "请问，",
+          "您",
+          "？"
+        ],
+        "correctAnswer": [
+          "请问，",
+          "您",
+          "贵姓",
+          "？"
+        ],
+        "explanation": "您贵姓 (Nín guìxìng) là cách hỏi họ trang trọng trong tiếng Trung."
+      },
+      {
+        "id": "b-ch-3-9",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "hsk2_khung_mới",
+          "ngữ_pháp"
+        ],
+        "prompt": "Chọn câu hỏi ĐÚNG khi muốn hỏi quê quán của người khác:",
+        "options": [
+          "你是哪国人？",
+          "你是谁国人？",
+          "你去哪国人？",
+          "你有哪国人？"
+        ],
+        "correctAnswer": "你是哪国人？",
+        "explanation": "哪 (nǎ) = nào; 你是哪国人？ = Bạn là người nước nào?"
+      },
+      {
+        "id": "b-ch-3-10",
+        "type": "word_order",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h20901",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp thành câu hoàn chỉnh: \"Chúng tôi đều là đồng nghiệp.\"",
+        "tiles": [
+          "我们",
+          "都是",
+          "同事",
+          "。"
+        ],
+        "correctAnswer": [
+          "我们",
+          "都是",
+          "同事",
+          "。"
+        ],
+        "explanation": "都 (dōu) đứng trước động từ 是: 我们都是同事。",
+        "pinyin": "Wǒmen dōu shì tóngshì."
+      }
+    ]
   },
   {
-    id: "basic-chao-hoi-4",
-    topicId: "basic-chao-hoi",
-    levelId: "basic",
-    title: "Ôn tập tổng hợp: Chào hỏi & Xưng hô",
-    description: "Đề tổng hợp kỹ năng giao tiếp ban đầu, các tình huống đối đáp thường gặp.",
-    questions: [
+    "id": "basic-chao-hoi-4",
+    "topicId": "basic-chao-hoi",
+    "levelId": "basic",
+    "title": "Tổng hợp chuẩn HSK 1–2: Chào hỏi & Giao tiếp",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 1 (H10000) & HSK 2 (H20901) về chào hỏi, giới thiệu và hội thoại cơ bản.",
+    "questions": [
       {
-        id: "b-ch-4-1",
-        type: "word_order",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp câu: 'Đây là bạn của tôi.'",
-        tiles: ["这", "是", "我", "的", "朋友", "。"],
-        correctAnswer: ["这", "是", "我", "的", "朋友", "。"],
-        explanation: "Trợ từ kết cấu '的' (de) biểu thị quan hệ sở hữu: 我的朋友 (bạn của tôi).",
-        pinyin: "Zhè shì wǒ de péngyou.",
-      },
-      {
-        id: "b-ch-4-2",
-        type: "fill_in_blank",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["đại_từ_chỉ_thị"],
-        prompt: "Chọn đại từ chỉ thị nơi chốn: '___ 是学校。' (Kia là trường học.)",
-        options: ["谁", "这", "哪", "那"],
-        correctAnswer: "那",
-        explanation: "'那' (nà) chỉ vị trí xa (kia/đó), phân biệt với '这' (zhè) chỉ vị trí gần (đây/này).",
-      },
-      {
-        id: "b-ch-4-3",
-        type: "multiple_choice",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["đại_từ_nghi_vấn"],
-        prompt: "Từ nào trong tiếng Trung có nghĩa là 'Ai' (đại từ hỏi người)?",
-        options: ["谁 (shéi)", "哪里 (nǎli)", "怎么 (zěnme)", "什么 (shénme)"],
-        correctAnswer: "谁 (shéi)",
-        explanation: "'谁' (shéi/shuí) là đại từ hỏi người: 他是谁？ (Anh ấy là ai?).",
-      },
-      {
-        id: "b-ch-4-4",
-        type: "matching",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["đại_từ_nhân_xưng"],
-        prompt: "Nối đại từ nhân xưng số nhiều với nghĩa tương ứng:",
-        pairs: [
-          { id: "p1", left: "我们 (wǒmen)", right: "Chúng tôi / Chúng ta" },
-          { id: "p2", left: "你们 (nǐmen)", right: "Các bạn" },
-          { id: "p3", left: "他们 (tāmen)", right: "Họ / Các anh ấy" },
-          { id: "p4", left: "她们 (tāmen)", right: "Các cô ấy (nữ)" },
+        "id": "b-ch-4-1",
+        "type": "listen_choice",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h10000",
+          "luyện_nghe",
+          "nghề_nghiệp"
         ],
-        correctAnswer: { p1: "Chúng tôi / Chúng ta", p2: "Các bạn", p3: "Họ / Các anh ấy", p4: "Các cô ấy (nữ)" },
-        explanation: "Hậu tố '们' tạo nên hình thức số nhiều của các đại từ nhân xưng.",
-      },
-      {
-        id: "b-ch-4-5",
-        type: "listen_choice",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，选出说话人问的句子：",
-        chineseText: "那个人是谁？",
-        pinyin: "Nà ge rén shì shéi?",
-        options: ["这个人叫什么？", "那个人是谁？", "那个人去哪儿了？", "谁在那边？"],
-        correctAnswer: "那个人是谁？",
-        explanation: "那个人 (người kia) + 是 (là) + 谁 (ai).",
-      },
-      {
-        id: "b-ch-4-6",
-        type: "pinyin_choice",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["phiên_âm"],
-        prompt: "Chọn pinyin đúng của chữ '认识' (quen biết):",
-        options: ["rènshī", "rénshí", "rènshi", "rēnshì"],
-        correctAnswer: "rènshi",
-        explanation: "Chữ 认 đọc thanh 4 (rèn), chữ 识 đọc thanh nhẹ trong từ này (shi).",
-      },
-      {
-        id: "b-ch-4-7",
-        type: "short_translate",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Cô ấy là bạn tốt của tôi.'",
-        correctAnswer: ["她是我的好朋友", "她是我的好朋友。"],
-        explanation: "好朋友 (hǎo péngyou) nghĩa là bạn thân, bạn tốt. Cả câu: Tā shì wǒ de hǎo péngyou.",
-      },
-      {
-        id: "b-ch-4-8",
-        type: "listen_word_order",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["luyện_nghe"],
-        chineseText: "很高兴认识大家！",
-        pinyin: "Hěn gāoxìng rènshi dàjiā!",
-        prompt: "Nghe và sắp xếp lại:",
-        tiles: ["大家", "很高兴", "认识", "！"],
-        correctAnswer: ["很高兴", "认识", "大家", "！"],
-        explanation: "'大家' (dàjiā) nghĩa là mọi người, cả nhà. '很高兴认识大家' = Rất vui được làm quen với mọi người!",
-      },
-      {
-        id: "b-ch-4-9",
-        type: "multiple_choice",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["từ_vựng"],
-        prompt: "Câu nào dưới đây đúng ngữ pháp tiếng Trung?",
-        options: [
-          "是我是学生。",
-          "学生是我不。",
-          "我学生是。",
-          "我是学生。",
+        "prompt": "Nghe (Câu 8 · H10000) và chọn nghề nghiệp của người bạn:",
+        "chineseText": "我朋友是老师。",
+        "pinyin": "Wǒ péngyou shì lǎoshī.",
+        "options": [
+          "学生 (Học sinh)",
+          "医生 (Bác sĩ)",
+          "老师 (Giáo viên)",
+          "司机 (Tài xế)"
         ],
-        correctAnswer: "我是学生。",
-        explanation: "Tiếng Trung tuân thủ cấu trúc cơ bản SVO: Chủ ngữ + Động từ + Tân ngữ.",
+        "correctAnswer": "老师 (Giáo viên)",
+        "explanation": "Câu gốc H10000: 我朋友是老师 (Bạn tôi là giáo viên)."
       },
       {
-        id: "b-ch-4-10",
-        type: "word_order",
-        hskLevel: 1,
-        version: 1,
-        difficulty: 1,
-        topicId: "basic-chao-hoi",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp câu: 'Các bạn đều là học sinh phải không?'",
-        tiles: ["你们", "都", "是", "学生", "吗", "？"],
-        correctAnswer: ["你们", "都", "是", "学生", "吗", "？"],
-        explanation: "Phó từ '都' (đều) đứng trước động từ '是'. Trợ từ nghi vấn '吗' đứng cuối câu.",
-        pinyin: "Nǐmen dōu shì xuésheng ma?",
+        "id": "b-ch-4-2",
+        "type": "listen_choice",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h10000",
+          "luyện_nghe",
+          "xưng_hô"
+        ],
+        "prompt": "Nghe (Câu 9 · H10000) và chọn lời mời đúng:",
+        "chineseText": "李小姐，请坐。",
+        "pinyin": "Lǐ xiǎojiě, qǐng zuò.",
+        "options": [
+          "王先生，请进",
+          "李小姐，请坐",
+          "张老师，再见",
+          "谢谢你，不客气"
+        ],
+        "correctAnswer": "李小姐，请坐",
+        "explanation": "Câu gốc H10000: 李小姐，请坐 (Cô Lý, mời ngồi). 小姐 (xiǎojiě) dùng để xưng hô lịch sự với phụ nữ trẻ."
       },
-    ],
+      {
+        "id": "b-ch-4-3",
+        "type": "multiple_choice",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h10000",
+          "đọc_hiểu",
+          "xưng_hô"
+        ],
+        "prompt": "Đọc đoạn hội thoại (Câu 15 · H10000): \"A: 他们是谁？ B: 他们三个都是我的学生。\" — Ba người đó là ai?",
+        "options": [
+          "Bạn của A",
+          "Thầy giáo của B",
+          "Học sinh của B",
+          "Đồng nghiệp của B"
+        ],
+        "correctAnswer": "Học sinh của B",
+        "explanation": "他们三个都是我的学生 = Cả ba người họ đều là học sinh của tôi."
+      },
+      {
+        "id": "b-ch-4-4",
+        "type": "matching",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h20901",
+          "đối_đáp"
+        ],
+        "prompt": "Nối câu giao tiếp chuẩn HSK 2 (H20901) với lời đáp phù hợp:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "大家好！我姓王。",
+            "right": "欢迎您！"
+          },
+          {
+            "id": "p2",
+            "left": "我们要向您学习！",
+            "right": "不客气！"
+          },
+          {
+            "id": "p3",
+            "left": "你们认识？",
+            "right": "对，我们是同学。"
+          },
+          {
+            "id": "p4",
+            "left": "请坐，喝杯茶吧。",
+            "right": "谢谢！"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "欢迎您！",
+          "p2": "不客气！",
+          "p3": "对，我们是同学。",
+          "p4": "谢谢！"
+        },
+        "explanation": "Các cặp hội thoại trích từ phần Đọc hiểu HSK 2 (H20901): 向您学习 (học hỏi anh/chị), 认识 (quen biết)."
+      },
+      {
+        "id": "b-ch-4-5",
+        "type": "listen_choice",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h10000",
+          "luyện_nghe",
+          "ngôn_ngữ"
+        ],
+        "prompt": "Nghe (Câu 17 · H10000) và chọn nội dung đúng:",
+        "chineseText": "我会说汉语，我能写一些汉字。",
+        "pinyin": "Wǒ huì shuō Hànyǔ, wǒ néng xiě yìxiē Hànzì.",
+        "options": [
+          "Tôi không biết nói tiếng Trung",
+          "Tôi biết nói tiếng Trung và viết được một ít chữ Hán",
+          "Tôi chỉ biết đọc sách tiếng Anh",
+          "Tôi viết chữ Hán rất nhanh"
+        ],
+        "correctAnswer": "Tôi biết nói tiếng Trung và viết được một ít chữ Hán",
+        "explanation": "会说汉语 (biết nói tiếng Hán), 能写一些汉字 (có thể viết một ít chữ Hán)."
+      },
+      {
+        "id": "b-ch-4-6",
+        "type": "pinyin_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "hsk2_khung_mới",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng cho từ HSK 2 \"介绍\" (giới thiệu):",
+        "options": [
+          "jièshào",
+          "jiěshāo",
+          "jiēshǎo",
+          "jièshǎo"
+        ],
+        "correctAnswer": "jièshào",
+        "explanation": "介绍 đọc là jièshào (cả hai âm tiết đều mang thanh 4)."
+      },
+      {
+        "id": "b-ch-4-7",
+        "type": "fill_in_blank",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h20901",
+          "ngữ_pháp_hsk2"
+        ],
+        "prompt": "Hoàn thành câu chuẩn HSK 2 (H20901): \"我们______向您学习！\" (Chúng tôi muốn học hỏi từ ngài!)",
+        "options": [
+          "要",
+          "会",
+          "能",
+          "在"
+        ],
+        "correctAnswer": "要",
+        "explanation": "我们要向您学习！(Trích câu 51, H20901). 向 + đối tượng + 学习 = học hỏi ai đó."
+      },
+      {
+        "id": "b-ch-4-8",
+        "type": "listen_word_order",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h10000",
+          "xếp_câu"
+        ],
+        "chineseText": "我会说汉语。",
+        "pinyin": "Wǒ huì shuō Hànyǔ.",
+        "prompt": "Nghe và sắp xếp lại câu:",
+        "tiles": [
+          "汉语",
+          "会",
+          "说",
+          "我",
+          "。"
+        ],
+        "correctAnswer": [
+          "我",
+          "会",
+          "说",
+          "汉语",
+          "。"
+        ],
+        "explanation": "Cấu trúc: Chủ ngữ (我) + Động từ năng nguyện (会) + Động từ (说) + Tân ngữ (汉语)."
+      },
+      {
+        "id": "b-ch-4-9",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h20901",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H20901 (Câu 31): \"A: 你的汉语真不错！ B: 哪里，听说还可以，读和写不好。\" — Trình độ tiếng Trung của B thế nào?",
+        "options": [
+          "Nghe nói đọc viết đều rất giỏi",
+          "Nghe nói tạm được, đọc và viết chưa tốt",
+          "Chỉ biết viết chữ Hán",
+          "Hoàn toàn không biết nói"
+        ],
+        "correctAnswer": "Nghe nói tạm được, đọc và viết chưa tốt",
+        "explanation": "听说还可以 (nghe nói cũng tạm được), 读和写不好 (đọc và viết không tốt)."
+      },
+      {
+        "id": "b-ch-4-10",
+        "type": "word_order",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-chao-hoi",
+        "tags": [
+          "h10000",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp thành câu hoàn chỉnh (H10000): \"Cả ba người họ đều là học sinh của tôi.\"",
+        "tiles": [
+          "他们三个",
+          "都是",
+          "我的",
+          "学生",
+          "。"
+        ],
+        "correctAnswer": [
+          "他们三个",
+          "都是",
+          "我的",
+          "学生",
+          "。"
+        ],
+        "explanation": "他们三个 (ba người họ) + 都是 (đều là) + 我的学生 (học sinh của tôi).",
+        "pinyin": "Tāmen sān gè dōu shì wǒ de xuésheng."
+      }
+    ]
   },
 
   // ==================== TOPIC: GIA ĐÌNH & SỐ ĐẾM ====================
@@ -914,303 +1136,531 @@ export const basicExams: Exam[] = [
     ],
   },
   {
-    id: "basic-gia-dinh-3",
-    topicId: "basic-gia-dinh",
-    levelId: "basic",
-    title: "Quan hệ họ hàng & Lượng từ thông dụng",
-    description: "Học các danh xưng mở rộng: 爷爷, 奶奶, 叔叔, 阿姨 và lượng từ 只, 本, 张.",
-    questions: [
+    "id": "basic-gia-dinh-3",
+    "topicId": "basic-gia-dinh",
+    "levelId": "basic",
+    "title": "HSK 1–2 chuẩn: Gia đình, Thú cưng & So sánh 比",
+    "description": "Câu hỏi luyện tập chuẩn HSK 1–2 (H20901 & Đề cương khung mới) về gia đình, thú cưng và cấu trúc so sánh.",
+    "questions": [
       {
-        id: "b-gd-3-1",
-        type: "matching",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["họ_hàng"],
-        prompt: "Ghép xưng hô họ hàng với nghĩa đúng:",
-        pairs: [
-          { id: "rel1", left: "奶奶 (nǎinai)", right: "Bà nội" },
-          { id: "rel2", left: "叔叔 (shūshu)", right: "Chú / Bác trai" },
-          { id: "rel3", left: "阿姨 (āyí)", right: "Dì / Cô / Bác gái" },
-          { id: "rel4", left: "外婆 (wàipó)", right: "Bà ngoại" },
+        "id": "b-gd-3-1",
+        "type": "listen_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "h20901",
+          "luyện_nghe"
         ],
-        correctAnswer: { rel1: "Bà nội", rel2: "Chú / Bác trai", rel3: "Dì / Cô / Bác gái", rel4: "Bà ngoại" },
-        explanation: "Các đại từ xưng hô họ hàng quen thuộc trong đời sống.",
+        "prompt": "Nghe (Câu 54 · H20901) — Người nói hỏi về con vật nào?",
+        "chineseText": "小狗怎么了？它今天怎么不吃东西？",
+        "pinyin": "Xiǎogǒu zěnme le? Tā jīntiān zěnme bù chī dōngxi?",
+        "options": [
+          "Con mèo (小猫)",
+          "Con chó nhỏ (小狗)",
+          "Con chim (小鸟)",
+          "Con cá (小鱼)"
+        ],
+        "correctAnswer": "Con chó nhỏ (小狗)",
+        "explanation": "小狗怎么了 = Chú chó nhỏ bị làm sao thế?"
       },
       {
-        id: "b-gd-3-2",
-        type: "multiple_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["lượng_từ"],
-        prompt: "Lượng từ thích hợp cho cuốn sách '书' là:",
-        options: ["支 (zhī)", "个 (ge)", "本 (běn)", "张 (zhāng)"],
-        correctAnswer: "本 (běn)",
-        explanation: "'本' là lượng từ dành riêng cho sách, vở, từ điển: 一本书 (một cuốn sách).",
+        "id": "b-gd-3-2",
+        "type": "fill_in_blank",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "h20901",
+          "lượng_từ"
+        ],
+        "prompt": "Chọn lượng từ đúng: \"我家有四______人：爸爸、妈妈、弟弟和我。\"",
+        "options": [
+          "口",
+          "本",
+          "件",
+          "张"
+        ],
+        "correctAnswer": "口",
+        "explanation": "Lượng từ \"口\" (kǒu) dùng để đếm thành viên trong gia đình."
       },
       {
-        id: "b-gd-3-3",
-        type: "word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Nhà tôi nuôi một con mèo nhỏ.'",
-        tiles: ["我家", "养了", "一只", "小猫", "。"],
-        correctAnswer: ["我家", "养了", "一只", "小猫", "。"],
-        explanation: "Lượng từ cho động vật nhỏ là '只' (zhī). Cấu trúc: 一只小猫 (một con mèo nhỏ).",
-        pinyin: "Wǒ jiā yǎng le yì zhī xiǎomāo.",
+        "id": "b-gd-3-3",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "h20901",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H20901 (Câu 55): \"弟弟没有他高。\" — Câu nào sau đây diễn đạt đúng ý này?",
+        "options": [
+          "Em trai cao hơn anh ấy",
+          "Em trai không cao bằng anh ấy",
+          "Hai người cao bằng nhau",
+          "Em trai rất thấp"
+        ],
+        "correctAnswer": "Em trai không cao bằng anh ấy",
+        "explanation": "Cấu trúc so sánh phủ định \"A 没有 B + Tính từ\" = A không bằng B."
       },
       {
-        id: "b-gd-3-4",
-        type: "fill_in_blank",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["lượng_từ"],
-        prompt: "Chọn lượng từ cho chiếc bàn '桌子': '这___桌子很大。'",
-        options: ["条", "只", "本", "张"],
-        correctAnswer: "张",
-        explanation: "'张' (zhāng) là lượng từ cho các đồ vật có mặt phẳng như bàn, giường, giấy, vé.",
+        "id": "b-gd-3-4",
+        "type": "matching",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "hsk1_2_khung_mới",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng gia đình & trường học HSK 1–2:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "哥哥",
+            "right": "Anh trai"
+          },
+          {
+            "id": "p2",
+            "left": "妻子",
+            "right": "Vợ"
+          },
+          {
+            "id": "p3",
+            "left": "教室",
+            "right": "Phòng học"
+          },
+          {
+            "id": "p4",
+            "left": "孩子",
+            "right": "Con cái / Trẻ con"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Anh trai",
+          "p2": "Vợ",
+          "p3": "Phòng học",
+          "p4": "Con cái / Trẻ con"
+        },
+        "explanation": "哥哥 (gēge), 妻子 (qīzi), 教室 (jiàoshì), 孩子 (háizi)."
       },
       {
-        id: "b-gd-3-5",
-        type: "listen_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，选出正确的选项：",
-        chineseText: "我奶奶身体非常好。",
-        pinyin: "Wǒ nǎinai shēntǐ fēicháng hǎo.",
-        options: ["奶奶身体非常好", "外婆在家里", "妈妈今天不舒服", "奶奶很喜欢喝茶"],
-        correctAnswer: "奶奶身体非常好",
-        explanation: "奶奶 (bà nội), 身体 (thân thể/sức khỏe), 非常好 (vô cùng tốt).",
+        "id": "b-gd-3-5",
+        "type": "listen_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "hsk2_khung_mới",
+          "luyện_nghe"
+        ],
+        "prompt": "Nghe và chọn thông tin đúng về gia đình:",
+        "chineseText": "姐姐每天早上七点去医院上班。",
+        "pinyin": "Jiějie měitiān zǎoshang qī diǎn qù yīyuàn shàngbān.",
+        "options": [
+          "Chị gái đi học lúc 7 giờ",
+          "Chị gái đi làm ở bệnh viện lúc 7 giờ sáng",
+          "Chị gái đi làm lúc 8 giờ tối",
+          "Chị gái làm việc ở trường học"
+        ],
+        "correctAnswer": "Chị gái đi làm ở bệnh viện lúc 7 giờ sáng",
+        "explanation": "去医院上班 = đi bệnh viện làm việc."
       },
       {
-        id: "b-gd-3-6",
-        type: "pinyin_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["phiên_âm"],
-        prompt: "Chọn pinyin đúng của từ '照片' (bức ảnh):",
-        options: ["zhāopiàn", "zhàopiàn", "zhǎopiàn", "zhàopiān"],
-        correctAnswer: "zhàopiàn",
-        explanation: "照 (zhào, thanh 4) và 片 (piàn, thanh 4).",
+        "id": "b-gd-3-6",
+        "type": "pinyin_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "hsk2_khung_mới",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của từ \"妻子\" (người vợ):",
+        "options": [
+          "qīzi",
+          "qìzǐ",
+          "xīzi",
+          "qǐzì"
+        ],
+        "correctAnswer": "qīzi",
+        "explanation": "妻 đọc là qī (thanh 1), 子 đọc thanh nhẹ (zi)."
       },
       {
-        id: "b-gd-3-7",
-        type: "short_translate",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Đây là ảnh của gia đình tôi.'",
-        correctAnswer: ["这是我家人的照片", "这是我家人的照片。", "这是我们全家的照片"],
-        explanation: "照片 (ảnh), 家人 (người nhà). Cả câu: Zhè shì wǒ jiārén de zhàopiàn.",
+        "id": "b-gd-3-7",
+        "type": "short_translate",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "hsk2_khung_mới",
+          "dịch_câu"
+        ],
+        "prompt": "Dịch sang tiếng Trung: \"Bố tôi năm nay 50 tuổi.\"",
+        "correctAnswer": [
+          "我爸爸今年五十岁",
+          "我爸爸今年五十岁。",
+          "我爸爸今年50岁",
+          "我爸爸今年50岁。"
+        ],
+        "explanation": "我爸爸今年五十岁 (Wǒ bàba jīnnián wǔshí suì)."
       },
       {
-        id: "b-gd-3-8",
-        type: "listen_word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["luyện_nghe"],
-        chineseText: "叔叔送给我两本书。",
-        pinyin: "Shūshu sòng gěi wǒ liǎng běn shū.",
-        prompt: "Nghe và sắp xếp:",
-        tiles: ["送给我", "叔叔", "两本书", "。"],
-        correctAnswer: ["叔叔", "送给我", "两本书", "。"],
-        explanation: "送给 (tặng cho), 两本书 (hai cuốn sách).",
+        "id": "b-gd-3-8",
+        "type": "listen_word_order",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "h20901",
+          "xếp_câu"
+        ],
+        "chineseText": "弟弟没有他高。",
+        "pinyin": "Dìdi méiyǒu tā gāo.",
+        "prompt": "Nghe (Câu 55 · H20901) và sắp xếp câu:",
+        "tiles": [
+          "没有",
+          "高",
+          "弟弟",
+          "他",
+          "。"
+        ],
+        "correctAnswer": [
+          "弟弟",
+          "没有",
+          "他",
+          "高",
+          "。"
+        ],
+        "explanation": "A + 没有 + B + Tính từ (Em trai không cao bằng anh ấy)."
       },
       {
-        id: "b-gd-3-9",
-        type: "multiple_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["lượng_từ"],
-        prompt: "Lượng từ nào dùng cho chiếc quần '裤子' hoặc con sông '河'?",
-        options: ["件 (jiàn)", "只 (zhī)", "条 (tiáo)", "把 (bǎ)"],
-        correctAnswer: "条 (tiáo)",
-        explanation: "'条' (tiáo) là lượng từ dùng cho vật thon dài, uốn lượn như quần, váy dài, cá, con đường, dòng sông.",
+        "id": "b-gd-3-9",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "hsk2_khung_mới",
+          "ngữ_pháp"
+        ],
+        "prompt": "Trong câu \"妈妈正在做饭呢\", từ \"正在……呢\" diễn tả điều gì?",
+        "options": [
+          "Hành động đã kết thúc",
+          "Hành động đang diễn ra ở hiện tại",
+          "Hành động sẽ xảy ra tuần sau",
+          "Hành động không bao giờ xảy ra"
+        ],
+        "correctAnswer": "Hành động đang diễn ra ở hiện tại",
+        "explanation": "正在 + Động từ + 呢 biểu thị hành động đang tiếp diễn (Mẹ đang nấu cơm)."
       },
       {
-        id: "b-gd-3-10",
-        grammarPointId: "so-sanh-bi",
-        type: "word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp câu: 'Anh trai tôi cao hơn tôi.'",
-        tiles: ["我哥哥", "比", "我", "高", "。"],
-        correctAnswer: ["我哥哥", "比", "我", "高", "。"],
-        explanation: "Cấu trúc câu so sánh chữ '比': A + 比 + B + Tính từ (我哥哥比我高).",
-        pinyin: "Wǒ gēge bǐ wǒ gāo.",
-      },
-    ],
+        "id": "b-gd-3-10",
+        "grammarPointId": "so-sanh-bi",
+        "type": "word_order",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp câu: 'Anh trai tôi cao hơn tôi.'",
+        "tiles": [
+          "我哥哥",
+          "比",
+          "我",
+          "高",
+          "。"
+        ],
+        "correctAnswer": [
+          "我哥哥",
+          "比",
+          "我",
+          "高",
+          "。"
+        ],
+        "explanation": "Cấu trúc câu so sánh chữ '比': A + 比 + B + Tính từ (我哥哥比我高).",
+        "pinyin": "Wǒ gēge bǐ wǒ gāo."
+      }
+    ]
   },
   {
-    id: "basic-gia-dinh-4",
-    topicId: "basic-gia-dinh",
-    levelId: "basic",
-    title: "Tổng hợp Đời sống gia đình & Thú cưng",
-    description: "Luyện tập tổng hợp về gia đình, thú cưng và các vật dụng trong nhà.",
-    questions: [
+    "id": "basic-gia-dinh-4",
+    "topicId": "basic-gia-dinh",
+    "levelId": "basic",
+    "title": "Tổng hợp chuẩn HSK 1–2: Gia đình, Trường học & Tuổi tác",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 1 (H10000) & HSK 2 (H20901) về người thân, trường học và số đếm.",
+    "questions": [
       {
-        id: "b-gd-4-1",
-        type: "multiple_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["từ_vựng_động_vật"],
-        prompt: "下列哪个词表示汪汪叫的忠实宠物？",
-        options: ["小猫", "小鸟", "小兔子", "小狗"],
-        correctAnswer: "小狗",
-        explanation: "狗 (gǒu) = chó, 小狗 = chó nhỏ/chó con.",
-      },
-      {
-        id: "b-gd-4-2",
-        type: "word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Con mèo đang ngủ trên chiếc ghế.'",
-        tiles: ["猫", "在", "椅子上", "睡觉", "。"],
-        correctAnswer: ["猫", "在", "椅子上", "睡觉", "。"],
-        explanation: "Cấu trúc phương vị: 在 + Nơi chốn/Vị trí (椅子上) + Động từ (睡觉).",
-        pinyin: "Māo zài yǐzi shàng shuìjiào.",
-      },
-      {
-        id: "b-gd-4-3",
-        type: "fill_in_blank",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["tính_từ_sở_hữu"],
-        prompt: "Điền trợ từ kết cấu: '这只小狗是王老师___。'",
-        options: ["的", "了", "得", "地"],
-        correctAnswer: "的",
-        explanation: "Cấu trúc '的' biểu thị sở hữu ở cuối câu: là của thầy Vương.",
-      },
-      {
-        id: "b-gd-4-4",
-        type: "matching",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["vật_dụng"],
-        prompt: "Ghép đồ vật trong phòng với từ tương ứng:",
-        pairs: [
-          { id: "f1", left: "桌子 (zhuōzi)", right: "Cái bàn" },
-          { id: "f2", left: "椅子 (yǐzi)", right: "Cái ghế" },
-          { id: "f3", left: "床 (chuáng)", right: "Cái giường" },
-          { id: "f4", left: "电视 (diànshì)", right: "Tivi" },
+        "id": "b-gd-4-1",
+        "type": "listen_choice",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "h10000",
+          "luyện_nghe",
+          "gia_đình"
         ],
-        correctAnswer: { f1: "Cái bàn", f2: "Cái ghế", f3: "Cái giường", f4: "Tivi" },
-        explanation: "Các danh từ chỉ đồ nội thất trong nhà ở HSK 1-2.",
+        "prompt": "Nghe (Câu 10 · H10000) và chọn thông tin đúng:",
+        "chineseText": "我儿子在大学读书。",
+        "pinyin": "Wǒ érzi zài dàxué dúshū.",
+        "options": [
+          "Con trai tôi đang học đại học",
+          "Con gái tôi là bác sĩ",
+          "Em trai tôi đang làm việc",
+          "Con trai tôi đang học tiểu học"
+        ],
+        "correctAnswer": "Con trai tôi đang học đại học",
+        "explanation": "我儿子 (con trai tôi) + 在大学 (ở trường đại học) + 读书 (học tập/đọc sách)."
       },
       {
-        id: "b-gd-4-5",
-        type: "listen_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，书在什么位置？",
-        chineseText: "我的书在桌子上面。",
-        pinyin: "Wǒ de shū zài zhuōzi shàngmiàn.",
-        options: ["书包里面", "桌子上面", "床上面", "桌子下面"],
-        correctAnswer: "桌子上面",
-        explanation: "桌子上面 (trên mặt bàn).",
+        "id": "b-gd-4-2",
+        "type": "listen_choice",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "h10000",
+          "luyện_nghe",
+          "tuổi_tác"
+        ],
+        "prompt": "Nghe (Câu 19 · H10000) — Con gái của người nói năm nay bao nhiêu tuổi?",
+        "chineseText": "我有一个女儿，今年四岁了。",
+        "pinyin": "Wǒ yǒu yí gè nǚ’ér, jīnnián sì suì le.",
+        "options": [
+          "3 tuổi",
+          "4 tuổi",
+          "5 tuổi",
+          "6 tuổi"
+        ],
+        "correctAnswer": "4 tuổi",
+        "explanation": "今年四岁了 = năm nay 4 tuổi rồi."
       },
       {
-        id: "b-gd-4-6",
-        type: "pinyin_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["phiên_âm"],
-        prompt: "Chọn pinyin đúng của từ '房间' (căn phòng):",
-        options: ["fāngjiān", "fángjiàn", "fángjiān", "fǎngjiān"],
-        correctAnswer: "fángjiān",
-        explanation: "房 (fáng, thanh 2) + 间 (jiān, thanh 1).",
+        "id": "b-gd-4-3",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "h20901",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H20901 (Câu 47): \"我女儿已经5岁多了，她很喜欢唱歌。\" — Câu nào sau đây ĐÚNG?",
+        "options": [
+          "Con gái năm nay mới 2 tuổi",
+          "Con gái hơn 5 tuổi và rất thích hát",
+          "Con gái không thích hát",
+          "Con trai hơn 5 tuổi"
+        ],
+        "correctAnswer": "Con gái hơn 5 tuổi và rất thích hát",
+        "explanation": "已经5岁多了 (đã hơn 5 tuổi rồi), 很喜欢唱歌 (rất thích hát)."
       },
       {
-        id: "b-gd-4-7",
-        type: "short_translate",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Phòng của tôi rất sạch sẽ.'",
-        correctAnswer: ["我的房间很干净", "我的房间很干净。"],
-        explanation: "干净 (gānjìng) nghĩa là sạch sẽ. Cả câu: Wǒ de fángjiān hěn gānjìng.",
+        "id": "b-gd-4-4",
+        "type": "matching",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "hsk2_khung_mới",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng gia đình chuẩn HSK 1–2 với nghĩa tiếng Việt:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "儿子",
+            "right": "Con trai"
+          },
+          {
+            "id": "p2",
+            "left": "女儿",
+            "right": "Con gái"
+          },
+          {
+            "id": "p3",
+            "left": "妹妹",
+            "right": "Em gái"
+          },
+          {
+            "id": "p4",
+            "left": "丈夫",
+            "right": "Chồng"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Con trai",
+          "p2": "Con gái",
+          "p3": "Em gái",
+          "p4": "Chồng"
+        },
+        "explanation": "儿子 (érzi), 女儿 (nǚ’ér), 妹妹 (mèimei), 丈夫 (zhàngfu - từ vựng HSK 2)."
       },
       {
-        id: "b-gd-4-8",
-        type: "listen_word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["luyện_nghe"],
-        chineseText: "我们在家里吃晚饭。",
-        pinyin: "Wǒmen zài jiā lǐ chī wǎnfàn.",
-        prompt: "Nghe và sắp xếp:",
-        tiles: ["家里", "在", "吃晚饭", "我们", "。"],
-        correctAnswer: ["我们", "在", "家里", "吃晚饭", "。"],
-        explanation: "Cấu trúc trạng ngữ chỉ nơi chốn đứng trước động từ: 在家里 + 吃晚饭.",
+        "id": "b-gd-4-5",
+        "type": "listen_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "h20901",
+          "luyện_nghe"
+        ],
+        "prompt": "Nghe (Câu 23 · H20901) — Em gái sống ở đâu?",
+        "chineseText": "妹妹不在家住，她住学校里。",
+        "pinyin": "Mèimei bú zài jiā zhù, tā zhù xuéxiào lǐ.",
+        "options": [
+          "Ở nhà",
+          "Ở bệnh viện",
+          "Trong trường học",
+          "Ở khách sạn"
+        ],
+        "correctAnswer": "Trong trường học",
+        "explanation": "她住学校里 = Cô ấy sống trong trường học (ký túc xá)."
       },
       {
-        id: "b-gd-4-9",
-        type: "multiple_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["phương_vị_từ"],
-        prompt: "方位词 '外面' 的反义词是：",
-        options: ["前面", "上面", "下面", "里面"],
-        correctAnswer: "里面",
-        explanation: "里/里面 = bên trong, 外/外面 = bên ngoài.",
+        "id": "b-gd-4-6",
+        "type": "pinyin_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "hsk2_khung_mới",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn phiên âm đúng của từ \"丈夫\" (người chồng):",
+        "options": [
+          "zhàngfu",
+          "zhāngfū",
+          "zhǎngfu",
+          "zhàngfǔ"
+        ],
+        "correctAnswer": "zhàngfu",
+        "explanation": "丈夫 đọc là zhàngfu (âm tiết sau đọc thanh nhẹ)."
       },
       {
-        id: "b-gd-4-10",
-        type: "word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-gia-dinh",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Mẹ đang nấu cơm trong bếp.'",
-        tiles: ["妈妈", "在厨房", "做饭", "呢", "。"],
-        correctAnswer: ["妈妈", "在厨房", "做饭", "呢", "。"],
-        explanation: "'在...呢' biểu thị hành động đang diễn ra (thì hiện tại tiếp diễn).",
-        pinyin: "Māma zài chúfáng zuòfàn ne.",
+        "id": "b-gd-4-7",
+        "type": "fill_in_blank",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "h20901",
+          "ngữ_pháp_hsk2"
+        ],
+        "prompt": "Trích H20901 (Câu 25): \"刚才______儿子打的电话。\" (Vừa nãy là điện thoại con trai gọi đấy.)",
+        "options": [
+          "是",
+          "有",
+          "在",
+          "去"
+        ],
+        "correctAnswer": "是",
+        "explanation": "Cấu trúc nhấn mạnh \"是……的\" dùng để nhấn mạnh chủ thể/thời gian/địa điểm của hành động đã xảy ra."
       },
-    ],
+      {
+        "id": "b-gd-4-8",
+        "type": "listen_word_order",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "h10000",
+          "xếp_câu"
+        ],
+        "chineseText": "我儿子在大学读书。",
+        "pinyin": "Wǒ érzi zài dàxué dúshū.",
+        "prompt": "Nghe và sắp xếp lại câu (H10000):",
+        "tiles": [
+          "读书",
+          "在",
+          "我儿子",
+          "大学",
+          "。"
+        ],
+        "correctAnswer": [
+          "我儿子",
+          "在",
+          "大学",
+          "读书",
+          "。"
+        ],
+        "explanation": "在 + địa điểm (大学) + động từ (读书) là trật tự chuẩn chỉ hành động diễn ra ở đâu."
+      },
+      {
+        "id": "b-gd-4-9",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "h20901",
+          "số_đếm"
+        ],
+        "prompt": "Trích H20901 (Câu 33): \"我们学校有两千多学生。\" — Trường đó có bao nhiêu học sinh?",
+        "options": [
+          "Hơn 200 học sinh",
+          "Hơn 2.000 học sinh",
+          "Hơn 20.000 học sinh",
+          "Đúng 1.200 học sinh"
+        ],
+        "correctAnswer": "Hơn 2.000 học sinh",
+        "explanation": "两千 (liǎng qiān) = 2.000; 两千多 = hơn 2.000."
+      },
+      {
+        "id": "b-gd-4-10",
+        "type": "word_order",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-gia-dinh",
+        "tags": [
+          "h20901",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp thành câu hoàn chỉnh (H20901): \"Hôm nay là sinh nhật của bố.\"",
+        "tiles": [
+          "今天",
+          "是",
+          "爸爸",
+          "的",
+          "生日",
+          "。"
+        ],
+        "correctAnswer": [
+          "今天",
+          "是",
+          "爸爸",
+          "的",
+          "生日",
+          "。"
+        ],
+        "explanation": "爸爸的生日 (sinh nhật của bố).",
+        "pinyin": "Jīntiān shì bàba de shēngrì."
+      }
+    ]
   },
 
   // ==================== TOPIC: MUA SẮM & ĂN UỐNG ====================
@@ -1516,300 +1966,531 @@ export const basicExams: Exam[] = [
     ],
   },
   {
-    id: "basic-mua-sam-3",
-    topicId: "basic-mua-sam",
-    levelId: "basic",
-    title: "Mua sắm quần áo & Kích cỡ",
-    description: "Học các từ về trang phục: 衣服, 裤子, 穿, 试, 大号, 小号.",
-    questions: [
+    "id": "basic-mua-sam-3",
+    "topicId": "basic-mua-sam",
+    "levelId": "basic",
+    "title": "HSK 1–2 chuẩn: Mua sắm, Quần áo & Đồ uống",
+    "description": "Câu hỏi luyện tập chuẩn HSK 1–2 (H20901 & Đề cương khung mới) về quần áo, màu sắc, quán ăn và số lượng.",
+    "questions": [
       {
-        id: "b-ms-3-1",
-        type: "word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["thử_đồ"],
-        prompt: "Sắp xếp câu: 'Tôi có thể thử bộ quần áo này một chút không?'",
-        tiles: ["我可以", "试一下", "这件衣服", "吗", "？"],
-        correctAnswer: ["我可以", "试一下", "这件衣服", "吗", "？"],
-        explanation: "'试一下' (thử một chút). Lượng từ của quần áo là '件' (jiàn).",
-        pinyin: "Wǒ kěyǐ shì yíxià zhè jiàn yīfu ma?",
-      },
-      {
-        id: "b-ms-3-2",
-        type: "multiple_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["màu_sắc"],
-        prompt: "像成熟苹果或草莓那样的鲜艳颜色是：",
-        options: ["黑色", "白色", "红色", "黄色"],
-        correctAnswer: "红色",
-        explanation: "红色 = màu đỏ, 黑色 = màu đen, 白色 = màu trắng, 黄色 = màu vàng.",
-      },
-      {
-        id: "b-ms-3-3",
-        type: "fill_in_blank",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["lượng_từ_giày_dép"],
-        prompt: "Chọn lượng từ cho đôi giày: '我想买一___鞋。'",
-        options: ["条 (tiáo)", "只 (zhī)", "件 (jiàn)", "双 (shuāng)"],
-        correctAnswer: "双 (shuāng)",
-        explanation: "'双' (shuāng) có nghĩa là 'đôi' (dùng cho những vật có cặp như giày dép, đũa, bàn tay).",
-      },
-      {
-        id: "b-ms-3-4",
-        type: "matching",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["trang_phục"],
-        prompt: "Ghép tên trang phục với nghĩa tiếng Việt:",
-        pairs: [
-          { id: "cl1", left: "衬衫 (chènshān)", right: "Áo sơ mi" },
-          { id: "cl2", left: "裤子 (kùzi)", right: "Cái quần" },
-          { id: "cl3", left: "裙子 (qúnzi)", right: "Váy đầm" },
-          { id: "cl4", left: "鞋 (xié)", right: "Giày" },
+        "id": "b-ms-3-1",
+        "type": "listen_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "hsk2_khung_mới",
+          "luyện_nghe"
         ],
-        correctAnswer: { cl1: "Áo sơ mi", cl2: "Cái quần", cl3: "Váy đầm", cl4: "Giày" },
-        explanation: "Các danh từ trang phục cơ bản trong HSK 2.",
+        "prompt": "Nghe và chọn đáp án đúng — Khách hàng muốn uống gì?",
+        "chineseText": "我不喝咖啡，请给我一杯热茶吧。",
+        "pinyin": "Wǒ bù hē kāfēi, qǐng gěi wǒ yì bēi rè chá ba.",
+        "options": [
+          "Một ly cà phê đá",
+          "Một tách trà nóng",
+          "Một chai nước lọc",
+          "Một ly sữa tươi"
+        ],
+        "correctAnswer": "Một tách trà nóng",
+        "explanation": "一杯热茶 = một cốc/tách trà nóng."
       },
       {
-        id: "b-ms-3-5",
-        type: "listen_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，这件衣服怎么样？",
-        chineseText: "这件衣服有点儿大。",
-        pinyin: "Zhè jiàn yīfu yǒudiǎnr dà.",
-        options: ["有点儿大", "太小了", "是红色的", "非常合适"],
-        correctAnswer: "有点儿大",
-        explanation: "'有点儿' (yǒudiǎnr) đứng trước tính từ diễn tả sự phàn nàn, không vừa ý (hơi to quá).",
+        "id": "b-ms-3-2",
+        "type": "fill_in_blank",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "h20901",
+          "lượng_từ"
+        ],
+        "prompt": "Chọn lượng từ đúng cho quần áo: \"这______白色的衣服很好看。\"",
+        "options": [
+          "件",
+          "张",
+          "个",
+          "条"
+        ],
+        "correctAnswer": "件",
+        "explanation": "Lượng từ \"件\" (jiàn) dùng cho áo/quần áo nói chung (这件衣服)."
       },
       {
-        id: "b-ms-3-6",
-        type: "pinyin_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["phiên_âm"],
-        prompt: "Chọn pinyin đúng của từ '颜色' (màu sắc):",
-        options: ["yánsē", "yánsè", "yǎnsè", "yànsè"],
-        correctAnswer: "yánsè",
-        explanation: "颜 (yán, thanh 2) + 色 (sè, thanh 4).",
+        "id": "b-ms-3-3",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "hsk2_khung_mới",
+          "đọc_hiểu"
+        ],
+        "prompt": "Đọc hội thoại: \"A: 这些苹果多少钱一斤？ B: 五块钱一斤，您买两斤吧。\" — Nếu mua 2 cân táo thì hết bao nhiêu tiền?",
+        "options": [
+          "5 tệ",
+          "10 tệ",
+          "15 tệ",
+          "20 tệ"
+        ],
+        "correctAnswer": "10 tệ",
+        "explanation": "5 tệ 1 cân (斤 = 0,5 kg), mua 2 cân hết 10 tệ."
       },
       {
-        id: "b-ms-3-7",
-        type: "short_translate",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Bạn có cái nhỏ hơn không?'",
-        correctAnswer: ["有没有小一点儿的", "有小一点儿的吗", "有小号的吗"],
-        explanation: "'小一点儿的' = loại nhỏ hơn một chút. Cả câu: Yǒu méiyǒu xiǎo yìdiǎnr de?",
+        "id": "b-ms-3-4",
+        "type": "matching",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "hsk1_2_khung_mới",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng đồ dùng & ẩm thực HSK 1–2:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "咖啡",
+            "right": "Cà phê"
+          },
+          {
+            "id": "p2",
+            "left": "鸡蛋",
+            "right": "Trứng gà"
+          },
+          {
+            "id": "p3",
+            "left": "牛奶",
+            "right": "Sữa bò"
+          },
+          {
+            "id": "p4",
+            "left": "手表",
+            "right": "Đồng hồ đeo tay"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Cà phê",
+          "p2": "Trứng gà",
+          "p3": "Sữa bò",
+          "p4": "Đồng hồ đeo tay"
+        },
+        "explanation": "咖啡 (kāfēi), 鸡蛋 (jīdàn), 牛奶 (niúnǎi), 手表 (shǒubiǎo)."
       },
       {
-        id: "b-ms-3-8",
-        type: "listen_word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["luyện_nghe"],
-        chineseText: "你穿这件很漂亮。",
-        pinyin: "Nǐ chuān zhè jiàn hěn piàoliang.",
-        prompt: "Nghe và sắp xếp:",
-        tiles: ["这件", "很漂亮", "你穿", "。"],
-        correctAnswer: ["你穿", "这件", "很漂亮", "。"],
-        explanation: "穿 (chuān) = mặc. Cả câu: Bạn mặc chiếc này rất đẹp.",
+        "id": "b-ms-3-5",
+        "type": "listen_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "hsk2_khung_mới",
+          "luyện_nghe"
+        ],
+        "prompt": "Nghe và chọn màu sắc của chiếc điện thoại mới:",
+        "chineseText": "我买了一个黑色的手机，爸爸买了一个白色的。",
+        "pinyin": "Wǒ mǎi le yí gè hēisè de shǒujī, bàba mǎi le yí gè báisè de.",
+        "options": [
+          "Màu đỏ",
+          "Màu đen",
+          "Màu trắng",
+          "Màu xanh"
+        ],
+        "correctAnswer": "Màu đen",
+        "explanation": "我买了一个黑色的手机 = Tôi mua một chiếc điện thoại màu đen."
       },
       {
-        id: "b-ms-3-9",
-        type: "multiple_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["phương_thức_thanh_toán"],
-        prompt: "在现代中国生活中，用手机扫描二维码付款叫做：",
-        options: ["支票支付", "现金支付", "扫码支付", "刷卡支付"],
-        correctAnswer: "扫码支付",
-        explanation: "扫码支付 (sǎomǎ zhīfù) là quét mã QR qua WeChat Pay hoặc Alipay.",
+        "id": "b-ms-3-6",
+        "type": "pinyin_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "hsk2_khung_mới",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của từ \"鸡蛋\" (trứng gà):",
+        "options": [
+          "jīdàn",
+          "jìdàn",
+          "jīdǎn",
+          "qīdàn"
+        ],
+        "correctAnswer": "jīdàn",
+        "explanation": "鸡 (jī, thanh 1) + 蛋 (dàn, thanh 4)."
       },
       {
-        id: "b-ms-3-10",
-        type: "word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Tôi có thể dùng thẻ tín dụng không?'",
-        tiles: ["我可以", "刷卡", "吗", "？"],
-        correctAnswer: ["我可以", "刷卡", "吗", "？"],
-        explanation: "'刷卡' (shuākǎ) là quẹt thẻ. Pinyin: Wǒ kěyǐ shuākǎ ma?",
+        "id": "b-ms-3-7",
+        "type": "short_translate",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "hsk1_khung_mới",
+          "dịch_câu"
+        ],
+        "prompt": "Dịch sang tiếng Trung: \"Tôi muốn mua hai quyển sách.\"",
+        "correctAnswer": [
+          "我想买两本书",
+          "我想买两本书。",
+          "我要买两本书",
+          "我要买两本书。"
+        ],
+        "explanation": "Số đếm 2 đi với lượng từ dùng 两 (liǎng), không dùng 二: 两本书."
       },
-    ],
+      {
+        "id": "b-ms-3-8",
+        "type": "listen_word_order",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "hsk2_khung_mới",
+          "xếp_câu"
+        ],
+        "chineseText": "这件衣服有点儿贵。",
+        "pinyin": "Zhè jiàn yīfu yǒudiǎnr guì.",
+        "prompt": "Nghe và sắp xếp lại câu:",
+        "tiles": [
+          "有点儿",
+          "这件",
+          "贵",
+          "衣服",
+          "。"
+        ],
+        "correctAnswer": [
+          "这件",
+          "衣服",
+          "有点儿",
+          "贵",
+          "。"
+        ],
+        "explanation": "有点儿 + Tính từ (hơi...) thường dùng với nghĩa không hài lòng (hơi đắt)."
+      },
+      {
+        "id": "b-ms-3-9",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "hsk2_khung_mới",
+          "ngữ_pháp"
+        ],
+        "prompt": "Chọn câu ĐÚNG khi hỏi mua món đồ có giá tiền:",
+        "options": [
+          "这个杯子多少钱？",
+          "这个杯子几钱？",
+          "这个杯子什么钱？",
+          "这个杯子哪钱？"
+        ],
+        "correctAnswer": "这个杯子多少钱？",
+        "explanation": "Hỏi giá tiền luôn dùng \"多少钱\" (duōshao qián)."
+      },
+      {
+        "id": "b-ms-3-10",
+        "type": "word_order",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "hsk2_khung_mới",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp câu: \"Cái bàn này rất đẹp.\"",
+        "tiles": [
+          "这个",
+          "桌子",
+          "非常",
+          "漂亮",
+          "。"
+        ],
+        "correctAnswer": [
+          "这个",
+          "桌子",
+          "非常",
+          "漂亮",
+          "。"
+        ],
+        "explanation": "非常 (fēicháng) = vô cùng, rất.",
+        "pinyin": "Zhè gè zhuōzi fēicháng piàoliang."
+      }
+    ]
   },
   {
-    id: "basic-mua-sam-4",
-    topicId: "basic-mua-sam",
-    levelId: "basic",
-    title: "Đi siêu thị & Mua hoa quả",
-    description: "Học từ vựng mua sắm siêu thị: 超市, 水果, 斤, 西瓜, 便宜.",
-    questions: [
+    "id": "basic-mua-sam-4",
+    "topicId": "basic-mua-sam",
+    "levelId": "basic",
+    "title": "Tổng hợp chuẩn HSK 1–2: Mua sắm, Giá cả & Ẩm thực",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 1 (H10000) & HSK 2 (H20901) về mua đồ, hỏi giá và ăn uống.",
+    "questions": [
       {
-        id: "b-ms-4-1",
-        type: "multiple_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["đơn_vị_đo_lường"],
-        prompt: "在中国日常重量单位中，'一斤' 等于：",
-        options: ["250 克", "100 克", "1000 克", "500 克"],
-        correctAnswer: "500 克",
-        explanation: "Ở Trung Quốc: 1 斤 (cân) = 500g. Còn 1 公斤 (công cân) mới bằng 1kg (1000g).",
-      },
-      {
-        id: "b-ms-4-2",
-        type: "word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["hỏi_giá_cân"],
-        prompt: "Sắp xếp: 'Dưa hấu bao nhiêu tiền một cân?'",
-        tiles: ["西瓜", "多少钱", "一斤", "？"],
-        correctAnswer: ["西瓜", "多少钱", "一斤", "？"],
-        explanation: "Cấu trúc hỏi đơn giá: [Tên đồ] + 多少钱 + 一斤？ Pinyin: Xīguā duōshao qián yì jīn?",
-      },
-      {
-        id: "b-ms-4-3",
-        type: "fill_in_blank",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["mua_sắm"],
-        prompt: "Chọn từ: '周末我常去___买东西。' (Cuối tuần tôi thường đi siêu thị mua đồ.)",
-        options: ["超市 (chāoshì)", "医院 (yīyuàn)", "学校 (xuéxiào)", "银行 (yínháng)"],
-        correctAnswer: "超市 (chāoshì)",
-        explanation: "超市 (siêu thị).",
-      },
-      {
-        id: "b-ms-4-4",
-        type: "matching",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["hoa_quả"],
-        prompt: "Ghép tên hoa quả sau:",
-        pairs: [
-          { id: "fr1", left: "西瓜 (xīguā)", right: "Dưa hấu" },
-          { id: "fr2", left: "香蕉 (xiāngjiāo)", right: "Quả chuối" },
-          { id: "fr3", left: "苹果 (píngguǒ)", right: "Quả táo" },
-          { id: "fr4", left: "葡萄 (pútao)", right: "Quả nho" },
+        "id": "b-ms-4-1",
+        "type": "listen_choice",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "h10000",
+          "luyện_nghe",
+          "giá_cả"
         ],
-        correctAnswer: { fr1: "Dưa hấu", fr2: "Quả chuối", fr3: "Quả táo", fr4: "Quả nho" },
-        explanation: "Tên các loại trái cây quen thuộc.",
+        "prompt": "Nghe (Câu 11 · H10000) — Chiếc ghế này giá bao nhiêu tiền?",
+        "chineseText": "这个椅子多少钱？七十块。",
+        "pinyin": "Zhè gè yǐzi duōshao qián? Qīshí kuài.",
+        "options": [
+          "17 tệ",
+          "70 tệ",
+          "77 tệ",
+          "107 tệ"
+        ],
+        "correctAnswer": "70 tệ",
+        "explanation": "七十块 = 70 tệ (đồng Nhân dân tệ)."
       },
       {
-        id: "b-ms-4-5",
-        type: "listen_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，顾客一共买了多少苹果？",
-        chineseText: "老板，给我来两斤苹果。",
-        pinyin: "Lǎobǎn, gěi wǒ lái liǎng jīn píngguǒ.",
-        options: ["三个苹果", "两斤苹果", "一斤苹果", "四斤苹果"],
-        correctAnswer: "两斤苹果",
-        explanation: "两斤苹果 (2 cân Trung Quốc = 1kg).",
+        "id": "b-ms-4-2",
+        "type": "listen_choice",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "h10000",
+          "luyện_nghe",
+          "mua_sắm"
+        ],
+        "prompt": "Nghe (Câu 13 · H10000) — Người kia vừa đi đâu về?",
+        "chineseText": "你去哪儿了？我去买了些东西。",
+        "pinyin": "Nǐ qù nǎr le? Wǒ qù mǎi le xiē dōngxi.",
+        "options": [
+          "Đi ăn cơm",
+          "Đi mua một ít đồ",
+          "Đi xem phim",
+          "Đi bệnh viện"
+        ],
+        "correctAnswer": "Đi mua một ít đồ",
+        "explanation": "买了些东西 = đã mua một ít đồ đạc."
       },
       {
-        id: "b-ms-4-6",
-        type: "pinyin_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["phiên_âm"],
-        prompt: "Chọn pinyin đúng của từ '新鲜' (tươi ngon, tươi mới):",
-        options: ["xǐnxiān", "xīnxīan", "xīnxiān", "xīnxian"],
-        correctAnswer: "xīnxiān",
-        explanation: "新 (xīn) + 鲜 (xiān).",
+        "id": "b-ms-4-3",
+        "type": "multiple_choice",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "h10000",
+          "ẩm_thực"
+        ],
+        "prompt": "Trích H10000 (Câu 14): \"A: 今天我请你吃饭。 B: 太好了，我想吃中国菜。\" — B muốn ăn gì?",
+        "options": [
+          "Món ăn Trung Quốc",
+          "Hoa quả",
+          "Bánh mì",
+          "Cơm rang"
+        ],
+        "correctAnswer": "Món ăn Trung Quốc",
+        "explanation": "我想吃中国菜 = Tôi muốn ăn món ăn Trung Quốc."
       },
       {
-        id: "b-ms-4-7",
-        type: "short_translate",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Hoa quả hôm nay rất tươi ngon.'",
-        correctAnswer: ["今天的水果很新鲜", "今天的水果很新鲜。"],
-        explanation: "水果 (hoa quả), 新鲜 (tươi mới). Cả câu: Jīntiān de shuǐguǒ hěn xīnxiān.",
+        "id": "b-ms-4-4",
+        "type": "matching",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "hsk2_khung_mới",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng mua sắm HSK 1–2 với nghĩa tương ứng:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "便宜",
+            "right": "Rẻ"
+          },
+          {
+            "id": "p2",
+            "left": "西瓜",
+            "right": "Dưa hấu"
+          },
+          {
+            "id": "p3",
+            "left": "椅子",
+            "right": "Cái ghế"
+          },
+          {
+            "id": "p4",
+            "left": "块钱",
+            "right": "Đồng (tiền)"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Rẻ",
+          "p2": "Dưa hấu",
+          "p3": "Cái ghế",
+          "p4": "Đồng (tiền)"
+        },
+        "explanation": "便宜 (piányi), 西瓜 (xīguā), 椅子 (yǐzi), 块钱 (kuài qián)."
       },
       {
-        id: "b-ms-4-8",
-        type: "listen_word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["luyện_nghe"],
-        chineseText: "请问需要塑料袋吗？",
-        pinyin: "Qǐngwèn xūyào sùliàodài ma?",
-        prompt: "Nghe và sắp xếp:",
-        tiles: ["塑料袋", "请问", "需要", "吗", "？"],
-        correctAnswer: ["请问", "需要", "塑料袋", "吗", "？"],
-        explanation: "塑料袋 (túi nilon/túi bóng).",
+        "id": "b-ms-4-5",
+        "type": "listen_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "h20901",
+          "luyện_nghe"
+        ],
+        "prompt": "Nghe (Câu 21 · H20901) — Người nói muốn mua loại quả nào?",
+        "chineseText": "天气太热了，我想买一个西瓜。",
+        "pinyin": "Tiānqì tài rè le, wǒ xiǎng mǎi yí gè xīguā.",
+        "options": [
+          "Táo (苹果)",
+          "Dưa hấu (西瓜)",
+          "Chuối (香蕉)",
+          "Nho (葡萄)"
+        ],
+        "correctAnswer": "Dưa hấu (西瓜)",
+        "explanation": "Trời nóng quá, tôi muốn mua một quả dưa hấu (西瓜)."
       },
       {
-        id: "b-ms-4-9",
-        type: "multiple_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["mua_sắm"],
-        prompt: "买东西付款后，收银员退还多余的钱叫：",
-        options: ["赚钱", "借钱", "换钱", "找钱"],
-        correctAnswer: "找钱",
-        explanation: "找钱 nghĩa là trả lại tiền thừa cho khách.",
+        "id": "b-ms-4-6",
+        "type": "pinyin_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "hsk2_khung_mới",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của từ \"便宜\" (rẻ):",
+        "options": [
+          "piányi",
+          "biànyí",
+          "piānyí",
+          "piànyì"
+        ],
+        "correctAnswer": "piányi",
+        "explanation": "Khi mang nghĩa \"rẻ\", 便宜 đọc là piányi (âm tiết sau thanh nhẹ)."
       },
       {
-        id: "b-ms-4-10",
-        type: "word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-mua-sam",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Đây là năm mươi đồng, khỏi thối lại.'",
-        tiles: ["这是五十块", "，", "不用找了", "。"],
-        correctAnswer: ["这是五十块", "，", "不用找了", "。"],
-        explanation: "'不用找了' = Không cần thối lại nữa (giữ lấy tiền boa).",
-        pinyin: "Zhè shì wǔshí kuài, bú yòng zhǎo le.",
+        "id": "b-ms-4-7",
+        "type": "fill_in_blank",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "h20901",
+          "từ_vựng"
+        ],
+        "prompt": "Trích H20901 (Câu 46): \"这件衣服九百多块钱，很______。\" (Chiếc áo này hơn 900 tệ, rất rẻ.)",
+        "options": [
+          "便宜",
+          "高兴",
+          "远",
+          "高"
+        ],
+        "correctAnswer": "便宜",
+        "explanation": "Câu gốc H20901: 九百多块钱，很便宜。"
       },
-    ],
+      {
+        "id": "b-ms-4-8",
+        "type": "listen_word_order",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "h20901",
+          "xếp_câu"
+        ],
+        "chineseText": "这个椅子太高了。",
+        "pinyin": "Zhè gè yǐzi tài gāo le.",
+        "prompt": "Nghe (Câu 32 · H20901) và sắp xếp câu:",
+        "tiles": [
+          "高",
+          "椅子",
+          "这个",
+          "了",
+          "太",
+          "。"
+        ],
+        "correctAnswer": [
+          "这个",
+          "椅子",
+          "太",
+          "高",
+          "了",
+          "。"
+        ],
+        "explanation": "Cấu trúc \"太 + tính từ + 了\" biểu thị mức độ quá mức (cao quá rồi)."
+      },
+      {
+        "id": "b-ms-4-9",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "h20901",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H20901 (Câu 46): \"那件衣服九百多块钱，我觉得很便宜。\" — Người nói nhận xét gì về giá chiếc áo?",
+        "options": [
+          "Giá rất đắt",
+          "Giá rất rẻ",
+          "Không bán nữa",
+          "Chỉ có màu trắng"
+        ],
+        "correctAnswer": "Giá rất rẻ",
+        "explanation": "我觉得很便宜 = Tôi thấy rất rẻ."
+      },
+      {
+        "id": "b-ms-4-10",
+        "type": "word_order",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-mua-sam",
+        "tags": [
+          "h10000",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp thành câu hoàn chỉnh: \"Chiếc ghế này bảy mươi đồng.\"",
+        "tiles": [
+          "这个",
+          "椅子",
+          "七十",
+          "块钱",
+          "。"
+        ],
+        "correctAnswer": [
+          "这个",
+          "椅子",
+          "七十",
+          "块钱",
+          "。"
+        ],
+        "explanation": "这个椅子 (chiếc ghế này) + 七十块钱 (70 đồng).",
+        "pinyin": "Zhè gè yǐzi qīshí kuài qián."
+      }
+    ]
   },
 
   // ==================== TOPIC: THỜI GIAN & SINH HOẠT ====================
@@ -2112,301 +2793,529 @@ export const basicExams: Exam[] = [
     ],
   },
   {
-    id: "basic-thoi-gian-3",
-    topicId: "basic-thoi-gian",
-    levelId: "basic",
-    title: "Lịch trình sinh hoạt & Nơi chốn",
-    description: "Các hoạt động thường ngày: 上班, 下班, 上课, 回家, 在.",
-    questions: [
+    "id": "basic-thoi-gian-3",
+    "topicId": "basic-thoi-gian",
+    "levelId": "basic",
+    "title": "HSK 1–2 chuẩn: Di chuyển, Giờ giấc & Địa điểm",
+    "description": "Câu hỏi luyện tập chuẩn HSK 1–2 (H20901 & Đề cương khung mới) về ga tàu, sân bay, giờ giấc và khoảng cách.",
+    "questions": [
       {
-        id: "b-tg-3-1",
-        type: "word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp câu: 'Buổi chiều 5 giờ anh ấy tan làm về nhà.'",
-        tiles: ["他", "下午五点", "下班", "回家", "。"],
-        correctAnswer: ["他", "下午五点", "下班", "回家", "。"],
-        explanation: "Chủ ngữ + Trạng ngữ thời gian + Động từ 1 (下班) + Động từ 2 (回家).",
-        pinyin: "Tā xiàwǔ wǔ diǎn xiàbān huíjiā.",
-      },
-      {
-        id: "b-tg-3-2",
-        type: "multiple_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["từ_trái_nghĩa"],
-        prompt: "'上班' 与 '下班' 是一对反义词，下列哪一组也是反义词？",
-        options: ["买 - 看", "来 - 在", "上课 - 下课", "睡觉 - 吃饭"],
-        correctAnswer: "上课 - 下课",
-        explanation: "Tiền tố 上- mang ý nghĩa bắt đầu/lên, 下- mang ý nghĩa kết thúc/xuống.",
-      },
-      {
-        id: "b-tg-3-3",
-        type: "fill_in_blank",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["phó_từ_tần_suất"],
-        prompt: "Chọn phó từ: '我___星期天都去公园跑步。' (Mỗi Chủ nhật tôi đều đi công viên chạy bộ.)",
-        options: ["常常 (chángcháng)", "有时 (yǒushí)", "再 (zài)", "每个 (měi gè)"],
-        correctAnswer: "每个 (měi gè)",
-        explanation: "Cấu trúc kết hợp quen thuộc: 每...都... (mỗi/cứ... đều...).",
-      },
-      {
-        id: "b-tg-3-4",
-        type: "matching",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["hoạt_động"],
-        prompt: "Ghép các hoạt động hàng ngày:",
-        pairs: [
-          { id: "act1", left: "刷牙 (shuāyá)", right: "Đánh răng" },
-          { id: "act2", left: "洗澡 (xǐzǎo)", right: "Tắm rửa" },
-          { id: "act3", left: "做作业 (zuò zuòyè)", right: "Làm bài tập" },
-          { id: "act4", left: "看电视 (kàn diànshì)", right: "Xem tivi" },
+        "id": "b-tg-3-1",
+        "type": "listen_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h20901",
+          "luyện_nghe"
         ],
-        correctAnswer: { act1: "Đánh răng", act2: "Tắm rửa", act3: "Làm bài tập", act4: "Xem tivi" },
-        explanation: "Từ vựng sinh hoạt thường nhật.",
+        "prompt": "Nghe (Câu 52 · H20901) — Người nói hỏi về địa điểm nào?",
+        "chineseText": "请问，火车站离这儿远吗？",
+        "pinyin": "Qǐngwèn, huǒchēzhàn lí zhèr yuǎn ma?",
+        "options": [
+          "Sân bay (飞机场)",
+          "Ga tàu hỏa (火车站)",
+          "Bệnh viện (医院)",
+          "Trường học (学校)"
+        ],
+        "correctAnswer": "Ga tàu hỏa (火车站)",
+        "explanation": "火车站离这儿远吗 = Ga tàu hỏa cách đây có xa không?"
       },
       {
-        id: "b-tg-3-5",
-        type: "listen_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，说话人现在在什么地方？",
-        chineseText: "我现在在办公室开会。",
-        pinyin: "Wǒ xiànzài zài bàngōngshì kāihuì.",
-        options: ["在办公室开会", "在机场", "在家里做饭", "在咖啡馆"],
-        correctAnswer: "在办公室开会",
-        explanation: "办公室 (văn phòng), 开会 (họp hành).",
+        "id": "b-tg-3-2",
+        "type": "fill_in_blank",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h20901",
+          "giới_từ"
+        ],
+        "prompt": "Trích H20901 (Câu 52): \"公司______我家不太远，坐公共汽车十五分钟就到。\"",
+        "options": [
+          "离",
+          "比",
+          "向",
+          "对"
+        ],
+        "correctAnswer": "离",
+        "explanation": "Cấu trúc chỉ khoảng cách: A + 离 + B + 远/近 (A cách B xa/gần)."
       },
       {
-        id: "b-tg-3-6",
-        type: "pinyin_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["phiên_âm"],
-        prompt: "Pinyin đúng của từ '跑步' (chạy bộ) là:",
-        options: ["pàobù", "pǎobù", "pǎopù", "pǎobú"],
-        correctAnswer: "pǎobù",
-        explanation: "跑 (pǎo, thanh 3) + 步 (bù, thanh 4).",
+        "id": "b-tg-3-3",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h20901",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H20901 (Câu 53): \"快点儿吧，已经快8点了，再不走就要迟到了！\"",
+        "options": [
+          "Bây giờ mới 6 giờ sáng",
+          "Sắp 8 giờ rồi, phải đi ngay kẻo muộn",
+          "Hôm nay không cần đi làm",
+          "Đã 9 giờ tối rồi"
+        ],
+        "correctAnswer": "Sắp 8 giờ rồi, phải đi ngay kẻo muộn",
+        "explanation": "已经快8点了 = Đã sắp 8 giờ rồi; 迟到 = đến muộn."
       },
       {
-        id: "b-tg-3-7",
-        type: "short_translate",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Chúng tôi 8 giờ sáng bắt đầu học bài.'",
-        correctAnswer: ["我们早上八点开始上课", "我们早上八点开始上课。"],
-        explanation: "开始 (bắt đầu), 上课 (vào lớp học).",
+        "id": "b-tg-3-4",
+        "type": "matching",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "hsk2_khung_mới",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng di chuyển & thời gian HSK 1–2:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "公共汽车",
+            "right": "Xe buýt"
+          },
+          {
+            "id": "p2",
+            "left": "出租车",
+            "right": "Xe taxi"
+          },
+          {
+            "id": "p3",
+            "left": "飞机场",
+            "right": "Sân bay"
+          },
+          {
+            "id": "p4",
+            "left": "小时",
+            "right": "Tiếng đồng hồ"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Xe buýt",
+          "p2": "Xe taxi",
+          "p3": "Sân bay",
+          "p4": "Tiếng đồng hồ"
+        },
+        "explanation": "公共汽车 (gōnggòng qìchē), 出租车 (chūzūchē), 飞机场 (fēijīchǎng), 小时 (xiǎoshí)."
       },
       {
-        id: "b-tg-3-8",
-        type: "listen_word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["luyện_nghe"],
-        chineseText: "你什么时候回家？",
-        pinyin: "Nǐ shénme shíhou huíjiā?",
-        prompt: "Nghe và sắp xếp:",
-        tiles: ["什么时候", "回家", "你", "？"],
-        correctAnswer: ["你", "什么时候", "回家", "？"],
-        explanation: "什么时候 (khi nào/bao giờ). Cả câu: Bạn bao giờ về nhà?",
+        "id": "b-tg-3-5",
+        "type": "listen_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h20901",
+          "luyện_nghe"
+        ],
+        "prompt": "Nghe (Câu 49 · H20901) — Người nói đang trên đường đi đâu?",
+        "chineseText": "我现在正在去机场的路上，二十分钟后到。",
+        "pinyin": "Wǒ xiànzài zhèngzài qù jīchǎng de lùshang, èrshí fēnzhōng hòu dào.",
+        "options": [
+          "Đang ở nhà",
+          "Đang trên đường ra sân bay",
+          "Đã lên máy bay rồi",
+          "Đang ở ga tàu"
+        ],
+        "correctAnswer": "Đang trên đường ra sân bay",
+        "explanation": "在去机场的路上 = đang trên đường đi sân bay."
       },
       {
-        id: "b-tg-3-9",
-        type: "multiple_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["ngữ_pháp"],
-        prompt: "时间短语 '从八点到十一点' 表示的时间段是：",
-        options: ["8:00 之后", "11:00 之前", "8:00 - 11:00", "大约 8 点或 11 点"],
-        correctAnswer: "8:00 - 11:00",
-        explanation: "Cấu trúc '从...到...' = Từ... đến...",
+        "id": "b-tg-3-6",
+        "type": "pinyin_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "hsk2_khung_mới",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của từ \"火车站\" (ga tàu hỏa):",
+        "options": [
+          "huǒchēzhàn",
+          "huǒchēzhǎn",
+          "hǒuchēzhàn",
+          "huòchēzhàn"
+        ],
+        "correctAnswer": "huǒchēzhàn",
+        "explanation": "火 (huǒ) + 车 (chē) + 站 (zhàn)."
       },
       {
-        id: "b-tg-3-10",
-        type: "word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Tôi mỗi ngày học tiếng Trung hai tiếng đồng hồ.'",
-        tiles: ["我每天", "学两个小时", "汉语", "。"],
-        correctAnswer: ["我每天", "学两个小时", "汉语", "。"],
-        explanation: "Bổ ngữ thời lượng (两个小时) đứng giữa động từ (学) và tân ngữ (汉语).",
-        pinyin: "Wǒ měitiān xué liǎng ge xiǎoshí Hànyǔ.",
+        "id": "b-tg-3-7",
+        "type": "short_translate",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "hsk2_khung_mới",
+          "dịch_câu"
+        ],
+        "prompt": "Dịch sang tiếng Trung: \"Từ đây đến sân bay rất xa.\"",
+        "correctAnswer": [
+          "从这儿到机场很远",
+          "从这儿到机场很远。",
+          "这儿离机场很远",
+          "这儿离机场很远。"
+        ],
+        "explanation": "从 A 到 B (Từ A đến B) hoặc A 离 B 很远 (A cách B rất xa)."
       },
-    ],
+      {
+        "id": "b-tg-3-8",
+        "type": "listen_word_order",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h20901",
+          "xếp_câu"
+        ],
+        "chineseText": "火车站离这儿不远。",
+        "pinyin": "Huǒchēzhàn lí zhèr bù yuǎn.",
+        "prompt": "Nghe và sắp xếp lại câu:",
+        "tiles": [
+          "离",
+          "火车站",
+          "不远",
+          "这儿",
+          "。"
+        ],
+        "correctAnswer": [
+          "火车站",
+          "离",
+          "这儿",
+          "不远",
+          "。"
+        ],
+        "explanation": "火车站 (ga tàu) + 离 (cách) + 这儿 (đây) + 不远 (không xa)."
+      },
+      {
+        "id": "b-tg-3-9",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h20901",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H20901 (Câu 50): \"昨天我们在公园玩儿得很高兴。\" — Câu nào sau đây ĐÚNG?",
+        "options": [
+          "Hôm qua họ ở nhà cả ngày",
+          "Hôm qua họ đi công viên chơi rất vui",
+          "Hôm qua trời mưa không đi chơi được",
+          "Ngày mai họ mới đi công viên"
+        ],
+        "correctAnswer": "Hôm qua họ đi công viên chơi rất vui",
+        "explanation": "玩儿得很高兴 = chơi rất vui vẻ."
+      },
+      {
+        "id": "b-tg-3-10",
+        "type": "word_order",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "hsk2_khung_mới",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp câu: \"Tôi ngồi máy bay đi Bắc Kinh.\"",
+        "tiles": [
+          "我",
+          "坐飞机",
+          "去",
+          "北京",
+          "。"
+        ],
+        "correctAnswer": [
+          "我",
+          "坐飞机",
+          "去",
+          "北京",
+          "。"
+        ],
+        "explanation": "Phương tiện di chuyển + 去 + Địa điểm: 坐飞机去北京.",
+        "pinyin": "Wǒ zuò fēijī qù Běijīng."
+      }
+    ]
   },
   {
-    id: "basic-thoi-gian-4",
-    topicId: "basic-thoi-gian",
-    levelId: "basic",
-    title: "Thời tiết & Phương hướng vị trí",
-    description: "Mô tả thời tiết: 热, 冷, 下雨, 晴天 và phương vị từ: 前, 后, 左, 右.",
-    questions: [
+    "id": "basic-thoi-gian-4",
+    "topicId": "basic-thoi-gian",
+    "levelId": "basic",
+    "title": "Tổng hợp chuẩn HSK 1–2: Thời gian, Thời tiết & Lịch trình",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 1 (H10000) & HSK 2 (H20901) về ngày tháng, thời tiết và kế hoạch.",
+    "questions": [
       {
-        id: "b-tg-4-1",
-        type: "multiple_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["thời_tiết"],
-        prompt: "天空阴沉落下的自然降水现象是：",
-        options: ["刮风", "下雪", "晴天", "下雨"],
-        correctAnswer: "下雨",
-        explanation: "雨 (mưa), 下雨 = đổ mưa/mưa rơi.",
-      },
-      {
-        id: "b-tg-4-2",
-        type: "word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp câu: 'Thời tiết ngày mai thế nào?'",
-        tiles: ["明天", "天气", "怎么样", "？"],
-        correctAnswer: ["明天", "天气", "怎么样", "？"],
-        explanation: "Cấu trúc hỏi tính chất/tình hình: [Đối tượng] + 怎么样？ (zěnmeyàng).",
-        pinyin: "Míngtiān tiānqì zěnmeyàng?",
-      },
-      {
-        id: "b-tg-4-3",
-        type: "fill_in_blank",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["nhiệt_độ"],
-        prompt: "Điền tính từ: '今天很___，出门多穿点儿衣服。' (Hôm nay rất lạnh, ra ngoài mặc thêm đồ nhé.)",
-        options: ["冷 (lěng)", "好 (hǎo)", "快 (kuài)", "热 (rè)"],
-        correctAnswer: "冷 (lěng)",
-        explanation: "冷 (lạnh) đối lập với 热 (nóng).",
-      },
-      {
-        id: "b-tg-4-4",
-        type: "matching",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["phương_hướng"],
-        prompt: "Ghép phương hướng vị trí:",
-        pairs: [
-          { id: "dir1", left: "前面 (qiánmiàn)", right: "Phía trước" },
-          { id: "dir2", left: "后面 (hòumiàn)", right: "Phía sau" },
-          { id: "dir3", left: "左边 (zuǒbiān)", right: "Bên trái" },
-          { id: "dir4", left: "右边 (yòubiān)", right: "Bên phải" },
+        "id": "b-tg-4-1",
+        "type": "listen_choice",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h10000",
+          "luyện_nghe",
+          "ngày_tháng"
         ],
-        correctAnswer: { dir1: "Phía trước", dir2: "Phía sau", dir3: "Bên trái", dir4: "Bên phải" },
-        explanation: "Các phương vị từ chỉ không gian cơ bản.",
+        "prompt": "Nghe (Câu 16 · H10000) — Ngày mai là ngày mấy, thứ mấy?",
+        "chineseText": "明天是二月二十五日，星期三。",
+        "pinyin": "Míngtiān shì èr yuè èrshíwǔ rì, xīngqīsān.",
+        "options": [
+          "Ngày 25 tháng 2, thứ Ba",
+          "Ngày 25 tháng 2, thứ Tư",
+          "Ngày 15 tháng 2, thứ Tư",
+          "Ngày 25 tháng 3, thứ Năm"
+        ],
+        "correctAnswer": "Ngày 25 tháng 2, thứ Tư",
+        "explanation": "二月二十五日 = ngày 25 tháng 2; 星期三 = thứ Tư."
       },
       {
-        id: "b-tg-4-5",
-        type: "listen_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，外面正在发生什么天气？",
-        chineseText: "外面正在下雪呢。",
-        pinyin: "Wàimiàn zhèngzài xiàxuě ne.",
-        options: ["外面正在下大雨", "外面正在下雪", "外面非常炎热", "外面有很大雾"],
-        correctAnswer: "外面正在下雪",
-        explanation: "下雪 (tuyết rơi).",
+        "id": "b-tg-4-2",
+        "type": "listen_choice",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h10000",
+          "luyện_nghe",
+          "thời_tiết"
+        ],
+        "prompt": "Nghe (Câu 20 · H10000) — Thời tiết hôm qua như thế nào?",
+        "chineseText": "昨天下雨了，很冷。",
+        "pinyin": "Zuótiān xiàyǔ le, hěn lěng.",
+        "options": [
+          "Trời nắng, rất nóng",
+          "Trời mưa, rất lạnh",
+          "Trời nhiều mây, ấm áp",
+          "Có tuyết rơi"
+        ],
+        "correctAnswer": "Trời mưa, rất lạnh",
+        "explanation": "昨天下雨了，很冷 = Hôm qua trời mưa, rất lạnh."
       },
       {
-        id: "b-tg-4-6",
-        type: "pinyin_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["phiên_âm"],
-        prompt: "Pinyin đúng của từ '晴天' (ngày trời nắng đẹp) là:",
-        options: ["qìngtiān", "qǐngtiān", "qíngtiān", "qīngtiān"],
-        correctAnswer: "qíngtiān",
-        explanation: "晴 (qíng, thanh 2) + 天 (tiān, thanh 1).",
+        "id": "b-tg-4-3",
+        "type": "multiple_choice",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h10000",
+          "lịch_trình"
+        ],
+        "prompt": "Trích H10000 (Câu 18): \"下个月，我和王老师去北京。\" — Khi nào họ đi Bắc Kinh?",
+        "options": [
+          "Tuần sau",
+          "Tháng sau",
+          "Ngày mai",
+          "Năm sau"
+        ],
+        "correctAnswer": "Tháng sau",
+        "explanation": "下个月 = tháng sau (个 là lượng từ dùng với 月 khi chỉ số tháng hoặc tháng trước/tháng sau)."
       },
       {
-        id: "b-tg-4-7",
-        type: "short_translate",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Hôm nay trời rất nóng.'",
-        correctAnswer: ["今天很热", "今天天气很热", "今天很热。"],
-        explanation: "热 (rè) = nóng.",
+        "id": "b-tg-4-4",
+        "type": "matching",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "hsk2_khung_mới",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng thời gian & thời tiết HSK 1–2 với nghĩa tiếng Việt:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "阴天",
+            "right": "Trời âm u"
+          },
+          {
+            "id": "p2",
+            "left": "下雨",
+            "right": "Trời mưa"
+          },
+          {
+            "id": "p3",
+            "left": "下个月",
+            "right": "Tháng sau"
+          },
+          {
+            "id": "p4",
+            "left": "星期三",
+            "right": "Thứ Tư"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Trời âm u",
+          "p2": "Trời mưa",
+          "p3": "Tháng sau",
+          "p4": "Thứ Tư"
+        },
+        "explanation": "阴天 (yīntiān - HSK 2), 下雨 (xiàyǔ), 下个月 (xià ge yuè), 星期三 (xīngqīsān)."
       },
       {
-        id: "b-tg-4-8",
-        type: "listen_word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["luyện_nghe"],
-        chineseText: "银行在超市的左边。",
-        pinyin: "Yínháng zài chāoshì de zuǒbiān.",
-        prompt: "Nghe và sắp xếp:",
-        tiles: ["银行", "在超市的", "左边", "。"],
-        correctAnswer: ["银行", "在超市的", "左边", "。"],
-        explanation: "Cấu trúc: A + 在 + B 的 + Phương vị từ (Ngân hàng ở bên trái siêu thị).",
+        "id": "b-tg-4-5",
+        "type": "listen_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h20901",
+          "luyện_nghe"
+        ],
+        "prompt": "Nghe (Câu 28 · H20901) — Thời tiết hôm nay ra sao?",
+        "chineseText": "今天是阴天，不冷也不热。",
+        "pinyin": "Jīntiān shì yīntiān, bù lěng yě bú rè.",
+        "options": [
+          "Trời mưa to",
+          "Trời âm u, không lạnh cũng không nóng",
+          "Trời nắng gắt",
+          "Rất lạnh"
+        ],
+        "correctAnswer": "Trời âm u, không lạnh cũng không nóng",
+        "explanation": "阴天 (âm u), 不冷也不热 (không lạnh cũng không nóng)."
       },
       {
-        id: "b-tg-4-9",
-        type: "multiple_choice",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["chỉ_đường"],
-        prompt: "问路时，'一直往前走' 表示的方向指示是：",
-        options: ["掉头原路返回", "停下等待", "向左转弯", "笔直向前走"],
-        correctAnswer: "笔直向前走",
-        explanation: "一直 (cứ thẳng một mạch) + 往前走 (đi về phía trước).",
+        "id": "b-tg-4-6",
+        "type": "pinyin_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "hsk2_khung_mới",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của từ \"阴天\" (trời âm u):",
+        "options": [
+          "yīntiān",
+          "yíntiān",
+          "yǐntiān",
+          "yìntiān"
+        ],
+        "correctAnswer": "yīntiān",
+        "explanation": "阴 (yīn, thanh 1) + 天 (tiān, thanh 1)."
       },
       {
-        id: "b-tg-4-10",
-        type: "word_order",
-        hskLevel: 2,
-        version: 1,
-        difficulty: 2,
-        topicId: "basic-thoi-gian",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Đến ngã tư thì rẽ phải.'",
-        tiles: ["到路口", "向右拐", "。"],
-        correctAnswer: ["到路口", "向右拐", "。"],
-        explanation: "路口 (ngã ba/ngã tư), 向右拐 (rẽ phải). Pinyin: Dào lùkǒu xiàng yòu guǎi.",
+        "id": "b-tg-4-7",
+        "type": "fill_in_blank",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h20901",
+          "thời_gian"
+        ],
+        "prompt": "Trích H20901 (Câu 30): \"我明天______有课，不能去。\" (Chiều mai tôi có tiết học, không đi được.)",
+        "options": [
+          "下午",
+          "昨天",
+          "去年",
+          "里面"
+        ],
+        "correctAnswer": "下午",
+        "explanation": "明天下午 = chiều ngày mai."
       },
-    ],
+      {
+        "id": "b-tg-4-8",
+        "type": "listen_word_order",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h20901",
+          "xếp_câu"
+        ],
+        "chineseText": "不睡了，现在就起。",
+        "pinyin": "Bú shuì le, xiànzài jiù qǐ.",
+        "prompt": "Nghe (Câu 24 · H20901) và sắp xếp câu:",
+        "tiles": [
+          "起",
+          "不睡了，",
+          "就",
+          "现在",
+          "。"
+        ],
+        "correctAnswer": [
+          "不睡了，",
+          "现在",
+          "就",
+          "起",
+          "。"
+        ],
+        "explanation": "Phó từ \"就\" đứng trước động từ biểu thị hành động xảy ra ngay lập tức: 现在就起 (bây giờ dậy ngay)."
+      },
+      {
+        "id": "b-tg-4-9",
+        "type": "multiple_choice",
+        "hskLevel": 2,
+        "version": 1,
+        "difficulty": 2,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h20901",
+          "lịch_trình"
+        ],
+        "prompt": "Trích H20901 (Câu 35): \"我买了15号到北京的车票。\" — Người nói sẽ đi Bắc Kinh vào ngày nào?",
+        "options": [
+          "Ngày 5",
+          "Ngày 15",
+          "Ngày 25",
+          "Hôm nay"
+        ],
+        "correctAnswer": "Ngày 15",
+        "explanation": "15号到北京的车票 = vé xe đi Bắc Kinh ngày 15."
+      },
+      {
+        "id": "b-tg-4-10",
+        "type": "word_order",
+        "hskLevel": 1,
+        "version": 1,
+        "difficulty": 1,
+        "topicId": "basic-thoi-gian",
+        "tags": [
+          "h10000",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp thành câu hoàn chỉnh (Câu 12 · H10000): \"Anh ấy lái xe hơn ba năm rồi.\"",
+        "tiles": [
+          "他",
+          "开车",
+          "三年",
+          "多了",
+          "。"
+        ],
+        "correctAnswer": [
+          "他",
+          "开车",
+          "三年",
+          "多了",
+          "。"
+        ],
+        "explanation": "开车 (lái xe) + 三年多了 (hơn 3 năm rồi).",
+        "pinyin": "Tā kāichē sān nián duō le."
+      }
+    ]
   },
   // ==================== ĐỀ MẪU CHÍNH THỨC HSK 1 ====================
 ];

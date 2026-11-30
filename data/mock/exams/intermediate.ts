@@ -300,302 +300,526 @@ export const intermediateExams: Exam[] = [
     ],
   },
   {
-    id: "inter-giao-thong-3",
-    topicId: "inter-giao-thong",
-    levelId: "intermediate",
-    title: "Check-in khách sạn & Dịch vụ phòng",
-    description: "Các nghiệp vụ khách sạn: 入住, 退房, 押金, 房卡, 连Wifi.",
-    questions: [
+    "id": "inter-giao-thong-3",
+    "topicId": "inter-giao-thong",
+    "levelId": "intermediate",
+    "title": "HSK 3–4 chuẩn: Xe cộ, Thời tiết & Đi lại",
+    "description": "Câu hỏi luyện tập chuẩn HSK 3–4 (H31001 & H41001) về xe cộ, thời tiết theo mùa, đi lại và khoảng cách.",
+    "questions": [
       {
-        id: "i-gt-3-1",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["khách_sạn"],
-        prompt: "Sắp xếp câu: 'Tôi muốn làm thủ tục nhận phòng.'",
-        tiles: ["我想", "办理", "入住手续", "。"],
-        correctAnswer: ["我想", "办理", "入住手续", "。"],
-        explanation: "办理 (làm/giải quyết), 入住手续 (thủ tục nhận phòng check-in).",
-        pinyin: "Wǒ xiǎng bànlǐ rùzhù shǒuxù.",
-      },
-      {
-        id: "i-gt-3-2",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["từ_trái_nghĩa"],
-        prompt: "Từ trái nghĩa với '入住' (nhận phòng) khi rời khỏi khách sạn là:",
-        options: ["订房 (dìngfáng)", "换房 (huànfáng)", "退房 (tuìfáng)", "开房 (kāifáng)"],
-        correctAnswer: "退房 (tuìfáng)",
-        explanation: "退房 (trả phòng/check-out).",
-      },
-      {
-        id: "i-gt-3-3",
-        type: "fill_in_blank",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["mật_khẩu_wifi"],
-        prompt: "Điền danh từ: '请问，房间里的无线网___是多少？' (Mật khẩu wifi trong phòng là bao nhiêu?)",
-        options: ["号码 (hàomǎ)", "地址 (dìzhǐ)", "价格 (jiàgé)", "密码 (mìmǎ)"],
-        correctAnswer: "密码 (mìmǎ)",
-        explanation: "密码 (mật mã/password).",
-      },
-      {
-        id: "i-gt-3-4",
-        type: "matching",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["khách_sạn"],
-        prompt: "Ghép các thuật ngữ dịch vụ lưu trú:",
-        pairs: [
-          { id: "ht1", left: "押金 (yājīn)", right: "Tiền đặt cọc" },
-          { id: "ht2", left: "房卡 (fángkǎ)", right: "Thẻ từ mở phòng" },
-          { id: "ht3", left: "单人间 (dānrénjiān)", right: "Phòng đơn" },
-          { id: "ht4", left: "前台 (qiántái)", right: "Quầy lễ tân" },
+        "id": "i-gt-3-1",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h31001",
+          "luyện_nghe"
         ],
-        correctAnswer: { ht1: "Tiền đặt cọc", ht2: "Thẻ từ mở phòng", ht3: "Phòng đơn", ht4: "Quầy lễ tân" },
-        explanation: "Thuật ngữ chuyên ngành khách sạn du lịch.",
+        "prompt": "Nghe (Câu 14 · H31001) — Người nói mua loại xe gì?",
+        "chineseText": "这辆二手车虽然旧了一点儿，但是开起来很舒服。",
+        "pinyin": "Zhè liàng èrshǒuchē suīrán jiù le yìdiǎnr, dànshì kāi qǐlái hěn shūfu.",
+        "options": [
+          "Xe mới nguyên",
+          "Xe ô tô cũ (二手车)",
+          "Xe đạp điện",
+          "Xe buýt"
+        ],
+        "correctAnswer": "Xe ô tô cũ (二手车)",
+        "explanation": "二手车 (èrshǒuchē) = xe cũ, xe đã qua sử dụng."
       },
       {
-        id: "i-gt-3-5",
-        type: "listen_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["luyện_nghe"],
-        prompt: "听前台通知，关于退房的规定是：",
-        chineseText: "退房时间是中午十二点以前，超时需要加收半天房费。",
-        pinyin: "Tuìfáng shíjiān shì zhōngwǔ shí'èr diǎn yǐqián, chāoshí xūyào jiāshōu bàntiān fángfèi.",
-        options: ["中午十二点前退房，超时加收半天房费", "客人需要在十二点前结清全部房费", "酒店允许免费延迟退房到下午两点", "早餐在一楼大厅供应到中午十二点"],
-        correctAnswer: "中午十二点前退房，超时加收半天房费",
-        explanation: "超时 (quá giờ), 加收 (thu thêm phụ phí).",
+        "id": "i-gt-3-2",
+        "type": "fill_in_blank",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h41001",
+          "từ_vựng"
+        ],
+        "prompt": "Trích H41001 (Câu 46): \"我去超市买东西，______帮你把快递取回来。\"",
+        "options": [
+          "顺便",
+          "估计",
+          "到底",
+          "抱歉"
+        ],
+        "correctAnswer": "顺便",
+        "explanation": "顺便 (shùnbiàn) = tiện thể, nhân tiện."
       },
       {
-        id: "i-gt-3-6",
-        type: "pinyin_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["phiên_âm"],
-        prompt: "Pinyin đúng của từ '电梯' (thang máy) là:",
-        options: ["diàntí", "diàntī", "diāntī", "diǎntī"],
-        correctAnswer: "diàntī",
-        explanation: "电 (diàn, thanh 4) + 梯 (tī, thanh 1).",
+        "id": "i-gt-3-3",
+        "type": "multiple_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h31001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H31001 (Câu 31): \"北方到了秋天经常刮风，出门要多穿点儿衣服。\" — Thời tiết mùa thu ở miền Bắc thế nào?",
+        "options": [
+          "Thường có gió (刮风)",
+          "Nóng nực quanh năm",
+          "Mưa dầm suốt tháng",
+          "Không bao giờ có gió"
+        ],
+        "correctAnswer": "Thường có gió (刮风)",
+        "explanation": "经常刮风 = thường xuyên có gió thổi."
       },
       {
-        id: "i-gt-3-7",
-        type: "short_translate",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Phòng của tôi không có nước nóng.'",
-        correctAnswer: ["我的房间没有热水", "我的房间没有热水。"],
-        explanation: "热水 (nước nóng). Cả câu: Wǒ de fángjiān méiyǒu rèshuǐ.",
+        "id": "i-gt-3-4",
+        "type": "matching",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h31001",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng du lịch & thời tiết chuẩn HSK 3:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "刮风",
+            "right": "Thổi gió"
+          },
+          {
+            "id": "p2",
+            "left": "晴天",
+            "right": "Trời nắng"
+          },
+          {
+            "id": "p3",
+            "left": "宾馆",
+            "right": "Khách sạn"
+          },
+          {
+            "id": "p4",
+            "left": "地铁",
+            "right": "Tàu điện ngầm"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Thổi gió",
+          "p2": "Trời nắng",
+          "p3": "Khách sạn",
+          "p4": "Tàu điện ngầm"
+        },
+        "explanation": "Các từ xuất hiện trực tiếp trong H31001 (Câu 22, 31, 34, 64)."
       },
       {
-        id: "i-gt-3-8",
-        type: "listen_word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["luyện_nghe"],
-        chineseText: "早餐在二楼餐厅提供。",
-        pinyin: "Zǎocān zài èrlóu cāntīng tígōng.",
-        prompt: "Nghe và sắp xếp:",
-        tiles: ["餐厅提供", "在二楼", "早餐", "。"],
-        correctAnswer: ["早餐", "在二楼", "餐厅提供", "。"],
-        explanation: "提供 (cung cấp). Bữa sáng được cung cấp tại nhà hàng tầng hai.",
+        "id": "i-gt-3-5",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h31001",
+          "luyện_nghe"
+        ],
+        "prompt": "Nghe (Câu 34 · H31001) — Ngày mai thời tiết thế nào?",
+        "chineseText": "天气预报说明天是晴天，你可以穿新裙子了。",
+        "pinyin": "Tiānqì yùbào shuō míngtiān shì qíngtiān, nǐ kěyǐ chuān xīn qúnzi le.",
+        "options": [
+          "Trời mưa to",
+          "Trời nắng đẹp (晴天)",
+          "Trời nhiều mây",
+          "Có tuyết rơi"
+        ],
+        "correctAnswer": "Trời nắng đẹp (晴天)",
+        "explanation": "明天是晴天 = ngày mai trời nắng đẹp."
       },
       {
-        id: "i-gt-3-9",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["ngữ_khí"],
-        prompt: "Khi nhờ người khác giúp đỡ một cách nhã nhặn, ta dùng từ nào đầu câu?",
-        options: ["随便你 (suíbiàn nǐ)", "管你 (guǎn nǐ)", "麻烦你 (máfan nǐ)", "随便 (suíbiàn)"],
-        correctAnswer: "麻烦你 (máfan nǐ)",
-        explanation: "'麻烦你' (làm phiền bạn / phiền bạn giúp) là lối nói lịch sự trang nhã.",
+        "id": "i-gt-3-6",
+        "type": "pinyin_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h41001",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của từ \"顺便\" (tiện thể):",
+        "options": [
+          "shùnbiàn",
+          "shǔnbiàn",
+          "shùnbiǎn",
+          "sùnbiàn"
+        ],
+        "correctAnswer": "shùnbiàn",
+        "explanation": "顺 (shùn, thanh 4) + 便 (biàn, thanh 4)."
       },
       {
-        id: "i-gt-3-10",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Phiền bạn đổi giúp tôi một chiếc thẻ phòng khác.'",
-        tiles: ["麻烦你", "帮我换一张", "房卡", "。"],
-        correctAnswer: ["麻烦你", "帮我换一张", "房卡", "。"],
-        explanation: "换 (đổi), 一张房卡 (một chiếc thẻ phòng).",
-        pinyin: "Máfan nǐ bāng wǒ huàn yì zhāng fángkǎ.",
+        "id": "i-gt-3-7",
+        "type": "short_translate",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h31001",
+          "dịch_câu"
+        ],
+        "prompt": "Dịch sang tiếng Trung: \"Tôi mỗi ngày đều đi tàu điện ngầm đi làm.\"",
+        "correctAnswer": [
+          "我每天坐地铁上班",
+          "我每天坐地铁上班。",
+          "我每天都坐地铁上班",
+          "我每天都坐地铁上班。"
+        ],
+        "explanation": "坐地铁上班 = đi tàu điện ngầm đi làm."
       },
-    ],
+      {
+        "id": "i-gt-3-8",
+        "type": "listen_word_order",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h31001",
+          "xếp_câu"
+        ],
+        "chineseText": "我家离那条河很近。",
+        "pinyin": "Wǒ jiā lí nà tiáo hé hěn jìn.",
+        "prompt": "Nghe (Câu 63 · H31001) và sắp xếp câu:",
+        "tiles": [
+          "很近",
+          "我家",
+          "那条河",
+          "离",
+          "。"
+        ],
+        "correctAnswer": [
+          "我家",
+          "离",
+          "那条河",
+          "很近",
+          "。"
+        ],
+        "explanation": "我家离那条河很近 = Nhà tôi cách con sông kia rất gần."
+      },
+      {
+        "id": "i-gt-3-9",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 49): \"看今天的天气，______下午会下大雨，我们早点儿出发吧。\"",
+        "options": [
+          "估计",
+          "禁止",
+          "辛苦",
+          "抱歉"
+        ],
+        "correctAnswer": "估计",
+        "explanation": "估计 (gūjì) = ước tính, dự đoán."
+      },
+      {
+        "id": "i-gt-3-10",
+        "type": "word_order",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h41001",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp câu chuẩn HSK 4 (Câu 91 · H41001): \"Xin hãy sắp xếp những con số này theo thứ tự từ nhỏ đến lớn.\"",
+        "tiles": [
+          "请按",
+          "排列这些数字",
+          "从小到大的顺序",
+          "。"
+        ],
+        "correctAnswer": [
+          "请按",
+          "从小到大的顺序",
+          "排列这些数字",
+          "。"
+        ],
+        "explanation": "按……顺序 = theo trình tự/thứ tự...",
+        "pinyin": "Qǐng àn cóng xiǎo dào dà de shùnxù páiliè zhèxiē shùzì."
+      }
+    ]
   },
   {
-    id: "inter-giao-thong-4",
-    topicId: "inter-giao-thong",
-    levelId: "intermediate",
-    title: "Kế hoạch hành trình & Văn hóa địa phương",
-    description: "Lên kế hoạch du lịch: 计划, 安排, 著名, 景点, 风俗.",
-    questions: [
+    "id": "inter-giao-thong-4",
+    "topicId": "inter-giao-thong",
+    "levelId": "intermediate",
+    "title": "Tổng hợp chuẩn HSK 3–4: Giao thông, Du lịch & Môi trường",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 3 (H31001) & HSK 4 (H41001) về hành lý, hộ chiếu, du lịch và đô thị.",
+    "questions": [
       {
-        id: "i-gt-4-1",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["kế_hoạch"],
-        prompt: "Sắp xếp: 'Kỳ nghỉ hè này chúng tôi dự định đi Tây An du lịch.'",
-        tiles: ["这个暑假", "我们计划", "去西安旅游", "。"],
-        correctAnswer: ["这个暑假", "我们计划", "去西安旅游", "。"],
-        explanation: "暑假 (nghỉ hè), 计划 (lên kế hoạch/dự định).",
-        pinyin: "Zhè ge shǔjià wǒmen jìhuà qù Xī'ān lǚyóu.",
-      },
-      {
-        id: "i-gt-4-2",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["địa_danh"],
-        prompt: "著名的秦始皇兵马俑位于中国的哪座历史名城？",
-        options: ["广州", "北京", "上海", "西安"],
-        correctAnswer: "西安",
-        explanation: "Binh mã dũng Tần Thủy Hoàng nằm tại Cố đô Tây An (tỉnh Thiểm Tây).",
-      },
-      {
-        id: "i-gt-4-3",
-        type: "fill_in_blank",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["tính_từ"],
-        prompt: "Chọn từ: '故宫是世界上很___的古代建筑。' (Tử Cấm Thành là công trình kiến trúc cổ rất nổi tiếng trên thế giới.)",
-        options: ["著名 (zhùmíng)", "安静 (ānjìng)", "特别 (tèbié)", "热闹 (rènao)"],
-        correctAnswer: "著名 (zhùmíng)",
-        explanation: "著名 (nổi tiếng/trứ danh).",
-      },
-      {
-        id: "i-gt-4-4",
-        type: "matching",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["danh_thắng"],
-        prompt: "Ghép danh lam thắng cảnh với địa phương:",
-        pairs: [
-          { id: "sc1", left: "故宫 (Gùgōng)", right: "Bắc Kinh" },
-          { id: "sc2", left: "东方明珠 (Dōngfāng Míngzhū)", right: "Thượng Hải" },
-          { id: "sc3", left: "西湖 (Xī Hú)", right: "Hàng Châu" },
-          { id: "sc4", left: "兵马俑 (Bīngmǎyǒng)", right: "Tây An" },
+        "id": "i-gt-4-1",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h31001",
+          "luyện_nghe",
+          "du_lịch"
         ],
-        correctAnswer: { sc1: "Bắc Kinh", sc2: "Thượng Hải", sc3: "Hàng Châu", sc4: "Tây An" },
-        explanation: "Bốn danh thắng biểu tượng của các thành phố văn hóa lớn.",
+        "prompt": "Nghe (Câu 33 · H31001) — Người nói đang gặp vấn đề gì?",
+        "chineseText": "我的蓝色行李箱找不到了，里面有重要文件。",
+        "pinyin": "Wǒ de lánsè xínglixiāng zhǎo bú dào le, lǐmiàn yǒu zhòngyào wénjiàn.",
+        "options": [
+          "Quên mua vé máy bay",
+          "Không tìm thấy vali hành lý màu xanh",
+          "Làm mất điện thoại ở sân bay",
+          "Lên nhầm chuyến tàu"
+        ],
+        "correctAnswer": "Không tìm thấy vali hành lý màu xanh",
+        "explanation": "蓝色行李箱找不到了 = không tìm thấy vali hành lý màu xanh. 找不到了 là bổ ngữ khả năng phủ định."
       },
       {
-        id: "i-gt-4-5",
-        type: "listen_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，说话人的建议是：",
-        chineseText: "去一个地方旅游，一定要尝尝当地的特色小吃。",
-        pinyin: "Qù yí ge dìfang lǚyóu, yídìng yào chángchang dāngdì de tèsè xiǎochī.",
-        options: ["去旅游应该自己带食物节省开支", "去旅游一定要品尝当地的特色小吃", "当地特色小吃通常非常昂贵", "出门在外不要轻易尝试陌生的食物"],
-        correctAnswer: "去旅游一定要品尝当地的特色小吃",
-        explanation: "当地 (địa phương), 特色小吃 (đặc sản món ăn vặt), 尝 (nếm thử).",
+        "id": "i-gt-4-2",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h31001",
+          "luyện_nghe",
+          "hộ_chiếu"
+        ],
+        "prompt": "Nghe (Câu 39 · H31001) — Hộ chiếu đang để ở đâu?",
+        "chineseText": "别着急，护照就放在衬衫口袋里。",
+        "pinyin": "Bié zháojí, hùzhào jiù fàng zài chènshān kǒudài lǐ.",
+        "options": [
+          "Trong túi áo sơ mi",
+          "Trên bàn làm việc",
+          "Trong vali",
+          "Ở quầy lễ tân"
+        ],
+        "correctAnswer": "Trong túi áo sơ mi",
+        "explanation": "护照 (hộ chiếu) + 放在衬衫口袋里 (để trong túi áo sơ mi)."
       },
       {
-        id: "i-gt-4-6",
-        type: "pinyin_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["phiên_âm"],
-        prompt: "Pinyin đúng của từ '风俗' (phong tục) là:",
-        options: ["fēngxú", "fěngsú", "fēngsú", "fēngshú"],
-        correctAnswer: "fēngsú",
-        explanation: "风 (fēng) + 俗 (sú).",
+        "id": "i-gt-4-3",
+        "type": "multiple_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h31001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H31001 (Câu 65): \"上海这些年的变化真大，坐地铁去哪儿都很方便。\" — Câu này nói về điều gì?",
+        "options": [
+          "Thượng Hải giao thông rất bất tiện",
+          "Thượng Hải những năm gần đây thay đổi lớn, đi tàu điện ngầm rất tiện",
+          "Ở Thượng Hải không có tàu điện ngầm",
+          "Người nói không thích sống ở Thượng Hải"
+        ],
+        "correctAnswer": "Thượng Hải những năm gần đây thay đổi lớn, đi tàu điện ngầm rất tiện",
+        "explanation": "变化真大 (thay đổi thật lớn), 坐地铁去哪儿都很方便 (đi tàu điện ngầm đi đâu cũng rất tiện)."
       },
       {
-        id: "i-gt-4-7",
-        type: "short_translate",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Chuyến đi này khiến tôi mở mang tầm mắt.'",
-        correctAnswer: ["这次旅行让我大开眼界", "这次旅行让我开阔了眼界", "这次旅行让我长了见识"],
-        explanation: "'大开眼界' (dà kāi yǎnjiè) là thành ngữ quen thuộc nghĩa là mở rộng tầm mắt.",
+        "id": "i-gt-4-4",
+        "type": "matching",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h31001",
+          "h41001",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng chuẩn HSK 3–4 với nghĩa tiếng Việt:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "行李箱",
+            "right": "Vali hành lý"
+          },
+          {
+            "id": "p2",
+            "left": "护照",
+            "right": "Hộ chiếu"
+          },
+          {
+            "id": "p3",
+            "left": "顺便",
+            "right": "Tiện thể"
+          },
+          {
+            "id": "p4",
+            "left": "禁止",
+            "right": "Nghiêm cấm"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Vali hành lý",
+          "p2": "Hộ chiếu",
+          "p3": "Tiện thể",
+          "p4": "Nghiêm cấm"
+        },
+        "explanation": "行李箱 (xínglixiāng), 护照 (hùzhào), 顺便 (shùnbiàn - H41001 Q46), 禁止 (jìnzhǐ - H41001 Q48)."
       },
       {
-        id: "i-gt-4-8",
-        type: "listen_word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["luyện_nghe"],
-        chineseText: "入乡随俗是一种修养。",
-        pinyin: "Rù xiāng suí sú shì yì zhǒng xiūyǎng.",
-        prompt: "Nghe và sắp xếp thành ngữ:",
-        tiles: ["入乡随俗", "是一种", "修养", "。"],
-        correctAnswer: ["入乡随俗", "是一种", "修养", "。"],
-        explanation: "'入乡随俗' (Nhập gia tùy tục): đến đâu thì thuận theo phong tục ở đó.",
+        "id": "i-gt-4-5",
+        "type": "fill_in_blank",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h41001",
+          "từ_vựng_hsk4"
+        ],
+        "prompt": "Trích H41001 (Câu 48): \"车站和公共场所______抽烟。\" (Nhà ga và nơi công cộng nghiêm cấm hút thuốc.)",
+        "options": [
+          "禁止",
+          "估计",
+          "推迟",
+          "顺便"
+        ],
+        "correctAnswer": "禁止",
+        "explanation": "禁止 (jìnzhǐ) = cấm, nghiêm cấm."
       },
       {
-        id: "i-gt-4-9",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["thành_ngữ"],
-        prompt: "成语 '入乡随俗' 的寓意是：",
-        options: ["做人要懂得感恩不能忘本", "观察事物粗略而不深入", "出门远行能增长很多知识见闻", "到了新地方就要顺从当地的风俗习惯"],
-        correctAnswer: "到了新地方就要顺从当地的风俗习惯",
-        explanation: "入乡 (vào làng) + 随俗 (theo tục lệ).",
+        "id": "i-gt-4-6",
+        "type": "pinyin_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "hsk3_khung_mới",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn phiên âm đúng của từ \"行李箱\" (vali hành lý):",
+        "options": [
+          "xínglixiāng",
+          "xínglǐxiǎng",
+          "xīnglìxiāng",
+          "xǐnglǐxiàng"
+        ],
+        "correctAnswer": "xínglixiāng",
+        "explanation": "行李 đọc là xíngli (lǐ đọc thanh nhẹ), 箱 đọc là xiāng."
       },
       {
-        id: "i-gt-4-10",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giao-thong",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Hướng dẫn viên giải thích rất sinh động thú vị.'",
-        tiles: ["导游讲解得", "非常生动有趣", "。"],
-        correctAnswer: ["导游讲解得", "非常生动有趣", "。"],
-        explanation: "Cấu trúc bổ ngữ trạng thái: Động từ + 得 + Cụm miêu tả (讲解得非常生动).",
-        pinyin: "Dǎoyóu jiǎngjiě de fēicháng shēngdòng yǒuqù.",
+        "id": "i-gt-4-7",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h41001",
+          "sắp_xếp_đoạn"
+        ],
+        "prompt": "Sắp xếp 3 câu sau thành đoạn hội thoại/văn bản hợp lý (dạng câu 56–65 H41001):\nA. 所以我们决定坐高铁去\nB. 坐飞机虽然快，但机票太贵了\nC. 而且高铁站离市区更近",
+        "options": [
+          "A - B - C",
+          "B - A - C",
+          "C - A - B",
+          "B - C - A"
+        ],
+        "correctAnswer": "B - A - C",
+        "explanation": "B nêu lý do (máy bay đắt) -> A đưa ra kết luận (nên đi tàu cao tốc) -> C bổ sung thêm ưu điểm (gần trung tâm hơn)."
       },
-    ],
+      {
+        "id": "i-gt-4-8",
+        "type": "listen_word_order",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h31001",
+          "xếp_câu"
+        ],
+        "chineseText": "这个城市的环境变得越来越好了。",
+        "pinyin": "Zhè gè chéngshì de huánjìng biànde yuèláiyuè hǎo le.",
+        "prompt": "Nghe (Câu 73 · H31001) và sắp xếp lại câu:",
+        "tiles": [
+          "变得",
+          "这个城市的",
+          "越来越好了",
+          "环境",
+          "。"
+        ],
+        "correctAnswer": [
+          "这个城市的",
+          "环境",
+          "变得",
+          "越来越好了",
+          "。"
+        ],
+        "explanation": "越来越 + tính từ = ngày càng... (môi trường của thành phố này trở nên ngày càng tốt hơn)."
+      },
+      {
+        "id": "i-gt-4-9",
+        "type": "multiple_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h31001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H31001 (Câu 29): \"周末天气不错，我们一起去爬山吧。\" — Cuối tuần họ dự định làm gì?",
+        "options": [
+          "Đi bơi",
+          "Đi leo núi",
+          "Đi xem phim",
+          "Ở nhà nghỉ ngơi"
+        ],
+        "correctAnswer": "Đi leo núi",
+        "explanation": "去爬山 = đi leo núi."
+      },
+      {
+        "id": "i-gt-4-10",
+        "type": "word_order",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giao-thong",
+        "tags": [
+          "h41001",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp câu chuẩn HSK 4 (Câu 95 · H41001): \"Tôi rất quen thuộc với thành phố này.\"",
+        "tiles": [
+          "对",
+          "我",
+          "很熟悉",
+          "这个城市",
+          "。"
+        ],
+        "correctAnswer": [
+          "我",
+          "对",
+          "这个城市",
+          "很熟悉",
+          "。"
+        ],
+        "explanation": "Cấu trúc \"A 对 B 很熟悉\" = A rất quen thuộc/am hiểu về B.",
+        "pinyin": "Wǒ duì zhè gè chéngshì hěn shúxī."
+      }
+    ]
   },
 
   // ==================== TOPIC: CÔNG VIỆC & PHỎNG VẤN ====================
@@ -896,300 +1120,523 @@ export const intermediateExams: Exam[] = [
     ],
   },
   {
-    id: "inter-cong-viec-3",
-    topicId: "inter-cong-viec",
-    levelId: "intermediate",
-    title: "Câu chữ 把 & Câu chữ 被 trong công việc",
-    description: "Nắm vững chuyên sâu 2 cấu trúc then chốt của HSK 3-4: 把字句 và 被字句.",
-    questions: [
+    "id": "inter-cong-viec-3",
+    "topicId": "inter-cong-viec",
+    "levelId": "intermediate",
+    "title": "HSK 3–4 chuẩn: Giáo dục, Dịch thuật & Thu nhập",
+    "description": "Câu hỏi luyện tập chuẩn HSK 3–4 (H31001 & H41001) về giảng dạy, dịch thuật, học tập và đổi việc.",
+    "questions": [
       {
-        id: "i-cv-3-1",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["câu_chữ_bả"],
-        prompt: "Sắp xếp câu chữ 把: 'Tôi đã làm xong bài báo cáo rồi.'",
-        tiles: ["我", "把报告", "做完了", "。"],
-        correctAnswer: ["我", "把报告", "做完了", "。"],
-        explanation: "Cấu trúc: Chủ ngữ (我) + 把 + Đối tượng (报告) + Động từ (做) + Bổ ngữ kết quả (完了).",
-        pinyin: "Wǒ bǎ bàogào zuò wán le.",
-      },
-      {
-        id: "i-cv-3-2",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["câu_chữ_bị"],
-        prompt: "在句子 '我的手机被小偷偷走了' 中，执行偷窃动作的人是：",
-        options: ["警察", "我", "小偷", "手机"],
-        correctAnswer: "小偷",
-        explanation: "Cấu trúc câu chữ 被: Bị thể (手机) + 被 + Tác nhân (小偷) + Động từ + Kết quả (偷走了).",
-      },
-      {
-        id: "i-cv-3-3",
-        type: "fill_in_blank",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["bị_động"],
-        prompt: "Chọn từ bị động: '这个方案终于___经理批准了。' (Phương án này cuối cùng đã được giám đốc phê duyệt.)",
-        options: ["给 (gěi)", "让 (ràng)", "把 (bǎ)", "被 (bèi)"],
-        correctAnswer: "被 (bèi)",
-        explanation: "Câu bị động chính thức dùng '被': Bị thể + 被 + Tác nhân (经理) + Động từ (批准).",
-      },
-      {
-        id: "i-cv-3-4",
-        type: "matching",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["ngữ_pháp_đối_chiếu"],
-        prompt: "Ghép câu chủ động '把' với câu bị động '被' tương ứng nghĩa:",
-        pairs: [
-          { id: "bb1", left: "他把咖啡喝完了", right: "咖啡被他喝完了" },
-          { id: "bb2", left: "猫把鱼吃掉了", right: "鱼被猫吃掉了" },
-          { id: "bb3", left: "大风把门刮开了", right: "门被大风刮开了" },
+        "id": "i-cv-3-1",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h31001",
+          "luyện_nghe"
         ],
-        correctAnswer: { bb1: "咖啡被他喝完了", bb2: "鱼被猫吃掉了", bb3: "门被大风刮开了" },
-        explanation: "Sự chuyển hóa tương đương giữa câu xử lý 把 và câu bị động 被.",
+        "prompt": "Nghe (Câu 26 · H31001) — Thầy giáo dạy môn gì?",
+        "chineseText": "王老师在小学教数学，学生们都很喜欢他。",
+        "pinyin": "Wáng lǎoshī zài xiǎoxué jiāo shùxué, xuéshengmen dōu hěn xǐhuan tā.",
+        "options": [
+          "Dạy tiếng Anh",
+          "Dạy môn Toán ở tiểu học",
+          "Dạy Lịch sử",
+          "Dạy Âm nhạc"
+        ],
+        "correctAnswer": "Dạy môn Toán ở tiểu học",
+        "explanation": "在小学教数学 = dạy toán ở trường tiểu học."
       },
       {
-        id: "i-cv-3-5",
-        type: "listen_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，发生了什么失误？",
-        chineseText: "不小心把会议时间记错了。",
-        pinyin: "Bù xiǎoxīn bǎ huìyì shíjiān jì cuò le.",
-        options: ["不小心记错了开会的时间", "会议推迟到了下周举行", "我按时到达了会议现场", "会议持续的时间超过了预期"],
-        correctAnswer: "不小心记错了开会的时间",
-        explanation: "不小心 (sơ ý), 把会议时间 (giờ họp) + 记错了 (ghi nhớ nhầm).",
+        "id": "i-cv-3-2",
+        "type": "fill_in_blank",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "từ_vựng"
+        ],
+        "prompt": "Trích H41001 (Câu 53): \"公司最近______到了很多优秀年轻人的求职简历。\"",
+        "options": [
+          "收",
+          "推迟",
+          "禁止",
+          "排列"
+        ],
+        "correctAnswer": "收",
+        "explanation": "收到简历 = nhận được hồ sơ xin việc."
       },
       {
-        id: "i-cv-3-6",
-        type: "pinyin_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["phiên_âm"],
-        prompt: "Pinyin đúng của từ '批准' (phê chuẩn, đồng ý) là:",
-        options: ["pìzhǔn", "pīzhǔn", "pízhǔn", "pīzhūn"],
-        correctAnswer: "pīzhǔn",
-        explanation: "批 (pī, thanh 1) + 准 (zhǔn, thanh 3).",
+        "id": "i-cv-3-3",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 77): \"他做兼职翻译，每翻译一千字收费150元。\" — Nếu anh ấy dịch 2.000 chữ thì nhận được bao nhiêu tiền?",
+        "options": [
+          "150 tệ",
+          "200 tệ",
+          "300 tệ",
+          "450 tệ"
+        ],
+        "correctAnswer": "300 tệ",
+        "explanation": "1.000 chữ thu phí 150 tệ -> 2.000 chữ là 300 tệ."
       },
       {
-        id: "i-cv-3-7",
-        type: "short_translate",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung (dùng câu chữ 把): 'Xin hãy đóng cửa lại.'",
-        correctAnswer: ["请把门关上", "请把门关上。", "把门关上"],
-        explanation: "关上 (đóng lại). Cấu trúc câu chữ 把: 请把门关上 (Qǐng bǎ mén guān shàng).",
+        "id": "i-cv-3-4",
+        "type": "matching",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng học tập & nghề nghiệp HSK 3–4:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "翻译",
+            "right": "Phiên dịch / Dịch thuật"
+          },
+          {
+            "id": "p2",
+            "left": "律师",
+            "right": "Luật sư"
+          },
+          {
+            "id": "p3",
+            "left": "数学",
+            "right": "Môn Toán"
+          },
+          {
+            "id": "p4",
+            "left": "成绩",
+            "right": "Thành tích"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Phiên dịch / Dịch thuật",
+          "p2": "Luật sư",
+          "p3": "Môn Toán",
+          "p4": "Thành tích"
+        },
+        "explanation": "Các từ trích từ H31001 (Câu 26, 75) và H41001 (Câu 74, 77)."
       },
       {
-        id: "i-cv-3-8",
-        type: "listen_word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["luyện_nghe"],
-        chineseText: "任务终于被顺利完成了。",
-        pinyin: "Rènwù zhōngyú bèi shùnlì wánchéng le.",
-        prompt: "Nghe và sắp xếp:",
-        tiles: ["任务终于", "被顺利", "完成了", "。"],
-        correctAnswer: ["任务终于", "被顺利", "完成了", "。"],
-        explanation: "任务 (nhiệm vụ), 顺利完成 (hoàn thành suôn sẻ).",
+        "id": "i-cv-3-5",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h31001",
+          "luyện_nghe"
+        ],
+        "prompt": "Nghe (Câu 38 · H31001) — Cô ấy từng học ở đâu?",
+        "chineseText": "她大学毕业后在国外读书读了三年，现在刚回国工作。",
+        "pinyin": "Tā dàxué bìyè hòu zài guówài dúshū dú le sān nián, xiànzài gāng huíguó gōngzuò.",
+        "options": [
+          "Học ở nước ngoài 3 năm",
+          "Làm việc ở nước ngoài 5 năm",
+          "Chưa tốt nghiệp đại học",
+          "Sắp đi du học"
+        ],
+        "correctAnswer": "Học ở nước ngoài 3 năm",
+        "explanation": "在国外读书读了三年 = học ở nước ngoài 3 năm."
       },
       {
-        id: "i-cv-3-9",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["lỗi_sai_phổ_biến"],
-        prompt: "下列哪个句子违反了 '把' 字句的语法规则？",
-        options: ["请把书放在桌子上", "他把自行车修好了", "我把作业看", "我把作业做完了"],
-        correctAnswer: "我把作业看",
-        explanation: "Động từ trong câu chữ 把 bắt buộc phải có thành phần khác đi kèm (như bổ ngữ kết quả, tân ngữ hướng, 了), không được là một động từ trơ trọi.",
+        "id": "i-cv-3-6",
+        "type": "pinyin_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của nghề nghiệp \"律师\" (luật sư, Câu 74 · H41001):",
+        "options": [
+          "lǜshī",
+          "lùshī",
+          "lǚshī",
+          "lǜsī"
+        ],
+        "correctAnswer": "lǜshī",
+        "explanation": "律 đọc là lǜ (vận mẫu ü, thanh 4), 师 đọc là shī (thanh 1)."
       },
       {
-        id: "i-cv-3-10",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Chiếc máy tính của anh ấy bị hỏng rồi.'",
-        tiles: ["他的电脑", "被人弄坏了", "。"],
-        correctAnswer: ["他的电脑", "被人弄坏了", "。"],
-        explanation: "弄坏 (làm hỏng). Pinyin: Tā de diànnǎo bèi rén nòng huài le.",
+        "id": "i-cv-3-7",
+        "type": "short_translate",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h31001",
+          "dịch_câu"
+        ],
+        "prompt": "Dịch sang tiếng Trung (Câu 72 · H31001): \"Bài thi buổi sáng tương đối đơn giản.\"",
+        "correctAnswer": [
+          "上午的考试比较简单",
+          "上午的考试比较简单。"
+        ],
+        "explanation": "上午的考试 (bài thi buổi sáng) + 比较简单 (tương đối đơn giản)."
       },
-    ],
+      {
+        "id": "i-cv-3-8",
+        "type": "listen_word_order",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h31001",
+          "xếp_câu"
+        ],
+        "chineseText": "其他班的成绩也有很大提高。",
+        "pinyin": "Qítā bān de chéngjì yě yǒu hěn dà tígāo.",
+        "prompt": "Nghe (Câu 75 · H31001) và sắp xếp lại câu:",
+        "tiles": [
+          "也有",
+          "其他班的",
+          "很大提高",
+          "成绩",
+          "。"
+        ],
+        "correctAnswer": [
+          "其他班的",
+          "成绩",
+          "也有",
+          "很大提高",
+          "。"
+        ],
+        "explanation": "其他班 (các lớp khác), 成绩 (thành tích), 有很大提高 (có sự nâng cao lớn)."
+      },
+      {
+        "id": "i-cv-3-9",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 90): \"今年活动报名人数已经超过了900。\" — Số người đăng ký tham gia năm nay thế nào?",
+        "options": [
+          "Dưới 900 người",
+          "Vừa tròn 900 người",
+          "Đã vượt quá 900 người",
+          "Chưa có ai đăng ký"
+        ],
+        "correctAnswer": "Đã vượt quá 900 người",
+        "explanation": "超过了900 = đã vượt quá 900."
+      },
+      {
+        "id": "i-cv-3-10",
+        "type": "word_order",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp câu: \"Anh ấy muốn đổi một công việc mới.\"",
+        "tiles": [
+          "一份",
+          "他想",
+          "新工作",
+          "换",
+          "。"
+        ],
+        "correctAnswer": [
+          "他想",
+          "换",
+          "一份",
+          "新工作",
+          "。"
+        ],
+        "explanation": "换一份新工作 = đổi một công việc mới (lượng từ 份 dùng cho công việc).",
+        "pinyin": "Tā xiǎng huàn yí fèn xīn gōngzuò."
+      }
+    ]
   },
   {
-    id: "inter-cong-viec-4",
-    topicId: "inter-cong-viec",
-    levelId: "intermediate",
-    title: "Thương lượng điều kiện & Quyền lợi lao động",
-    description: "Thỏa thuận đãi ngộ: 薪水, 保险, 年假, 晋升, 签订合同.",
-    questions: [
+    "id": "inter-cong-viec-4",
+    "topicId": "inter-cong-viec",
+    "levelId": "intermediate",
+    "title": "Tổng hợp chuẩn HSK 3–4: Công việc, Hội họp & Nghề nghiệp",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 3 (H31001) & HSK 4 (H41001) về văn phòng, kinh doanh và trách nhiệm.",
+    "questions": [
       {
-        id: "i-cv-4-1",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["đãi_ngộ"],
-        prompt: "Sắp xếp câu: 'Công ty này cung cấp bảo hiểm y tế rất tốt.'",
-        tiles: ["这家公司", "提供很好的", "医疗保险", "。"],
-        correctAnswer: ["这家公司", "提供很好的", "医疗保险", "。"],
-        explanation: "提供 (cung cấp), 医疗保险 (bảo hiểm y tế).",
-        pinyin: "Zhè jiā gōngsī tígōng hěn hǎo de yīliáo bǎoxiǎn.",
-      },
-      {
-        id: "i-cv-4-2",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["ngày_nghỉ"],
-        prompt: "Kỳ nghỉ phép có lương hằng năm của nhân viên gọi là:",
-        options: ["病假 (bìngjià)", "事假 (shìjià)", "产假 (chǎnjià)", "带薪年假 (dàixīn niánjià)"],
-        correctAnswer: "带薪年假 (dàixīn niánjià)",
-        explanation: "带薪 (hưởng lương), 年假 (nghỉ phép năm).",
-      },
-      {
-        id: "i-cv-4-3",
-        type: "fill_in_blank",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["điều_kiện"],
-        prompt: "Chọn liên từ: '___努力工作，就能获得晋升的机会。' (Chỉ cần nỗ lực làm việc thì sẽ có cơ hội thăng tiến.)",
-        options: ["只要 (zhǐyào)", "即使 (jíshǐ)", "只有 (zhǐyǒu)", "虽然 (suīrán)"],
-        correctAnswer: "只要 (zhǐyào)",
-        explanation: "Cặp liên từ điều kiện đủ: 只要...就... (Chỉ cần... thì...).",
-      },
-      {
-        id: "i-cv-4-4",
-        type: "matching",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["chế_độ"],
-        prompt: "Ghép quyền lợi nhân sự với thuật ngữ:",
-        pairs: [
-          { id: "bn1", left: "基本工资 (jīběn gōngzī)", right: "Lương cơ bản" },
-          { id: "bn2", left: "年终奖 (niánzhōngjiǎng)", right: "Thưởng cuối năm (lương tháng 13)" },
-          { id: "bn3", left: "五险一金 (wǔxiǎn yījīn)", right: "5 loại bảo hiểm & 1 quỹ nhà ở (TQ)" },
-          { id: "bn4", left: "带薪休假 (dàixīn xiūjià)", right: "Nghỉ phép hưởng nguyên lương" },
+        "id": "i-cv-4-1",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h31001",
+          "luyện_nghe",
+          "văn_phòng"
         ],
-        correctAnswer: { bn1: "Lương cơ bản", bn2: "Thưởng cuối năm (lương tháng 13)", bn3: "5 loại bảo hiểm & 1 quỹ nhà ở (TQ)", bn4: "Nghỉ phép hưởng nguyên lương" },
-        explanation: "Các chế độ phúc lợi đãi ngộ lao động tiêu chuẩn tại Trung Quốc.",
+        "prompt": "Nghe (Câu 12 · H31001) — Phòng họp ở tầng mấy?",
+        "chineseText": "请问，今天的会议室在八层吗？",
+        "pinyin": "Qǐngwèn, jīntiān de huìyìshì zài bā céng ma?",
+        "options": [
+          "Tầng 3",
+          "Tầng 6",
+          "Tầng 8",
+          "Tầng 10"
+        ],
+        "correctAnswer": "Tầng 8",
+        "explanation": "会议室在八层 = Phòng họp ở tầng 8."
       },
       {
-        id: "i-cv-4-5",
-        type: "listen_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，商务会谈的结果是：",
-        chineseText: "双方在友好协商的基础上正式签订了合同。",
-        pinyin: "Shuāngfāng zài yǒuhǎo xiéshāng de jīchǔ shàng zhèngshì qiāndìng le hétong.",
-        options: ["合同已到期需要重新展开谈判", "双方在友好协商的基础上正式签订了合同", "其中一方拒绝签署合作协议", "双方在合同条款上产生了严重分歧"],
-        correctAnswer: "双方在友好协商的基础上正式签订了合同",
-        explanation: "双方 (hai bên), 友好协商 (hiệp thương hữu hảo), 签订合同 (ký hợp đồng).",
+        "id": "i-cv-4-2",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h31001",
+          "luyện_nghe",
+          "công_việc"
+        ],
+        "prompt": "Nghe (Câu 19 · H31001) — Người nói yêu cầu gửi tài liệu qua đâu?",
+        "chineseText": "请你把文件发到我的电子邮件里。",
+        "pinyin": "Qǐng nǐ bǎ wénjiàn fā dào wǒ de diànzǐ yóujiàn lǐ.",
+        "options": [
+          "Gửi qua bưu điện",
+          "Gửi vào email",
+          "Mang lên phòng họp",
+          "In ra giấy"
+        ],
+        "correctAnswer": "Gửi vào email",
+        "explanation": "电子邮件 (diànzǐ yóujiàn) = thư điện tử (email)."
       },
       {
-        id: "i-cv-4-6",
-        type: "pinyin_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["phiên_âm"],
-        prompt: "Pinyin đúng của từ '晋升' (thăng tiến chức vụ) là:",
-        options: ["jǐnshēng", "jìnshēn", "jìnshēng", "jīnshēng"],
-        correctAnswer: "jìnshēng",
-        explanation: "晋 (jìn, thanh 4) + 升 (shēng, thanh 1).",
+        "id": "i-cv-4-3",
+        "type": "multiple_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h31001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H31001 (Câu 61): \"今天工作不努力，明天努力找工作。\" — Câu này khuyên chúng ta điều gì?",
+        "options": [
+          "Ngày mai hãy tìm việc mới",
+          "Hôm nay nên làm việc chăm chỉ để không mất việc",
+          "Không cần cố gắng trong công việc",
+          "Công việc nào cũng dễ tìm"
+        ],
+        "correctAnswer": "Hôm nay nên làm việc chăm chỉ để không mất việc",
+        "explanation": "Nếu hôm nay không nỗ lực làm việc, ngày mai sẽ phải vất vả đi tìm việc."
       },
       {
-        id: "i-cv-4-7",
-        type: "short_translate",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Tôi rất hài lòng với môi trường làm việc ở đây.'",
-        correctAnswer: ["我对这里的工作环境很满意", "我对这儿的工作环境非常满意", "我对这里的工作环境很满意。"],
-        explanation: "Cấu trúc: 对...满意 (Hài lòng với...). Cả câu: Wǒ duì zhèlǐ de gōngzuò huánjìng hěn mǎnyì.",
+        "id": "i-cv-4-4",
+        "type": "matching",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng công sở trích từ H41001 với nghĩa tiếng Việt:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "推迟",
+            "right": "Hoãn lại"
+          },
+          {
+            "id": "p2",
+            "left": "抱歉",
+            "right": "Áy náy / Xin lỗi"
+          },
+          {
+            "id": "p3",
+            "left": "辛苦",
+            "right": "Vất vả"
+          },
+          {
+            "id": "p4",
+            "left": "工具",
+            "right": "Công cụ"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Hoãn lại",
+          "p2": "Áy náy / Xin lỗi",
+          "p3": "Vất vả",
+          "p4": "Công cụ"
+        },
+        "explanation": "Các từ trích từ phần Đọc hiểu H41001 (Câu 47, 52, 54, 55)."
       },
       {
-        id: "i-cv-4-8",
-        type: "listen_word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["luyện_nghe"],
-        chineseText: "努力才能赢得尊重。",
-        pinyin: "Nǔlì cái néng yíngdé zūnzhòng.",
-        prompt: "Nghe và sắp xếp:",
-        tiles: ["赢得尊重", "努力", "才能", "。"],
-        correctAnswer: ["努力", "才能", "赢得尊重", "。"],
-        explanation: "赢得 (giành được), 尊重 (sự tôn trọng). Chỉ nỗ lực mới giành được sự tôn trọng.",
+        "id": "i-cv-4-5",
+        "type": "fill_in_blank",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "từ_vựng_hsk4"
+        ],
+        "prompt": "Trích H41001 (Câu 47): \"因为天气原因，原定今天的比赛______到下周举行。\" (Vì lý do thời tiết, cuộc thi dự kiến hôm nay hoãn sang tuần sau.)",
+        "options": [
+          "推迟",
+          "完成",
+          "坚持",
+          "负责"
+        ],
+        "correctAnswer": "推迟",
+        "explanation": "推迟 (tuīchí) = hoãn lại, dời lại."
       },
       {
-        id: "i-cv-4-9",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["thành_ngữ"],
-        prompt: "成语 '爱岗敬业' 所体现的职业精神是：",
-        options: ["只关心薪水不关心工作成果", "经常跳槽换工作寻找机会", "在工作时间偷懒不负责任", "热爱本职岗位，工作认真负责严谨"],
-        correctAnswer: "热爱本职岗位，工作认真负责严谨",
-        explanation: "爱岗 (yêu vị trí công tác) + 敬业 (kính trọng nghề nghiệp).",
+        "id": "i-cv-4-6",
+        "type": "pinyin_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của từ \"责任感\" (tinh thần trách nhiệm, Câu 93 · H41001):",
+        "options": [
+          "zérèngǎn",
+          "zérěngǎn",
+          "zhérèngǎn",
+          "zèrèngān"
+        ],
+        "correctAnswer": "zérèngǎn",
+        "explanation": "责 (zé) + 任 (rèn) + 感 (gǎn)."
       },
       {
-        id: "i-cv-4-10",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-cong-viec",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Chúc mừng bạn được thăng chức làm giám đốc bộ phận!'",
-        tiles: ["恭喜你晋升为", "部门经理", "！"],
-        correctAnswer: ["恭喜你晋升为", "部门经理", "！"],
-        explanation: "恭喜 (chúc mừng), 部门经理 (giám đốc bộ phận).",
-        pinyin: "Gōngxǐ nǐ jìnshēng wéi bùmén jīnglǐ!",
+        "id": "i-cv-4-7",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 68): \"调查发现，阅读能力强的人，不仅工作表现更好，而且工资往往也更高。\" — Đoạn văn nói lên điều gì?",
+        "options": [
+          "Đọc sách không liên quan đến thu nhập",
+          "Người có năng lực đọc hiểu tốt thường làm việc hiệu quả và lương cao hơn",
+          "Chỉ cần lương cao là đọc hiểu tốt",
+          "Mọi người đều không thích đọc sách"
+        ],
+        "correctAnswer": "Người có năng lực đọc hiểu tốt thường làm việc hiệu quả và lương cao hơn",
+        "explanation": "不仅……而且…… (không những... mà còn...): biểu hiện công việc tốt hơn và mức lương thường cao hơn."
       },
-    ],
+      {
+        "id": "i-cv-4-8",
+        "type": "listen_word_order",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "xếp_câu"
+        ],
+        "chineseText": "代表们决定结束会议。",
+        "pinyin": "Dàibiǎomen juédìng jiéshù huìyì.",
+        "prompt": "Nghe (Câu 94 · H41001) và sắp xếp lại câu:",
+        "tiles": [
+          "结束",
+          "代表们",
+          "会议",
+          "决定",
+          "。"
+        ],
+        "correctAnswer": [
+          "代表们",
+          "决定",
+          "结束",
+          "会议",
+          "。"
+        ],
+        "explanation": "代表们 (các đại biểu) + 决定 (quyết định) + 结束会议 (kết thúc cuộc họp)."
+      },
+      {
+        "id": "i-cv-4-9",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 76): \"做生意之前，一定要先做好市场调查，了解顾客真正需要什么。\" — Trước khi kinh doanh cần làm gì?",
+        "options": [
+          "Vay thật nhiều tiền ngay",
+          "Khảo sát thị trường và tìm hiểu nhu cầu khách hàng",
+          "Thuê thật nhiều nhân viên",
+          "Mở cửa hàng thật lớn"
+        ],
+        "correctAnswer": "Khảo sát thị trường và tìm hiểu nhu cầu khách hàng",
+        "explanation": "做好市场调查，了解顾客真正需要什么 = làm tốt khảo sát thị trường, hiểu rõ khách hàng thực sự cần gì."
+      },
+      {
+        "id": "i-cv-4-10",
+        "type": "word_order",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-cong-viec",
+        "tags": [
+          "h41001",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp câu chuẩn HSK 4 (Câu 93 · H41001): \"Điều một cảnh sát đủ tiêu chuẩn cần nhất là tinh thần trách nhiệm.\"",
+        "tiles": [
+          "最需要的是",
+          "一个合格的警察",
+          "责任感",
+          "。"
+        ],
+        "correctAnswer": [
+          "一个合格的警察",
+          "最需要的是",
+          "责任感",
+          "。"
+        ],
+        "explanation": "合格 (đủ tiêu chuẩn/đạt yêu cầu), 责任感 (tinh thần trách nhiệm).",
+        "pinyin": "Yí gè hégé de jǐngchá zuì xūyào de shì zérèngǎn."
+      }
+    ]
   },
 
   // ==================== TOPIC: SỨC KHỎE & ĐỜI SỐNG ====================
@@ -1490,300 +1937,526 @@ export const intermediateExams: Exam[] = [
     ],
   },
   {
-    id: "inter-suc-khoe-3",
-    topicId: "inter-suc-khoe",
-    levelId: "intermediate",
-    title: "Tâm lý, Giảm stress & Cân bằng cuộc sống",
-    description: "Sức khỏe tinh thần: 压力, 放松, 心情, 烦恼, 调节.",
-    questions: [
+    "id": "inter-suc-khoe-3",
+    "topicId": "inter-suc-khoe",
+    "levelId": "intermediate",
+    "title": "HSK 3–4 chuẩn: Tâm lý, Thói quen & Đối nhân xử thế",
+    "description": "Câu hỏi luyện tập chuẩn HSK 3–4 (H31001 & H41001) về cảm xúc, thói quen sinh hoạt và cách ứng xử.",
+    "questions": [
       {
-        id: "i-sk-3-1",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["tâm_lý"],
-        prompt: "Sắp xếp: 'Gần đây áp lực công việc của tôi rất lớn.'",
-        tiles: ["我最近", "工作压力", "非常大", "。"],
-        correctAnswer: ["我最近", "工作压力", "非常大", "。"],
-        explanation: "工作压力 (áp lực công việc). Pinyin: Wǒ zuìjìn gōngzuò yālì fēicháng dà.",
-      },
-      {
-        id: "i-sk-3-2",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["từ_trái_nghĩa"],
-        prompt: "Từ trái nghĩa với '紧张' (căng thẳng/hồi hộp) là:",
-        options: ["难过 (nánguò)", "着急 (zháojí)", "放松 (fàngsōng)", "害怕 (hàipà)"],
-        correctAnswer: "放松 (fàngsōng)",
-        explanation: "放松 = thư giãn/thả lỏng.",
-      },
-      {
-        id: "i-sk-3-3",
-        type: "fill_in_blank",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["tâm_trạng"],
-        prompt: "Điền danh từ: '听音乐能让人___变好。' (Nghe nhạc có thể khiến tâm trạng con người trở nên tốt hơn.)",
-        options: ["友情 (yǒuqíng)", "事情 (shìqing)", "感情 (gǎnqíng)", "心情 (xīnqíng)"],
-        correctAnswer: "心情 (xīnqíng)",
-        explanation: "心情 = tâm trạng/tâm tư.",
-      },
-      {
-        id: "i-sk-3-4",
-        type: "matching",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["cảm_xúc"],
-        prompt: "Ghép các trạng thái cảm xúc:",
-        pairs: [
-          { id: "em1", left: "兴奋 (xīngfèn)", right: "Hưng phấn / Hào hứng" },
-          { id: "em2", left: "难受 (nánshòu)", right: "Khó chịu / Đau lòng" },
-          { id: "em3", left: "羡慕 (xiànmù)", right: "Ngưỡng mộ / Ghen tị tích cực" },
-          { id: "em4", left: "骄傲 (jiāo'ào)", right: "Tự hào / Kiêu ngạo" },
+        "id": "i-sk-3-1",
+        "type": "listen_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h41001",
+          "luyện_nghe"
         ],
-        correctAnswer: { em1: "Hưng phấn / Hào hứng", em2: "Khó chịu / Đau lòng", em3: "Ngưỡng mộ / Ghen tị tích cực", em4: "Tự hào / Kiêu ngạo" },
-        explanation: "Từ vựng biểu đạt tâm trạng và trạng thái cảm xúc ở HSK 4.",
+        "prompt": "Nghe (Câu 79 · H41001) — Khi trẻ con nổi nóng (发脾气), cha mẹ nên làm gì?",
+        "chineseText": "孩子发脾气时，家长先不要批评，应该等他冷静下来再沟通。",
+        "pinyin": "Háizi fā píqi shí, jiāzhǎng xiān búyào pīpíng, yīnggāi děng tā lěngjìng xiàlái zài gōutōng.",
+        "options": [
+          "Lập tức mắng mỏ thật nặng",
+          "Đừng vội phê bình, đợi trẻ bình tĩnh lại rồi mới trao đổi",
+          "Mặc kệ không quan tâm",
+          "Mua đồ chơi ngay lập tức"
+        ],
+        "correctAnswer": "Đừng vội phê bình, đợi trẻ bình tĩnh lại rồi mới trao đổi",
+        "explanation": "先不要批评 (trước tiên đừng phê bình), 等他冷静下来再沟通 (đợi trẻ bình tĩnh lại rồi mới giao tiếp)."
       },
       {
-        id: "i-sk-3-5",
-        type: "listen_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，说话人给出的心理建议是：",
-        chineseText: "学会调节自己的情绪，保持积极乐观的心态。",
-        pinyin: "Xuéhuì tiáojié zìjǐ de qíngxù, bǎochí jījí lèguān de xīntài.",
-        options: ["学会调节情绪，保持积极乐观的心态", "压力是帮助我们取得成功的动力", "应当花时间独自一人去旅行放松", "遇到困难时要及时与同事倾诉"],
-        correctAnswer: "学会调节情绪，保持积极乐观的心态",
-        explanation: "调节情绪 (điều tiết cảm xúc), 积极乐观 (tích cực lạc quan), 心态 (tâm thái).",
+        "id": "i-sk-3-2",
+        "type": "fill_in_blank",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h41001",
+          "từ_vựng"
+        ],
+        "prompt": "Trích H41001 (Câu 75): \"人不可能不犯错，学会______自己，才能心情愉快地继续前进。\"",
+        "options": [
+          "原谅",
+          "禁止",
+          "推迟",
+          "羡慕"
+        ],
+        "correctAnswer": "原谅",
+        "explanation": "原谅 (yuánliàng) = tha thứ (原谅自己 = tha thứ cho bản thân)."
       },
       {
-        id: "i-sk-3-6",
-        type: "pinyin_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["phiên_âm"],
-        prompt: "Pinyin chuẩn của từ '烦恼' (phiền não/buồn rầu) là:",
-        options: ["fānnǎo", "fánnǎo", "fánlǎo", "fànnǎo"],
-        correctAnswer: "fánnǎo",
-        explanation: "烦 (fán, thanh 2) + 恼 (nǎo, thanh 3).",
+        "id": "i-sk-3-3",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 80): \"真正的朋友不仅在你成功时为你高兴，更会在你遇到困难时伸出援手。\" — Người bạn thực sự là người như thế nào?",
+        "options": [
+          "Chỉ xuất hiện khi bạn giàu có",
+          "Chúc mừng khi bạn thành công và giúp đỡ khi bạn gặp khó khăn",
+          "Luôn ghen tị với bạn",
+          "Không bao giờ liên lạc"
+        ],
+        "correctAnswer": "Chúc mừng khi bạn thành công và giúp đỡ khi bạn gặp khó khăn",
+        "explanation": "不仅……更…… (không những... mà còn hơn thế nữa...)."
       },
       {
-        id: "i-sk-3-7",
-        type: "short_translate",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Đừng lo lắng, tất cả rồi sẽ ổn thôi.'",
-        correctAnswer: ["别担心一切都会好起来的", "不要担心，一切都会好的", "别着急一切都会好起来的"],
-        explanation: "别担心 (đừng lo), 一切都会好起来的 (mọi chuyện rồi sẽ tốt đẹp lên).",
+        "id": "i-sk-3-4",
+        "type": "matching",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h41001",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng tâm lý & sinh hoạt chuẩn HSK 3–4:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "冷静",
+            "right": "Bình tĩnh"
+          },
+          {
+            "id": "p2",
+            "left": "原谅",
+            "right": "Tha thứ"
+          },
+          {
+            "id": "p3",
+            "left": "密码",
+            "right": "Mật khẩu"
+          },
+          {
+            "id": "p4",
+            "left": "害羞",
+            "right": "Ngại ngùng / Nhút nhát"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Bình tĩnh",
+          "p2": "Tha thứ",
+          "p3": "Mật khẩu",
+          "p4": "Ngại ngùng / Nhút nhát"
+        },
+        "explanation": "Các từ trích từ H41001 (Câu 74, 75, 79, 85)."
       },
       {
-        id: "i-sk-3-8",
-        type: "listen_word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["luyện_nghe"],
-        chineseText: "笑一笑，十年少。",
-        pinyin: "Xiào yí xiào, shí nián shào.",
-        prompt: "Nghe và sắp xếp câu châm ngôn:",
-        tiles: ["十年少", "笑一笑", "，", "。"],
-        correctAnswer: ["笑一笑", "，", "十年少", "。"],
-        explanation: "Tục ngữ tiếng Trung: Một nụ cười bằng mười thang thuốc bổ (Cười một tiếng trẻ ra 10 tuổi).",
+        "id": "i-sk-3-5",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h31001",
+          "luyện_nghe"
+        ],
+        "prompt": "Nghe (Câu 69 · H31001) — Người nói đã mua những loại quả gì?",
+        "chineseText": "我今天去水果店买了香蕉、葡萄和西瓜。",
+        "pinyin": "Wǒ jīntiān qù shuǐguǒdiàn mǎi le xiāngjiāo, pútao hé xīguā.",
+        "options": [
+          "Táo và cam",
+          "Chuối, nho và dưa hấu",
+          "Dâu tây và lê",
+          "Xoài và dứa"
+        ],
+        "correctAnswer": "Chuối, nho và dưa hấu",
+        "explanation": "香蕉 (chuối), 葡萄 (nho), 西瓜 (dưa hấu)."
       },
       {
-        id: "i-sk-3-9",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["ngữ_pháp"],
-        prompt: "常用表达 '想得开' 在汉语中形容一个人：",
-        options: ["打开窗户让空气流通", "记忆力非常出色", "心态豁达乐观，不把烦恼放在心上", "构思出一个新的发明"],
-        correctAnswer: "心态豁达乐观，不把烦恼放在心上",
-        explanation: "Bổ ngữ khả năng: 想得开 = nghĩ thông suốt, không cố chấp muộn phiền.",
+        "id": "i-sk-3-6",
+        "type": "pinyin_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h41001",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của từ \"原谅\" (tha thứ):",
+        "options": [
+          "yuánliàng",
+          "yuǎnliàng",
+          "yuánliáng",
+          "yánliàng"
+        ],
+        "correctAnswer": "yuánliàng",
+        "explanation": "原 (yuán, thanh 2) + 谅 (liàng, thanh 4)."
       },
       {
-        id: "i-sk-3-10",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Đi dạo trong công viên có thể giúp bạn giải tỏa áp lực.'",
-        tiles: ["在公园散步", "能帮你缓解", "压力", "。"],
-        correctAnswer: ["在公园散步", "能帮你缓解", "压力", "。"],
-        explanation: "缓解压力 (giải tỏa/giảm bớt áp lực).",
-        pinyin: "Zài gōngyuán sànbù néng bāng nǐ huǎnjiě yālì.",
+        "id": "i-sk-3-7",
+        "type": "short_translate",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h31001",
+          "dịch_câu"
+        ],
+        "prompt": "Dịch sang tiếng Trung (Câu 71 · H31001): \"Em trai vui vẻ cười lên.\"",
+        "correctAnswer": [
+          "弟弟高兴地笑了",
+          "弟弟高兴地笑了。"
+        ],
+        "explanation": "Trợ từ kết cấu \"地\" (de) nối trạng ngữ chỉ trạng thái với động từ: 高兴地笑了."
       },
-    ],
+      {
+        "id": "i-sk-3-8",
+        "type": "listen_word_order",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h41001",
+          "xếp_câu"
+        ],
+        "chineseText": "每天保持好心情对健康很重要。",
+        "pinyin": "Měitiān bǎochí hǎo xīnqíng duì jiànkāng hěn zhòngyào.",
+        "prompt": "Nghe và sắp xếp lại câu:",
+        "tiles": [
+          "对健康",
+          "每天",
+          "好心情",
+          "保持",
+          "很重要",
+          "。"
+        ],
+        "correctAnswer": [
+          "每天",
+          "保持",
+          "好心情",
+          "对健康",
+          "很重要",
+          "。"
+        ],
+        "explanation": "保持好心情 (giữ tâm trạng tốt) + 对健康很重要 (rất quan trọng đối với sức khỏe)."
+      },
+      {
+        "id": "i-sk-3-9",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 85): \"现在生活处处需要密码，密码太简单不安全，太复杂又容易忘记。\" — Nỗi phiền muộn được nhắc đến là gì?",
+        "options": [
+          "Không ai dùng điện thoại nữa",
+          "Mật khẩu đơn giản thì kém an toàn, phức tạp lại dễ quên",
+          "Mật khẩu quá dài không nhập được",
+          "Mọi người đều dùng chung một mật khẩu"
+        ],
+        "correctAnswer": "Mật khẩu đơn giản thì kém an toàn, phức tạp lại dễ quên",
+        "explanation": "太简单不安全，太复杂又容易忘记 = quá đơn giản thì không an toàn, quá phức tạp lại dễ quên."
+      },
+      {
+        "id": "i-sk-3-10",
+        "type": "word_order",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h41001",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp câu: \"Cậu con trai hồi nhỏ rất nhút nhát lớn lên lại trở thành luật sư.\"",
+        "tiles": [
+          "长大后",
+          "小时候",
+          "竟然成了律师",
+          "很害羞的儿子",
+          "。"
+        ],
+        "correctAnswer": [
+          "小时候",
+          "很害羞的儿子",
+          "长大后",
+          "竟然成了律师",
+          "。"
+        ],
+        "explanation": "Trích ý Câu 74 · H41001: 竟然 (không ngờ lại).",
+        "pinyin": "Xiǎoshíhou hěn hàixiū de érzi zhǎngdà hòu jìngrán chéng le lǜshī."
+      }
+    ]
   },
   {
-    id: "inter-suc-khoe-4",
-    topicId: "inter-suc-khoe",
-    levelId: "intermediate",
-    title: "Dinh dưỡng, Ẩm thực dưỡng sinh & Trà đạo",
-    description: "Văn hóa dưỡng sinh Đông y: 养生, 营养, 饮茶, 忌口, 维他命.",
-    questions: [
+    "id": "inter-suc-khoe-4",
+    "topicId": "inter-suc-khoe",
+    "levelId": "intermediate",
+    "title": "Tổng hợp chuẩn HSK 3–4: Sức khỏe, Y tế & Thói quen sống",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 3 (H31001) & HSK 4 (H41001) về khám bệnh, thuốc men và chăm sóc sức khỏe.",
+    "questions": [
       {
-        id: "i-sk-4-1",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["dưỡng_sinh"],
-        prompt: "Sắp xếp: 'Uống trà xanh có rất nhiều lợi ích đối với cơ thể.'",
-        tiles: ["喝绿茶", "对身体有", "很多好处", "。"],
-        correctAnswer: ["喝绿茶", "对身体有", "很多好处", "。"],
-        explanation: "对...有好处 = Có lợi ích đối với...",
-        pinyin: "Hē lǜchá duì shēntǐ yǒu hěn duō hǎochù.",
-      },
-      {
-        id: "i-sk-4-2",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["ẩm_thực_dưỡng_sinh"],
-        prompt: "饮食习惯中的 '清淡' 是指食物的味道和烹饪风格：",
-        options: ["甜腻浓郁口感厚重", "咸度极高下饭", "辛辣刺激让人流泪", "少油少盐不辛辣，味道温和纯正"],
-        correctAnswer: "少油少盐不辛辣，味道温和纯正",
-        explanation: "清淡 = thanh đạm, thanh nhẹ, tốt cho tiêu hóa.",
-      },
-      {
-        id: "i-sk-4-3",
-        type: "fill_in_blank",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["dinh_dưỡng"],
-        prompt: "Chọn từ: '鸡蛋和牛奶富含丰富的___。' (Trứng gà và sữa bò chứa hàm lượng dồi dào chất đạm.)",
-        options: ["蛋白质 (dànbáizhì)", "糖分 (tángfèn)", "脂肪 (zhīfáng)", "色素 (sèsù)"],
-        correctAnswer: "蛋白质 (dànbáizhì)",
-        explanation: "蛋白质 = protein / chất đạm.",
-      },
-      {
-        id: "i-sk-4-4",
-        type: "matching",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["trà_trung_hoa"],
-        prompt: "Ghép các loại danh trà Trung Hoa:",
-        pairs: [
-          { id: "tea1", left: "乌龙茶 (wūlóngchá)", right: "Trà Ô Long" },
-          { id: "tea2", left: "普洱茶 (pǔ'ěrchá)", right: "Trà Phổ Nhĩ" },
-          { id: "tea3", left: "龙井茶 (lóngjǐngchá)", right: "Trà Long Tỉnh" },
-          { id: "tea4", left: "茉莉花茶 (mòlihuāchá)", right: "Trà hoa nhài (trà lài)" },
+        "id": "i-sk-4-1",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h31001",
+          "luyện_nghe",
+          "bệnh_tật"
         ],
-        correctAnswer: { tea1: "Trà Ô Long", tea2: "Trà Phổ Nhĩ", tea3: "Trà Long Tỉnh", tea4: "Trà hoa nhài (trà lài)" },
-        explanation: "Các loại danh trà nổi tiếng trong văn hóa Trung Hoa.",
+        "prompt": "Nghe (Câu 21 · H31001) — Anh ấy bị làm sao?",
+        "chineseText": "他有点儿感冒，而且还发烧了，得去医院看看。",
+        "pinyin": "Tā yǒudiǎnr gǎnmào, érqiě hái fāshāo le, děi qù yīyuàn kànkan.",
+        "options": [
+          "Bị đau răng",
+          "Bị cảm cúm và sốt",
+          "Bị đau dạ dày",
+          "Bị gãy chân"
+        ],
+        "correctAnswer": "Bị cảm cúm và sốt",
+        "explanation": "感冒 (cảm cúm), 发烧 (sốt), 得去医院看看 (phải đi bệnh viện khám)."
       },
       {
-        id: "i-sk-4-5",
-        type: "listen_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，关于生病期间的饮食要求是：",
-        chineseText: "生病期间要饮食清淡，忌吃辛辣油腻的食物。",
-        pinyin: "Shēngbìng qījiān yào yǐnshí qīngdàn, jì chī xīnlà yóunì de shíwù.",
-        options: ["病人只能喝白粥不能吃其他东西", "饮食要清淡，忌吃辛辣油腻的食物", "病人应多吃肥肉补充体力", "病情好转后应立即吃辛辣食物"],
-        correctAnswer: "饮食要清淡，忌吃辛辣油腻的食物",
-        explanation: "忌 (kiêng cữ), 辛辣 (cay nồng), 油腻 (dầu mỡ ngấy).",
+        "id": "i-sk-4-2",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h31001",
+          "luyện_nghe",
+          "sinh_hoạt"
+        ],
+        "prompt": "Nghe (Câu 40 · H31001) — Tại sao người nói không nghe điện thoại?",
+        "chineseText": "不好意思，刚才我在洗澡，没听见电话响。",
+        "pinyin": "Bù hǎoyìsi, gāngcái wǒ zài xǐzǎo, méi tīngjiàn diànhuà xiǎng.",
+        "options": [
+          "Đang ngủ",
+          "Đang tắm",
+          "Đang ăn cơm",
+          "Quên điện thoại ở công ty"
+        ],
+        "correctAnswer": "Đang tắm",
+        "explanation": "刚才我在洗澡 = Vừa nãy tôi đang tắm."
       },
       {
-        id: "i-sk-4-6",
-        type: "pinyin_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["phiên_âm"],
-        prompt: "Pinyin chuẩn của từ '营养' (dinh dưỡng) là:",
-        options: ["yǐngyǎng", "yīngyǎng", "yíngyǎng", "yíngyāng"],
-        correctAnswer: "yíngyǎng",
-        explanation: "营 (yíng, thanh 2) + 养 (yǎng, thanh 3).",
+        "id": "i-sk-4-3",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 66): \"医学研究证明，用35度左右的温水刷牙，对保护牙齿最有利。\" — Nên đánh răng bằng nước thế nào?",
+        "options": [
+          "Nước thật lạnh",
+          "Nước sôi 100 độ",
+          "Nước ấm khoảng 35 độ",
+          "Nước muối đặc"
+        ],
+        "correctAnswer": "Nước ấm khoảng 35 độ",
+        "explanation": "用35度左右的温水刷牙 = đánh răng bằng nước ấm khoảng 35 độ."
       },
       {
-        id: "i-sk-4-7",
-        type: "short_translate",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Bảo đảm giấc ngủ đầy đủ là vô cùng quan trọng.'",
-        correctAnswer: ["保证充足的睡眠非常重要", "保证充足的睡眠很重要", "保证充足睡眠很重要"],
-        explanation: "保证 (bảo đảm), 充足的睡眠 (giấc ngủ đầy đủ).",
+        "id": "i-sk-4-4",
+        "type": "matching",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h31001",
+          "h41001",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng sức khỏe chuẩn HSK 3–4 với nghĩa tiếng Việt:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "感冒",
+            "right": "Cảm cúm"
+          },
+          {
+            "id": "p2",
+            "left": "发烧",
+            "right": "Sốt"
+          },
+          {
+            "id": "p3",
+            "left": "温水",
+            "right": "Nước ấm"
+          },
+          {
+            "id": "p4",
+            "left": "脾气",
+            "right": "Tính khí / Nóng nảy"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Cảm cúm",
+          "p2": "Sốt",
+          "p3": "Nước ấm",
+          "p4": "Tính khí / Nóng nảy"
+        },
+        "explanation": "Các từ xuất hiện trong H31001 (Câu 21) và H41001 (Câu 66, 79)."
       },
       {
-        id: "i-sk-4-8",
-        type: "listen_word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["luyện_nghe"],
-        chineseText: "药补不如食补。",
-        pinyin: "Yàobǔ bùrú shíbǔ.",
-        prompt: "Nghe và sắp xếp:",
-        tiles: ["食补", "不如", "药补", "。"],
-        correctAnswer: ["药补", "不如", "食补", "。"],
-        explanation: "Châm ngôn dưỡng sinh: Dùng thuốc bổ không bằng bồi bổ qua đường ăn uống.",
+        "id": "i-sk-4-5",
+        "type": "fill_in_blank",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h31001",
+          "câu_bị_động"
+        ],
+        "prompt": "Trích H31001 (Câu 59): \"医院的房间每天都______护士打扫得很干净。\" (Phòng bệnh viện mỗi ngày đều được y tá quét dọn rất sạch sẽ.)",
+        "options": [
+          "被",
+          "把",
+          "对",
+          "向"
+        ],
+        "correctAnswer": "被",
+        "explanation": "Câu bị động với \"被\": Chủ thể chịu tác động (房间) + 被 + Tác nhân (护士) + Động từ + Bổ ngữ."
       },
       {
-        id: "i-sk-4-9",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["so_sánh_bất_như"],
-        prompt: "比较句型 'A 不如 B' 的含义是：",
-        options: ["A 与 B 完全相同", "A 比 B 更加优秀", "A 与 B 没有任何关联", "A 比不上 B / A 在某些方面逊色于 B"],
-        correctAnswer: "A 比不上 B / A 在某些方面逊色于 B",
-        explanation: "不如 biểu thị sự so sánh kém hơn.",
+        "id": "i-sk-4-6",
+        "type": "pinyin_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "hsk3_khung_mới",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của từ \"健康\" (khỏe mạnh / sức khỏe):",
+        "options": [
+          "jiànkāng",
+          "jiǎnkāng",
+          "jiànkàng",
+          "jiānkāng"
+        ],
+        "correctAnswer": "jiànkāng",
+        "explanation": "健 (jiàn, thanh 4) + 康 (kāng, thanh 1)."
       },
       {
-        id: "i-sk-4-10",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-suc-khoe",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Sức khỏe tốt là tài sản quý giá nhất của đời người.'",
-        tiles: ["身体健康是", "人生最大的", "财富", "。"],
-        correctAnswer: ["身体健康是", "人生最大的", "财富", "。"],
-        explanation: "财富 (tài sản/của cải). Cả câu: Shēntǐ jiànkāng shì rénshēng zuì dà de cáifù.",
+        "id": "i-sk-4-7",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 78): \"成年人每天睡7个小时左右，不仅有利于身体健康，白天的精力也更充沛。\" — Ngủ khoảng bao lâu mỗi ngày là hợp lý?",
+        "options": [
+          "4 tiếng",
+          "Khoảng 7 tiếng",
+          "Hơn 12 tiếng",
+          "Không cần ngủ trưa"
+        ],
+        "correctAnswer": "Khoảng 7 tiếng",
+        "explanation": "每天睡7个小时左右 = mỗi ngày ngủ khoảng 7 tiếng đồng hồ."
       },
-    ],
+      {
+        "id": "i-sk-4-8",
+        "type": "listen_word_order",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h31001",
+          "xếp_câu"
+        ],
+        "chineseText": "那位医生送给他一个礼物。",
+        "pinyin": "Nà wèi yīshēng sòng gěi tā yí gè lǐwù.",
+        "prompt": "Nghe (Câu 74 · H31001) và sắp xếp lại câu:",
+        "tiles": [
+          "送给他",
+          "那位医生",
+          "一个礼物",
+          "。"
+        ],
+        "correctAnswer": [
+          "那位医生",
+          "送给他",
+          "一个礼物",
+          "。"
+        ],
+        "explanation": "Câu hai tân ngữ với \"送给\": Ai đó + 送给 + người nhận + vật được tặng."
+      },
+      {
+        "id": "i-sk-4-9",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 72): \"这种感冒药吃完后容易犯困，因此服药期间最好不要开车。\" — Cần lưu ý gì khi uống loại thuốc cảm này?",
+        "options": [
+          "Phải uống lúc đói",
+          "Thuốc dễ gây buồn ngủ, không nên lái xe khi đang dùng thuốc",
+          "Không được uống nước ấm",
+          "Phải tập thể dục mạnh ngay"
+        ],
+        "correctAnswer": "Thuốc dễ gây buồn ngủ, không nên lái xe khi đang dùng thuốc",
+        "explanation": "容易犯困 (dễ buồn ngủ), 最好不要开车 (tốt nhất không nên lái xe)."
+      },
+      {
+        "id": "i-sk-4-10",
+        "type": "word_order",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-suc-khoe",
+        "tags": [
+          "h41001",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp câu chuẩn HSK 4 (Câu 88 · H41001): \"Chiếc ghế này được cung cấp dành riêng cho người cao tuổi.\"",
+        "tiles": [
+          "是专为",
+          "这椅子",
+          "提供的",
+          "老年人",
+          "。"
+        ],
+        "correctAnswer": [
+          "这椅子",
+          "是专为",
+          "老年人",
+          "提供的",
+          "。"
+        ],
+        "explanation": "Cấu trúc nhấn mạnh \"是……的\" kết hợp với \"专为\" (dành riêng cho).",
+        "pinyin": "Zhè yǐzi shì zhuānwèi lǎoniánrén tígōng de."
+      }
+    ]
   },
 
   // ==================== TOPIC: SỞ THÍCH & VĂN HÓA ====================
@@ -2086,302 +2759,526 @@ export const intermediateExams: Exam[] = [
     ],
   },
   {
-    id: "inter-giai-tri-3",
-    topicId: "inter-giai-tri",
-    levelId: "intermediate",
-    title: "Thư pháp, Trà đạo & Cờ tướng (Cầm kỳ thi họa)",
-    description: "Tứ nghệ cổ điển: 书法, 毛笔, 围棋, 中国结, 剪纸.",
-    questions: [
+    "id": "inter-giai-tri-3",
+    "topicId": "inter-giai-tri",
+    "levelId": "intermediate",
+    "title": "HSK 3–4 chuẩn: Đọc sách, Trang phục & Tính cách",
+    "description": "Câu hỏi luyện tập chuẩn HSK 3–4 (H31001 & H41001) về đọc báo, màu sắc trang phục, sở thích và giao lưu.",
+    "questions": [
       {
-        id: "i-gtri-3-1",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["thư_pháp"],
-        prompt: "Sắp xếp câu: 'Luyện viết thư pháp có thể rèn luyện tính kiên nhẫn.'",
-        tiles: ["练习书法", "可以培养", "人的耐心", "。"],
-        correctAnswer: ["练习书法", "可以培养", "人的耐心", "。"],
-        explanation: "培养 (bồi dưỡng/rèn luyện), 耐心 (tính kiên nhẫn).",
-        pinyin: "Liànxí shūfǎ kěyǐ péiyǎng rén de nàixīn.",
-      },
-      {
-        id: "i-gtri-3-2",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["văn_phòng_tứ_bảo"],
-        prompt: "中国传统文人书房中的 '文房四宝' 是指：",
-        options: ["刀、印、盒、尺", "茶、画、琴、棋", "笔、墨、纸、砚", "桌、椅、书、灯"],
-        correctAnswer: "笔、墨、纸、砚",
-        explanation: "文房四宝: 笔 (bút lông), 墨 (thỏi mực), 纸 (giấy tuyên), 砚 (nghiên mài mực).",
-      },
-      {
-        id: "i-gtri-3-3",
-        type: "fill_in_blank",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["cắt_giấy"],
-        prompt: "Môn nghệ thuật dân gian cắt giấy đỏ dán cửa sổ gọi là: '中国传统民间艺术___。'",
-        options: ["折纸 (zhézhǐ)", "画画 (huàhuà)", "刺绣 (cìxiù)", "剪纸 (jiǎnzhǐ)"],
-        correctAnswer: "剪纸 (jiǎnzhǐ)",
-        explanation: "剪纸 = nghệ thuật cắt giấy trang trí dân gian.",
-      },
-      {
-        id: "i-gtri-3-4",
-        type: "matching",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["tứ_nghệ"],
-        prompt: "Ghép khái niệm 'Cầm - Kỳ - Thi - Họa' (琴棋书画):",
-        pairs: [
-          { id: "art1", left: "琴 (qín)", right: "Đánh đàn Cổ Cầm" },
-          { id: "art2", left: "棋 (qí)", right: "Đánh cờ vây / Cờ tướng" },
-          { id: "art3", left: "书 (shū)", right: "Viết thư pháp chữ Hán" },
-          { id: "art4", left: "画 (huà)", right: "Vẽ tranh thủy mặc" },
+        "id": "i-gtri-3-1",
+        "type": "listen_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h41001",
+          "luyện_nghe"
         ],
-        correctAnswer: { art1: "Đánh đàn Cổ Cầm", art2: "Đánh cờ vây / Cờ tướng", art3: "Viết thư pháp chữ Hán", art4: "Vẽ tranh thủy mặc" },
-        explanation: "Bốn tài nghệ tao nhã của văn nhân quân tử thời cổ đại.",
+        "prompt": "Nghe (Câu 83 · H41001) — Màu sắc quần áo phản ánh điều gì?",
+        "chineseText": "人们选择衣服的颜色，往往能反映出一个人的性格特点。",
+        "pinyin": "Rénmen xuǎnzé yīfu de yánsè, wǎngwǎng néng fǎnyìng chū yí gè rén de xìnggé tèdiǎn.",
+        "options": [
+          "Giá tiền của bộ quần áo",
+          "Đặc điểm tính cách của một người",
+          "Thời tiết của ngày hôm đó",
+          "Nghề nghiệp của người bán hàng"
+        ],
+        "correctAnswer": "Đặc điểm tính cách của một người",
+        "explanation": "反映出一个人的性格特点 = phản ánh đặc điểm tính cách của một người."
       },
       {
-        id: "i-gtri-3-5",
-        type: "listen_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，中国结在传统民俗中所代表的文化象征是：",
-        chineseText: "中国结象征着团结、平安与吉祥。",
-        pinyin: "Zhōngguójié xiàngzhèng zhe tuánjié, píng'ān yǔ jíxiáng.",
-        options: ["象征着团结、平安与吉祥", "通常用来招财进宝祈求生意兴隆", "中国结仅在婚庆时悬挂", "中国结起源于清朝时期"],
-        correctAnswer: "象征着团结、平安与吉祥",
-        explanation: "中国结 (dây kết cát tường Trung Quốc), 象征 (tượng trưng), 吉祥 (may mắn tốt lành).",
+        "id": "i-gtri-3-2",
+        "type": "fill_in_blank",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h31001",
+          "lượng_từ"
+        ],
+        "prompt": "Trích H31001 (Câu 60): \"今天下午我们只有两______音乐课。\"",
+        "options": [
+          "节",
+          "刻",
+          "件",
+          "张"
+        ],
+        "correctAnswer": "节",
+        "explanation": "Lượng từ \"节\" (jié) dùng cho tiết học (一节课 / 两节课)."
       },
       {
-        id: "i-gtri-3-6",
-        type: "pinyin_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["phiên_âm"],
-        prompt: "Pinyin chuẩn của từ '毛笔' (bút lông) là:",
-        options: ["máobí", "máobǐ", "mǎobǐ", "māobǐ"],
-        correctAnswer: "máobǐ",
-        explanation: "毛 (máo, thanh 2) + 笔 (bǐ, thanh 3).",
+        "id": "i-gtri-3-3",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 71): \"爷爷每天早上都要一边喝茶，一边读报纸，这已经成了他的习惯。\" — Thói quen buổi sáng của ông nội là gì?",
+        "options": [
+          "Vừa uống trà vừa đọc báo",
+          "Chạy bộ trong công viên",
+          "Nghe nhạc cổ điển",
+          "Đi câu cá"
+        ],
+        "correctAnswer": "Vừa uống trà vừa đọc báo",
+        "explanation": "一边……一边…… (vừa... vừa...) diễn tả hai hành động xảy ra đồng thời."
       },
       {
-        id: "i-gtri-3-7",
-        type: "short_translate",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Tôi rất thích văn hóa truyền thống Trung Quốc.'",
-        correctAnswer: ["我很喜欢中国传统文化", "我非常喜欢中国传统文化", "我很喜欢中国传统文化。"],
-        explanation: "传统文化 (văn hóa truyền thống).",
+        "id": "i-gtri-3-4",
+        "type": "matching",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h31001",
+          "h41001",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng giải trí & đời sống chuẩn HSK 3–4:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "故事",
+            "right": "Câu chuyện"
+          },
+          {
+            "id": "p2",
+            "left": "报纸",
+            "right": "Báo chí"
+          },
+          {
+            "id": "p3",
+            "left": "性格",
+            "right": "Tính cách"
+          },
+          {
+            "id": "p4",
+            "left": "葡萄酒",
+            "right": "Rượu vang nho"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Câu chuyện",
+          "p2": "Báo chí",
+          "p3": "Tính cách",
+          "p4": "Rượu vang nho"
+        },
+        "explanation": "Các từ xuất hiện trong H31001 (Câu 62) và H41001 (Câu 67, 71, 83)."
       },
       {
-        id: "i-gtri-3-8",
-        type: "listen_word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["luyện_nghe"],
-        chineseText: "字如其人，见字如面。",
-        pinyin: "Zì rú qí rén, jiàn zì rú miàn.",
-        prompt: "Nghe và sắp xếp:",
-        tiles: ["字如其人", "，", "见字如面", "。"],
-        correctAnswer: ["字如其人", "，", "见字如面", "。"],
-        explanation: "Nét chữ nết người (Nhìn chữ viết biết tính cách con người; thấy nét chữ như thấy mặt).",
+        "id": "i-gtri-3-5",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h31001",
+          "luyện_nghe"
+        ],
+        "prompt": "Nghe (Câu 62 · H31001) — Người viết cần hoàn thành bài viết dài bao nhiêu chữ?",
+        "chineseText": "老师要求我们用中文写一个一百字左右的小故事。",
+        "pinyin": "Lǎoshī yāoqiú wǒmen yòng Zhōngwén xiě yí gè yìbǎi zì zuǒyòu de xiǎo gùshi.",
+        "options": [
+          "Khoảng 50 chữ",
+          "Khoảng 100 chữ",
+          "Khoảng 500 chữ",
+          "Khoảng 1.000 chữ"
+        ],
+        "correctAnswer": "Khoảng 100 chữ",
+        "explanation": "一百字左右的小故事 = câu chuyện nhỏ khoảng 100 chữ."
       },
       {
-        id: "i-gtri-3-9",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["thể_chữ"],
-        prompt: "形体方正、笔画平直、现代报刊书籍最通用的规范书体是：",
-        options: ["行书", "草书", "楷书", "篆书"],
-        correctAnswer: "楷书",
-        explanation: "楷书 (Khải thư) là thể chữ mẫu mực, rõ ràng, ngay ngắn.",
+        "id": "i-gtri-3-6",
+        "type": "pinyin_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h41001",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của từ \"性格\" (tính cách):",
+        "options": [
+          "xìnggé",
+          "xīnggé",
+          "xìnggě",
+          "xínggè"
+        ],
+        "correctAnswer": "xìnggé",
+        "explanation": "性 (xìng, thanh 4) + 格 (gé, thanh 2)."
       },
       {
-        id: "i-gtri-3-10",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Bức tranh thủy mặc này vẽ hoa sen rất sống động.'",
-        tiles: ["这幅水墨画", "把荷花画得", "栩栩如生", "。"],
-        correctAnswer: ["这幅水墨画", "把荷花画得", "栩栩如生", "。"],
-        explanation: "水墨画 (tranh thủy mặc), 荷花 (hoa sen), 栩栩如生 (sống động như thật).",
-        pinyin: "Zhè fú shuǐmòhuà bǎ héhuā huà de xǔxǔ-rúshēng.",
+        "id": "i-gtri-3-7",
+        "type": "short_translate",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h31001",
+          "dịch_câu"
+        ],
+        "prompt": "Dịch sang tiếng Trung: \"Tôi thích uống cà phê ở quán bên cạnh công ty.\"",
+        "correctAnswer": [
+          "我喜欢在公司旁边喝咖啡",
+          "我喜欢在公司旁边喝咖啡。",
+          "我喜欢在公司旁边的咖啡馆喝咖啡",
+          "我喜欢在公司旁边的咖啡馆喝咖啡。"
+        ],
+        "explanation": "Trích ý Câu 66 · H31001: 在公司旁边喝咖啡."
       },
-    ],
+      {
+        "id": "i-gtri-3-8",
+        "type": "listen_word_order",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h41001",
+          "xếp_câu"
+        ],
+        "chineseText": "那本小说的作者很有名。",
+        "pinyin": "Nà běn xiǎoshuō de zuòzhě hěn yǒumíng.",
+        "prompt": "Nghe (Câu 92 · H41001) và sắp xếp lại câu:",
+        "tiles": [
+          "作者",
+          "那本小说的",
+          "很有名",
+          "。"
+        ],
+        "correctAnswer": [
+          "那本小说的",
+          "作者",
+          "很有名",
+          "。"
+        ],
+        "explanation": "那本小说的作者 = tác giả của cuốn tiểu thuyết kia."
+      },
+      {
+        "id": "i-gtri-3-9",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 67): \"大多数葡萄酒的酒瓶底部都有一个凹进去的设计，这样放起来更稳。\" — Thiết kế lõm ở đáy chai rượu vang nhằm mục đích gì?",
+        "options": [
+          "Để chai đứng vững hơn",
+          "Để giảm lượng rượu",
+          "Để dễ mở nắp hơn",
+          "Để chai nhẹ hơn"
+        ],
+        "correctAnswer": "Để chai đứng vững hơn",
+        "explanation": "放起来更稳 = đặt xuống vững vàng hơn."
+      },
+      {
+        "id": "i-gtri-3-10",
+        "type": "word_order",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h31001",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp câu: \"Ông ấy luôn luôn rất thích đọc sách.\"",
+        "tiles": [
+          "喜欢",
+          "他",
+          "看书",
+          "一直很",
+          "。"
+        ],
+        "correctAnswer": [
+          "他",
+          "一直很",
+          "喜欢",
+          "看书",
+          "。"
+        ],
+        "explanation": "Phó từ \"一直\" (luôn luôn, suốt) trích từ Câu 57 · H31001.",
+        "pinyin": "Tā yìzhí hěn xǐhuan kànshū."
+      }
+    ]
   },
   {
-    id: "inter-giai-tri-4",
-    topicId: "inter-giai-tri",
-    levelId: "intermediate",
-    title: "Văn học cổ điển & Tứ đại danh tác",
-    description: "Khám phá 4 kiệt tác văn học: 西游记, 三国演义, 水浒传, 红楼梦.",
-    questions: [
+    "id": "inter-giai-tri-4",
+    "topicId": "inter-giai-tri",
+    "levelId": "intermediate",
+    "title": "Tổng hợp chuẩn HSK 3–4: Giải trí, Thể thao & Nghệ thuật",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 3 (H31001) & HSK 4 (H41001) về bóng đá, biểu diễn, Kinh kịch, điện ảnh và tiểu thuyết.",
+    "questions": [
       {
-        id: "i-gtri-4-1",
-        type: "matching",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["tứ_đại_danh_tác"],
-        prompt: "Ghép tên 'Tứ đại danh tác' Trung Hoa với tên tiếng Việt:",
-        pairs: [
-          { id: "nv1", left: "《西游记》 (Xīyóujì)", right: "Tây Du Ký" },
-          { id: "nv2", left: "《三国演义》 (Sānguó Yǎnyì)", right: "Tam Quốc Diễn Nghĩa" },
-          { id: "nv3", left: "《水浒传》 (Shuǐhǔzhuàn)", right: "Thủy Hử" },
-          { id: "nv4", left: "《红楼梦》 (Hónglóumèng)", right: "Hồng Lâu Mộng" },
+        "id": "i-gtri-4-1",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h31001",
+          "luyện_nghe",
+          "thể_thao"
         ],
-        correctAnswer: { nv1: "Tây Du Ký", nv2: "Tam Quốc Diễn Nghĩa", nv3: "Thủy Hử", nv4: "Hồng Lâu Mộng" },
-        explanation: "Bốn bộ tiểu thuyết vĩ đại nhất của văn học cổ điển Trung Hoa.",
+        "prompt": "Nghe (Câu 27 · H31001) — Tối mai có sự kiện gì?",
+        "chineseText": "明天晚上八点有一场精彩的足球比赛。",
+        "pinyin": "Míngtiān wǎnshang bā diǎn yǒu yì chǎng jīngcǎi de zúqiú bǐsài.",
+        "options": [
+          "Buổi hòa nhạc",
+          "Trận đấu bóng đá",
+          "Cuộc thi bơi lội",
+          "Buổi triển lãm tranh"
+        ],
+        "correctAnswer": "Trận đấu bóng đá",
+        "explanation": "一场足球比赛 = một trận đấu bóng đá (lượng từ 场 chǎng dùng cho trận đấu, buổi diễn)."
       },
       {
-        id: "i-gtri-4-2",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["nhân_vật"],
-        prompt: "Nhân vật Tôn Ngộ Không (孙悟空 - Tề Thiên Đại Thánh) là nhân vật chính trong tác phẩm nào?",
-        options: ["《红楼梦》", "《三国演义》", "《水浒传》", "《西游记》"],
-        correctAnswer: "《西游记》",
-        explanation: "孙悟空 thần thông biến hóa là linh hồn của tác phẩm Tây Du Ký.",
+        "id": "i-gtri-4-2",
+        "type": "listen_choice",
+        "hskLevel": 3,
+        "version": 1,
+        "difficulty": 3,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h31001",
+          "luyện_nghe",
+          "biểu_diễn"
+        ],
+        "prompt": "Nghe (Câu 37 · H31001) — Buổi biểu diễn bắt đầu lúc mấy giờ?",
+        "chineseText": "演出下午两点半准时开始，我们早点儿去吧。",
+        "pinyin": "Yǎnchū xiàwǔ liǎng diǎn bàn zhǔnshí kāishǐ, wǒmen zǎodiǎnr qù ba.",
+        "options": [
+          "2:00 chiều",
+          "2:30 chiều",
+          "3:30 chiều",
+          "7:30 tối"
+        ],
+        "correctAnswer": "2:30 chiều",
+        "explanation": "下午两点半 = 2 giờ 30 chiều."
       },
       {
-        id: "i-gtri-4-3",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["nhân_vật_tam_quốc"],
-        prompt: "Sắp xếp: 'Gia Cát Lượng là hiện thân của trí tuệ tuyệt đỉnh.'",
-        tiles: ["诸葛亮是", "智慧的", "化身", "。"],
-        correctAnswer: ["诸葛亮是", "智慧的", "化身", "。"],
-        explanation: "诸葛亮 (Gia Cát Lượng), 智慧 (trí tuệ), 化身 (hiện thân).",
-        pinyin: "Zhūgě Liàng shì zhìhuì de huàshēn.",
+        "id": "i-gtri-4-3",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h41001",
+          "đọc_hiểu",
+          "nghệ_thuật"
+        ],
+        "prompt": "Trích H41001 (Câu 73): \"京剧是中国著名的传统艺术，对不少现代音乐的创作也产生了重要影响。\" — Nhận định nào đúng về Kinh kịch?",
+        "options": [
+          "Kinh kịch chỉ mới xuất hiện gần đây",
+          "Kinh kịch có ảnh hưởng quan trọng đến sáng tác âm nhạc hiện đại",
+          "Kinh kịch không liên quan đến âm nhạc",
+          "Hiện nay không còn ai xem Kinh kịch"
+        ],
+        "correctAnswer": "Kinh kịch có ảnh hưởng quan trọng đến sáng tác âm nhạc hiện đại",
+        "explanation": "对……产生了重要影响 = tạo ra ảnh hưởng quan trọng đối với..."
       },
       {
-        id: "i-gtri-4-4",
-        type: "fill_in_blank",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["đọc_sách"],
-        prompt: "Chọn bổ ngữ khả năng: '这本古典小说太深奥了，我看不___。' (Cuốn tiểu thuyết cổ điển này sâu xa quá, tôi không hiểu nổi.)",
-        options: ["懂 (dǒng)", "到 (dào)", "见 (jiàn)", "完 (wán)"],
-        correctAnswer: "懂 (dǒng)",
-        explanation: "Bổ ngữ khả năng phủ định: 看不懂 (đọc không hiểu nổi).",
+        "id": "i-gtri-4-4",
+        "type": "matching",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h31001",
+          "h41001",
+          "từ_vựng"
+        ],
+        "prompt": "Nối từ vựng văn hóa – giải trí chuẩn HSK 3–4:",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "表演",
+            "right": "Biểu diễn"
+          },
+          {
+            "id": "p2",
+            "left": "京剧",
+            "right": "Kinh kịch"
+          },
+          {
+            "id": "p3",
+            "left": "小说",
+            "right": "Tiểu thuyết"
+          },
+          {
+            "id": "p4",
+            "left": "无声电影",
+            "right": "Phim câm"
+          }
+        ],
+        "correctAnswer": {
+          "p1": "Biểu diễn",
+          "p2": "Kinh kịch",
+          "p3": "Tiểu thuyết",
+          "p4": "Phim câm"
+        },
+        "explanation": "Từ vựng trích từ H31001 (Câu 37) và H41001 (Câu 73, 81, 92)."
       },
       {
-        id: "i-gtri-4-5",
-        type: "listen_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["luyện_nghe"],
-        prompt: "听录音，对古典名著《红楼梦》的文学评价是：",
-        chineseText: "《红楼梦》是中国古代小说的巅峰之作，描写细腻感人。",
-        pinyin: "Hónglóumèng shì Zhōngguó gǔdài xiǎoshuō de diānfēng zhī zuò, miáoxiě xìnì gǎnrén.",
-        options: ["是描写三国时期战争历史的作品", "是中国古代小说的巅峰之作，描写细腻感人", "故事情节非常简短单一", "作者是罗贯中"],
-        correctAnswer: "是中国古代小说的巅峰之作，描写细腻感人",
-        explanation: "巅峰之作 (tác phẩm đỉnh cao), 描写细腻 (miêu tả tinh tế tỉ mỉ).",
+        "id": "i-gtri-4-5",
+        "type": "fill_in_blank",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h41001",
+          "điện_ảnh"
+        ],
+        "prompt": "Trích H41001 (Câu 81): \"早期的电影几乎都是______电影，没有声音，只靠画面讲故事。\" (Phim thời kỳ đầu hầu như đều là phim câm.)",
+        "options": [
+          "无声",
+          "彩色",
+          "流行",
+          "热情"
+        ],
+        "correctAnswer": "无声",
+        "explanation": "无声电影 = phim câm (phim không tiếng)."
       },
       {
-        id: "i-gtri-4-6",
-        type: "pinyin_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["phiên_âm"],
-        prompt: "Pinyin chuẩn của từ '经典' (kinh điển) là:",
-        options: ["jǐngdiǎn", "jīngdiān", "jīngdiǎn", "jìngdiǎn"],
-        correctAnswer: "jīngdiǎn",
-        explanation: "经 (jīng, thanh 1) + 典 (diǎn, thanh 3).",
+        "id": "i-gtri-4-6",
+        "type": "pinyin_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h41001",
+          "phiên_âm"
+        ],
+        "prompt": "Chọn pinyin đúng của động từ \"羡慕\" (ngưỡng mộ / ghen tị, Câu 86 · H41001):",
+        "options": [
+          "xiànmù",
+          "xiánmù",
+          "xuànmù",
+          "xiǎnmǔ"
+        ],
+        "correctAnswer": "xiànmù",
+        "explanation": "羡慕 đọc là xiànmù (cả hai âm tiết thanh 4)."
       },
       {
-        id: "i-gtri-4-7",
-        type: "short_translate",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["dịch_câu"],
-        prompt: "Dịch sang tiếng Trung: 'Đọc sách giúp mở rộng tri thức.'",
-        correctAnswer: ["读书可以丰富知识", "读书能丰富知识", "读书能够增长知识"],
-        explanation: "丰富知识 (làm phong phú tri thức) hoặc 增长知识 (tăng thêm hiểu biết).",
+        "id": "i-gtri-4-7",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 81): \"无声电影虽然没有声音，但演员的动作和表情非常丰富，同样很吸引观众。\" — Phim câm thu hút khán giả nhờ điều gì?",
+        "options": [
+          "Âm thanh sống động",
+          "Động tác và biểu cảm phong phú của diễn viên",
+          "Giá vé rất rẻ",
+          "Kỹ xảo máy tính hiện đại"
+        ],
+        "correctAnswer": "Động tác và biểu cảm phong phú của diễn viên",
+        "explanation": "演员的动作和表情非常丰富 = động tác và biểu cảm của diễn viên rất phong phú."
       },
       {
-        id: "i-gtri-4-8",
-        type: "listen_word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["luyện_nghe"],
-        chineseText: "书中自有黄金屋。",
-        pinyin: "Shū zhōng zì yǒu huángjīnwū.",
-        prompt: "Nghe và sắp xếp ngạn ngữ đọc sách:",
-        tiles: ["黄金屋", "书中", "自有", "。"],
-        correctAnswer: ["书中", "自有", "黄金屋", "。"],
-        explanation: "Ngạn ngữ Nho gia cổ: Trong sách tự có nhà vàng (Học hành đỗ đạt ắt có phú quý hiển vinh).",
+        "id": "i-gtri-4-8",
+        "type": "listen_word_order",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h41001",
+          "xếp_câu"
+        ],
+        "chineseText": "她很羡慕会弹钢琴的人。",
+        "pinyin": "Tā hěn xiànmù huì tán gāngqín de rén.",
+        "prompt": "Nghe (Câu 86 · H41001) và sắp xếp lại câu:",
+        "tiles": [
+          "会弹钢琴",
+          "很羡慕",
+          "她",
+          "的人",
+          "。"
+        ],
+        "correctAnswer": [
+          "她",
+          "很羡慕",
+          "会弹钢琴",
+          "的人",
+          "。"
+        ],
+        "explanation": "弹钢琴 (chơi đàn piano); 会弹钢琴的人 (người biết chơi piano)."
       },
       {
-        id: "i-gtri-4-9",
-        type: "multiple_choice",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["nhân_vật"],
-        prompt: "108 vị anh hùng Lương Sơn Bạc (梁山好汉) là các nhân vật trong tác phẩm nào?",
-        options: ["《西游记》", "《聊斋志异》", "《三国演义》", "《水浒传》"],
-        correctAnswer: "《水浒传》",
-        explanation: "Bộ tiểu thuyết anh hùng hảo hán Thủy Hử (水浒传) của Thi Nại Am.",
+        "id": "i-gtri-4-9",
+        "type": "multiple_choice",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h41001",
+          "đọc_hiểu"
+        ],
+        "prompt": "Trích H41001 (Câu 92 & ngữ cảnh): \"那本小说的作者很有名，他的作品语言幽默，深受年轻读者欢迎。\" — Tác phẩm của tác giả này có đặc điểm gì?",
+        "options": [
+          "Ngôn ngữ hài hước, rất được độc giả trẻ yêu thích",
+          "Rất khó đọc và buồn chán",
+          "Chỉ dành cho trẻ em",
+          "Chưa từng được xuất bản"
+        ],
+        "correctAnswer": "Ngôn ngữ hài hước, rất được độc giả trẻ yêu thích",
+        "explanation": "语言幽默 (ngôn ngữ hài hước), 深受……欢迎 (rất được... đón nhận/yêu thích)."
       },
       {
-        id: "i-gtri-4-10",
-        type: "word_order",
-        hskLevel: 4,
-        version: 1,
-        difficulty: 4,
-        topicId: "inter-giai-tri",
-        tags: ["xếp_câu"],
-        prompt: "Sắp xếp: 'Đọc những tác phẩm kinh điển này sẽ giúp bạn hiểu sâu hơn về lịch sử Trung Quốc.'",
-        tiles: ["阅读这些名著", "能让你更深入了解", "中国历史", "。"],
-        correctAnswer: ["阅读这些名著", "能让你更深入了解", "中国历史", "。"],
-        explanation: "名著 (tác phẩm nổi tiếng), 深入了解 (hiểu sâu sắc).",
-        pinyin: "Yuèdú zhèxiē míngzhù néng ràng nǐ gèng shēnrù liǎojiě Zhōngguó lìshǐ.",
-      },
-    ],
+        "id": "i-gtri-4-10",
+        "type": "word_order",
+        "hskLevel": 4,
+        "version": 1,
+        "difficulty": 4,
+        "topicId": "inter-giai-tri",
+        "tags": [
+          "h41001",
+          "xếp_câu"
+        ],
+        "prompt": "Sắp xếp câu chuẩn HSK 4 (Câu 89 · H41001): \"Tiếng Trung của anh ấy nói rất lưu loát.\"",
+        "tiles": [
+          "说得",
+          "他的中文",
+          "很流利",
+          "。"
+        ],
+        "correctAnswer": [
+          "他的中文",
+          "说得",
+          "很流利",
+          "。"
+        ],
+        "explanation": "Bổ ngữ trình độ với \"得\": Động từ (说) + 得 + Tính từ (很流利).",
+        "pinyin": "Tā de Zhōngwén shuō de hěn liúlì."
+      }
+    ]
   },
 ];
 

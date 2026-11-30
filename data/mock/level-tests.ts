@@ -1,7 +1,7 @@
 import { Exam, LevelId, Question } from "@/types";
 import { basicExams, basicLevelTestSampleExams } from "./exams/basic";
 import { intermediateExams, intermediateLevelTestSampleExams } from "./exams/intermediate";
-import { advancedExams } from "./exams/advanced";
+import { advancedExams, advancedLevelTestSampleExams } from "./exams/advanced";
 import { shuffleArray } from "@/lib/shuffle";
 
 export const allMockExams: Exam[] = [
@@ -65,6 +65,26 @@ export function buildLevelTest(levelId: LevelId, seed?: number): Exam {
       levelId: "intermediate",
       title: `Bài kiểm tra lên cấp - ${levelNames.intermediate}`,
       description: `Đề thi vượt cấp Trung cấp gồm 30 câu chuẩn HSK 3–4 (15 câu HSK 3 + 15 câu HSK 4). Đạt từ 80% (24/30 câu) để mở khóa cấp Nâng cao!`,
+      questions: selected,
+      isLevelTest: true,
+      timeLimitSeconds: 30 * 60, // 30 minutes
+    };
+  }
+
+  if (levelId === "advanced") {
+    const hsk5Sample = advancedLevelTestSampleExams.find((e) => e.id === "adv-hsk5-new-sample")?.questions ?? [];
+    const hsk6Sample = advancedLevelTestSampleExams.find((e) => e.id === "adv-hsk6-new-sample")?.questions ?? [];
+    const combined = [...hsk5Sample, ...hsk6Sample];
+    const selected = combined.length >= 30
+      ? shuffleArray(combined.slice(0, 30), seed)
+      : shuffleArray(getQuestionsByLevel("advanced"), seed).slice(0, 30);
+
+    return {
+      id: "level-test-advanced",
+      topicId: "level-test-topic-advanced",
+      levelId: "advanced",
+      title: `Bài kiểm tra lên cấp - ${levelNames.advanced}`,
+      description: `Đề thi vượt cấp Nâng cao gồm 30 câu chuẩn 新版 HSK 5–6 (15 câu HSK 5 + 15 câu HSK 6). Đạt từ 80% (24/30 câu) để hoàn thành cấp độ cao nhất!`,
       questions: selected,
       isLevelTest: true,
       timeLimitSeconds: 30 * 60, // 30 minutes

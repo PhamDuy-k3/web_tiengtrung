@@ -20,6 +20,7 @@ import {
   basicLevelTestSampleExams,
   intermediateExams,
   intermediateLevelTestSampleExams,
+  advancedLevelTestSampleExams,
 } from "@/data/mock";
 import type { LevelId, Question } from "@/types";
 
@@ -103,6 +104,7 @@ export default function BotRunnerPage() {
       ...allMockExams,
       ...basicLevelTestSampleExams,
       ...intermediateLevelTestSampleExams,
+      ...advancedLevelTestSampleExams,
     ];
     for (const exam of sources) {
       for (const q of exam.questions) {
