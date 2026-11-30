@@ -1,6 +1,6 @@
 import { Exam, LevelId, Question } from "@/types";
-import { basicExams } from "./exams/basic";
-import { intermediateExams } from "./exams/intermediate";
+import { basicExams, basicLevelTestSampleExams } from "./exams/basic";
+import { intermediateExams, intermediateLevelTestSampleExams } from "./exams/intermediate";
 import { advancedExams } from "./exams/advanced";
 import { shuffleArray } from "@/lib/shuffle";
 
@@ -25,16 +25,56 @@ export function getQuestionsByLevel(levelId: LevelId): Question[] {
  * Covers all topics and all 8 question types with a 40-minute time limit.
  */
 export function buildLevelTest(levelId: LevelId, seed?: number): Exam {
-  const pool = getQuestionsByLevel(levelId);
-  const shuffled = shuffleArray(pool, seed);
-  // Pick 40 questions (or all if pool is smaller, but here pool has 120-160 questions)
-  const selected = shuffled.slice(0, 40);
-
   const levelNames: Record<LevelId, string> = {
     basic: "Cơ bản (HSK 1-2)",
     intermediate: "Trung cấp (HSK 3-4)",
     advanced: "Nâng cao (HSK 5-6)",
   };
+
+  if (levelId === "basic") {
+    const hsk1Sample = basicLevelTestSampleExams.find((e) => e.id === "basic-h10000-sample")?.questions ?? [];
+    const hsk2Sample = basicLevelTestSampleExams.find((e) => e.id === "basic-h20901-sample")?.questions ?? [];
+    const combined = [...hsk1Sample, ...hsk2Sample];
+    const selected = combined.length >= 30
+      ? shuffleArray(combined.slice(0, 30), seed)
+      : shuffleArray(getQuestionsByLevel("basic"), seed).slice(0, 30);
+
+    return {
+      id: "level-test-basic",
+      topicId: "level-test-topic-basic",
+      levelId: "basic",
+      title: `Bài kiểm tra lên cấp - ${levelNames.basic}`,
+      description: `Đề thi vượt cấp Cơ bản gồm 30 câu chuẩn HSK 1–2 (16 câu HSK 1 + 14 câu HSK 2). Đạt từ 80% (24/30 câu) để mở khóa cấp Trung cấp!`,
+      questions: selected,
+      isLevelTest: true,
+      timeLimitSeconds: 30 * 60, // 30 minutes
+    };
+  }
+
+  if (levelId === "intermediate") {
+    const hsk3Sample = intermediateLevelTestSampleExams.find((e) => e.id === "inter-h31001-sample")?.questions ?? [];
+    const hsk4Sample = intermediateLevelTestSampleExams.find((e) => e.id === "inter-h41001-sample")?.questions ?? [];
+    const combined = [...hsk3Sample, ...hsk4Sample];
+    const selected = combined.length >= 30
+      ? shuffleArray(combined.slice(0, 30), seed)
+      : shuffleArray(getQuestionsByLevel("intermediate"), seed).slice(0, 30);
+
+    return {
+      id: "level-test-intermediate",
+      topicId: "level-test-topic-intermediate",
+      levelId: "intermediate",
+      title: `Bài kiểm tra lên cấp - ${levelNames.intermediate}`,
+      description: `Đề thi vượt cấp Trung cấp gồm 30 câu chuẩn HSK 3–4 (15 câu HSK 3 + 15 câu HSK 4). Đạt từ 80% (24/30 câu) để mở khóa cấp Nâng cao!`,
+      questions: selected,
+      isLevelTest: true,
+      timeLimitSeconds: 30 * 60, // 30 minutes
+    };
+  }
+
+  const pool = getQuestionsByLevel(levelId);
+  const shuffled = shuffleArray(pool, seed);
+  // Pick 40 questions (or all if pool is smaller, but here pool has 120-160 questions)
+  const selected = shuffled.slice(0, 40);
 
   return {
     id: `level-test-${levelId}`,

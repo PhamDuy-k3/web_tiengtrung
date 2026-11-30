@@ -284,9 +284,10 @@ export default function LevelDetailPage() {
       <div id="topic-paths" className="space-y-10 scroll-mt-24">
         {topics.map((topic) => {
           const exams = topicExams[topic.id] || [];
-          const practiceOne = exams[0];
-          const practiceTwo = exams[1];
-          const topicTest = exams.length > 2 ? exams[exams.length - 1] : undefined;
+          const regularExams = exams.filter((e) => !e.id.endsWith("-sample"));
+          const practiceOne = regularExams[0];
+          const practiceTwo = regularExams[1];
+          const topicTest = regularExams.length > 2 ? regularExams[regularExams.length - 1] : undefined;
           const lessonDone = completedLessons.includes(topic.id);
           const practiceOneDone = !!practiceOne && (progress[practiceOne.id]?.attempts ?? 0) > 0;
           const practiceTwoDone = !!practiceTwo && (progress[practiceTwo.id]?.attempts ?? 0) > 0;
@@ -344,8 +345,9 @@ export default function LevelDetailPage() {
                   const previousStepDone = idx === 0
                     ? lessonDone
                     : !!previousExam && (progress[previousExam.id]?.attempts ?? 0) > 0;
+                  const isSampleExam = exam.id.endsWith("-sample");
                   const isFinalTopicTest = topicTest?.id === exam.id;
-                  const canOpenExam = previousStepDone && (!isFinalTopicTest || testUnlocked || (progress[exam.id]?.attempts ?? 0) > 0);
+                  const canOpenExam = isSampleExam || (previousStepDone && (!isFinalTopicTest || testUnlocked || (progress[exam.id]?.attempts ?? 0) > 0));
 
                   return (
                     <div

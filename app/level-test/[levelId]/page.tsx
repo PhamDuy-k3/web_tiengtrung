@@ -67,7 +67,7 @@ export default function LevelTestPage() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center text-charcoal/60">
         <div className="animate-spin w-10 h-10 border-4 border-coral border-t-transparent rounded-full mx-auto mb-3"></div>
-        Đang khởi tạo đề thi lên cấp 40 câu...
+        Đang khởi tạo đề thi lên cấp...
       </div>
     );
   }

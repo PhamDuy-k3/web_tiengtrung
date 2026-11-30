@@ -14,7 +14,13 @@ import {
   Trophy,
   ExternalLink,
 } from "lucide-react";
-import { allMockExams, basicExams, intermediateExams } from "@/data/mock";
+import {
+  allMockExams,
+  basicExams,
+  basicLevelTestSampleExams,
+  intermediateExams,
+  intermediateLevelTestSampleExams,
+} from "@/data/mock";
 import type { LevelId, Question } from "@/types";
 
 type StepStatus = "pending" | "running" | "done" | "error";
@@ -93,7 +99,12 @@ export default function BotRunnerPage() {
 
   const questionById = useMemo(() => {
     const map = new Map<string, Question>();
-    for (const exam of allMockExams) {
+    const sources = [
+      ...allMockExams,
+      ...basicLevelTestSampleExams,
+      ...intermediateLevelTestSampleExams,
+    ];
+    for (const exam of sources) {
       for (const q of exam.questions) {
         map.set(q.id, q);
       }
