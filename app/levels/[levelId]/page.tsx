@@ -17,6 +17,7 @@ import {
   Target,
   RotateCcw,
   ListChecks,
+  Eye,
 } from "lucide-react";
 import { repository, REQUIRED_EXAMS_FOR_LEVEL_TEST } from "@/services";
 import { Level, LevelId, Topic, Exam, LevelProgressInfo, QuestionType } from "@/types";
@@ -42,6 +43,7 @@ export default function LevelDetailPage() {
   const [topics, setTopics] = useState<Topic[]>([]);
   const [topicExams, setTopicExams] = useState<Record<string, Exam[]>>({});
   const [progress, setProgress] = useState<Record<string, { bestScore: number; attempts: number }>>({});
+  const [latestAttemptByExam, setLatestAttemptByExam] = useState<Record<string, string>>({});
   const [levelProg, setLevelProg] = useState<LevelProgressInfo | null>(null);
   const [completedLessons, setCompletedLessons] = useState<string[]>([]);
   const [dueItems, setDueItems] = useState<SrsReviewItem[]>([]);
@@ -68,8 +70,18 @@ export default function LevelDetailPage() {
         }
         setTopicExams(exMap);
 
-        const progMap = await repository.getProgress();
+        const [progMap, allAttempts] = await Promise.all([
+          repository.getProgress(),
+          repository.getAttempts(),
+        ]);
         setProgress(progMap);
+        const latestMap: Record<string, string> = {};
+        for (const att of allAttempts) {
+          if (!latestMap[att.examId]) {
+            latestMap[att.examId] = att.id;
+          }
+        }
+        setLatestAttemptByExam(latestMap);
 
         const lp = await repository.getLevelProgress(levelId);
         setLevelProg(lp);
@@ -374,15 +386,26 @@ export default function LevelDetailPage() {
                         </div>
                       </div>
 
-                      <div className="pt-4">
+                      <div className="pt-4 space-y-2">
                         {canOpenExam ? (
-                          <Link
-                            href={`/practice/${exam.id}?mode=${isFinalTopicTest ? "exam" : "practice"}`}
-                            className="w-full py-2.5 rounded-xl bg-coral/10 hover:bg-coral text-coral hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 border border-coral/30 hover:border-coral"
-                          >
-                            <span>{hasDone ? "Luyện lại đề" : "Bắt đầu làm bài"}</span>
-                            <ArrowRight size={14} />
-                          </Link>
+                          <div className="flex items-center gap-2">
+                            {hasDone && latestAttemptByExam[exam.id] && (
+                              <Link
+                                href={`/practice/${exam.id}/result/${latestAttemptByExam[exam.id]}`}
+                                className="flex-1 py-2.5 rounded-xl bg-celadon-50 hover:bg-celadon text-celadon-dark hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-celadon-200 hover:border-celadon"
+                              >
+                                <Eye size={14} />
+                                <span>Xem lại</span>
+                              </Link>
+                            )}
+                            <Link
+                              href={`/practice/${exam.id}?mode=${isFinalTopicTest ? "exam" : "practice"}`}
+                              className="flex-1 py-2.5 rounded-xl bg-coral/10 hover:bg-coral text-coral hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 border border-coral/30 hover:border-coral"
+                            >
+                              <span>{hasDone ? "Luyện lại" : "Bắt đầu làm bài"}</span>
+                              <ArrowRight size={14} />
+                            </Link>
+                          </div>
                         ) : (
                           <button type="button" disabled className="w-full py-2.5 rounded-xl bg-cream-100 text-charcoal/40 font-bold text-xs flex items-center justify-center gap-1.5 border border-cream-300 cursor-not-allowed">
                             <Lock size={14} />

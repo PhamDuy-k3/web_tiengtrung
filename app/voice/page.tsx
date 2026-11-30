@@ -21,13 +21,121 @@ import { useUserStore } from "@/store/useUserStore";
 import type { PronunciationEvaluation } from "@/lib/pronunciation";
 
 type LevelFilter = "all" | "basic" | "intermediate" | "advanced";
-type PracticeScope = "word" | "sentence" | "custom";
+type PracticeScope = "sentence" | "word" | "custom";
+
+interface PracticalSentence {
+  id: string;
+  situation: string;
+  hskLevel: number;
+  zh: string;
+  pinyin: string;
+  vn: string;
+}
+
+const PRACTICAL_SENTENCES: PracticalSentence[] = [
+  {
+    id: "ps-1",
+    situation: "Chào hỏi & Làm quen",
+    hskLevel: 1,
+    zh: "你好，请问你叫什么名字？",
+    pinyin: "Nǐ hǎo, qǐngwèn nǐ jiào shénme míngzi?",
+    vn: "Xin chào, xin hỏi bạn tên là gì?",
+  },
+  {
+    id: "ps-2",
+    situation: "Gọi món ăn",
+    hskLevel: 1,
+    zh: "服务员，请给我一杯热茶和一碗米饭。",
+    pinyin: "Fúwùyuán, qǐng gěi wǒ yì bēi rè chá hé yì wǎn mǐfàn.",
+    vn: "Phục vụ ơi, cho tôi một ly trà nóng và một bát cơm.",
+  },
+  {
+    id: "ps-3",
+    situation: "Mua sắm & Trả giá",
+    hskLevel: 2,
+    zh: "这件衣服有点儿贵，可以便宜一点儿吗？",
+    pinyin: "Zhè jiàn yīfu yǒudiǎnr guì, kěyǐ piányi yìdiǎnr ma?",
+    vn: "Bộ quần áo này hơi đắt, có thể rẻ hơn chút không?",
+  },
+  {
+    id: "ps-4",
+    situation: "Hỏi đường",
+    hskLevel: 2,
+    zh: "请问去火车站坐几路公共汽车？",
+    pinyin: "Qǐngwèn qù huǒchēzhàn zuò jǐ lù gōnggòng qìchē?",
+    vn: "Xin hỏi đi ra ga tàu hỏa thì đi xe buýt tuyến số mấy?",
+  },
+  {
+    id: "ps-5",
+    situation: "Sân bay & Du lịch",
+    hskLevel: 3,
+    zh: "坐国际航班最好提前两个小时到达机场。",
+    pinyin: "Zuò guójì hángbān zuìhǎo tíqián liǎng ge xiǎoshí dàodá jīchǎng.",
+    vn: "Đi chuyến bay quốc tế tốt nhất nên đến sân bay trước 2 tiếng.",
+  },
+  {
+    id: "ps-6",
+    situation: "Sức khỏe & Khám bệnh",
+    hskLevel: 3,
+    zh: "我有点儿发烧，医生让我多喝水、多休息。",
+    pinyin: "Wǒ yǒudiǎnr fāshāo, yīshēng ràng wǒ duō hē shuǐ, duō xiūxi.",
+    vn: "Tôi hơi sốt, bác sĩ bảo tôi uống nhiều nước và nghỉ ngơi nhiều.",
+  },
+  {
+    id: "ps-7",
+    situation: "Công việc & Phỏng vấn",
+    hskLevel: 4,
+    zh: "我有三年项目管理经验，希望能加入贵公司。",
+    pinyin: "Wǒ yǒu sān nián xiàngmù guǎnlǐ jīngyàn, xīwàng néng jiārù guì gōngsī.",
+    vn: "Tôi có 3 năm kinh nghiệm quản lý dự án, hy vọng được gia nhập quý công ty.",
+  },
+  {
+    id: "ps-8",
+    situation: "Thảo luận xã hội",
+    hskLevel: 5,
+    zh: "绿色能源与低碳生活正成为全球发展的重要趋势。",
+    pinyin: "Lǜsè néngyuán yǔ dītàn shēnghuó zhèng chéngwéi quánqiú fāzhǎn de zhòngyào qūshì.",
+    vn: "Năng lượng xanh và lối sống ít carbon đang trở thành xu thế quan trọng toàn cầu.",
+  },
+  {
+    id: "ps-9",
+    situation: "Thanh toán & Mua sắm",
+    hskLevel: 2,
+    zh: "请问这里可以用手机支付吗？一共多少钱？",
+    pinyin: "Qǐngwèn zhèlǐ kěyǐ yòng shǒujī zhīfù ma? Yígòng duōshao qián?",
+    vn: "Xin hỏi ở đây có thể thanh toán bằng điện thoại không? Tổng cộng bao nhiêu tiền?",
+  },
+  {
+    id: "ps-10",
+    situation: "Đặt phòng khách sạn",
+    hskLevel: 3,
+    zh: "我在网上预订了一间双人房，今天下午办理入住。",
+    pinyin: "Wǒ zài wǎngshàng yùdìng le yì jiān shuāngrénfáng, jīntiān xiàwǔ bànlǐ rùzhù.",
+    vn: "Tôi đã đặt một phòng đôi trên mạng, chiều nay làm thủ tục nhận phòng.",
+  },
+  {
+    id: "ps-11",
+    situation: "Học tập & Giao lưu",
+    hskLevel: 4,
+    zh: "每天坚持跟读标准例句，能明显提高汉语口语流利度。",
+    pinyin: "Měitiān jiānchí gēndú biāozhǔn lìjù, néng míngxiǎn tígāo Hànyǔ kǒuyǔ liúlìdù.",
+    vn: "Mỗi ngày kiên trì đọc theo câu mẫu chuẩn có thể nâng cao rõ rệt độ trôi chảy khi nói tiếng Trung.",
+  },
+  {
+    id: "ps-12",
+    situation: "Kinh tế & Hợp tác",
+    hskLevel: 5,
+    zh: "双方在平等互利的基础上正式签署了合作协议。",
+    pinyin: "Shuāngfāng zài píngděng hùlì de jīchǔ shàng zhèngshì qiānshǔ le hézuò xiéyì.",
+    vn: "Hai bên đã chính thức ký kết thỏa thuận hợp tác trên cơ sở bình đẳng cùng có lợi.",
+  },
+];
 
 export default function VoicePracticePage() {
   const { loadProfile } = useUserStore();
 
   const [levelFilter, setLevelFilter] = useState<LevelFilter>("all");
-  const [scope, setScope] = useState<PracticeScope>("word");
+  const [scope, setScope] = useState<PracticeScope>("sentence");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showPinyin, setShowPinyin] = useState(true);
   const [customText, setCustomText] = useState("你好，很高兴认识你！");
@@ -46,27 +154,49 @@ export default function VoicePracticePage() {
     });
   }, [levelFilter]);
 
-  const safeIndex = filteredItems.length > 0 ? currentIndex % filteredItems.length : 0;
+  const filteredSentences = useMemo(() => {
+    const vocabSentences: PracticalSentence[] = mockVocabulary.map((item) => ({
+      id: `v-${item.id}`,
+      situation: `Mẫu câu HSK ${item.hskLevel}`,
+      hskLevel: item.hskLevel,
+      zh: item.exampleZh,
+      pinyin: item.examplePinyin,
+      vn: item.exampleVn,
+    }));
+    const combined = [...PRACTICAL_SENTENCES, ...vocabSentences];
+    return combined.filter((item) => {
+      if (levelFilter === "basic") return item.hskLevel <= 2;
+      if (levelFilter === "intermediate") return item.hskLevel === 3 || item.hskLevel === 4;
+      if (levelFilter === "advanced") return item.hskLevel >= 5;
+      return true;
+    });
+  }, [levelFilter]);
+
+  const activeListLength = scope === "sentence" ? filteredSentences.length : filteredItems.length;
+  const safeIndex = activeListLength > 0 ? currentIndex % activeListLength : 0;
   const currentItem = filteredItems[safeIndex];
+  const currentSentence = filteredSentences[safeIndex];
 
   const promptText =
     scope === "custom"
       ? customText
       : scope === "sentence"
-      ? currentItem?.exampleZh || ""
+      ? currentSentence?.zh || ""
       : currentItem?.hanzi || "";
 
   const promptPinyin =
     scope === "custom"
       ? customPinyin
       : scope === "sentence"
-      ? currentItem?.examplePinyin || ""
+      ? currentSentence?.pinyin || ""
       : currentItem?.pinyin || "";
 
   const promptKey =
     scope === "custom"
       ? `custom:${customText.trim()}`
-      : `${scope}:${currentItem?.id ?? "none"}`;
+      : scope === "sentence"
+      ? `sentence:${currentSentence?.id ?? "none"}`
+      : `word:${currentItem?.id ?? "none"}`;
 
   const handleEvaluated = async (result: PronunciationEvaluation) => {
     setBestScores((prev) => ({
@@ -96,9 +226,9 @@ export default function VoicePracticePage() {
   };
 
   const handleRandomPrompt = () => {
-    if (filteredItems.length <= 1) return;
-    let next = Math.floor(Math.random() * filteredItems.length);
-    if (next === safeIndex) next = (safeIndex + 1) % filteredItems.length;
+    if (activeListLength <= 1) return;
+    let next = Math.floor(Math.random() * activeListLength);
+    if (next === safeIndex) next = (safeIndex + 1) % activeListLength;
     setCurrentIndex(next);
   };
 
@@ -177,14 +307,17 @@ export default function VoicePracticePage() {
 
         <div className="flex flex-wrap items-center gap-2">
           {[
+            { id: "sentence", label: "Mẫu câu thực tế" },
             { id: "word", label: "Từ vựng" },
-            { id: "sentence", label: "Câu giao tiếp" },
             { id: "custom", label: "Tự nhập câu" },
           ].map((item) => (
             <button
               key={item.id}
               type="button"
-              onClick={() => setScope(item.id as PracticeScope)}
+              onClick={() => {
+                setScope(item.id as PracticeScope);
+                setCurrentIndex(0);
+              }}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
                 scope === item.id
                   ? "bg-ink text-white border-ink"
@@ -229,10 +362,17 @@ export default function VoicePracticePage() {
             {scope === "custom" ? (
               <span className="badge badge-purple">Câu tự chọn</span>
             ) : (
-              <div className="flex items-center gap-2">
-                <span className="badge badge-green">HSK {currentItem?.hskLevel}</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="badge badge-green">
+                  HSK {scope === "sentence" ? currentSentence?.hskLevel : currentItem?.hskLevel}
+                </span>
+                {scope === "sentence" && currentSentence?.situation && (
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gilt-light text-gilt-deep border border-gilt-soft">
+                    {currentSentence.situation}
+                  </span>
+                )}
                 <span className="text-xs font-bold text-ink-light">
-                  Mục {safeIndex + 1} / {filteredItems.length}
+                  Mục {safeIndex + 1} / {activeListLength}
                 </span>
                 {typeof bestScores[promptKey] === "number" && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-celadon-100 text-celadon-dark border border-celadon-200">
@@ -255,7 +395,11 @@ export default function VoicePracticePage() {
 
           {/* Target Prompt Card */}
           <div className="text-center space-y-3 py-3 rounded-2xl bg-gradient-to-br from-parchment-50 to-celadon-50/40 border border-parchment-200 px-4">
-            <div className="font-chinese text-4xl sm:text-5xl font-black text-ink leading-snug">
+            <div
+              className={`font-chinese font-black text-ink leading-snug ${
+                promptText.length > 10 ? "text-2xl sm:text-3xl" : "text-4xl sm:text-5xl"
+              }`}
+            >
               {promptText}
             </div>
             {showPinyin && promptPinyin && (
@@ -263,12 +407,12 @@ export default function VoicePracticePage() {
                 {promptPinyin}
               </div>
             )}
-            {scope !== "custom" && currentItem && (
+            {scope !== "custom" && (currentSentence || currentItem) && (
               <div className="space-y-1 text-sm">
                 <div className="font-bold text-ink">
-                  {scope === "sentence" ? currentItem.exampleVn : currentItem.vietnamese}
+                  {scope === "sentence" ? currentSentence?.vn : currentItem?.vietnamese}
                 </div>
-                {scope === "word" && (
+                {scope === "word" && currentItem && (
                   <div className="text-xs text-ink-light">
                     Âm Hán Việt: <strong className="text-ink">{currentItem.hanViet}</strong> · {currentItem.partOfSpeech}
                   </div>
@@ -304,7 +448,7 @@ export default function VoicePracticePage() {
               <button
                 type="button"
                 onClick={() =>
-                  setCurrentIndex((i) => (i - 1 + filteredItems.length) % filteredItems.length)
+                  setCurrentIndex((i) => (i - 1 + activeListLength) % activeListLength)
                 }
                 className="px-4 py-2.5 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-50 font-bold text-sm text-ink inline-flex items-center gap-1.5"
               >
@@ -323,7 +467,7 @@ export default function VoicePracticePage() {
 
               <button
                 type="button"
-                onClick={() => setCurrentIndex((i) => (i + 1) % filteredItems.length)}
+                onClick={() => setCurrentIndex((i) => (i + 1) % activeListLength)}
                 className="px-5 py-2.5 rounded-xl bg-celadon hover:bg-celadon-600 text-white font-bold text-sm inline-flex items-center gap-1.5"
               >
                 <span>Từ/câu tiếp theo</span>

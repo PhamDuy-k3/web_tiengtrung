@@ -35,7 +35,7 @@ interface BrowserSpeechRecognition {
 interface SpeechRecognitionResultEventLike {
   results: ArrayLike<{
     isFinal?: boolean;
-    0?: { transcript?: string };
+    0?: { transcript?: string; confidence?: number };
   }>;
 }
 
@@ -121,10 +121,12 @@ export const VoicePronunciationChecker: React.FC<VoicePronunciationCheckerProps>
   const [interimTranscript, setInterimTranscript] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [evaluation, setEvaluation] = useState<PronunciationEvaluation | null>(null);
+  const [lastConfidence, setLastConfidence] = useState<number | null>(null);
   const [manualInput, setManualInput] = useState("");
 
   const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
   const latestTranscriptRef = useRef("");
+  const latestConfidenceRef = useRef<number | null>(null);
   const userStoppedRef = useRef(false);
 
   useEffect(() => {
@@ -146,27 +148,52 @@ export const VoicePronunciationChecker: React.FC<VoicePronunciationCheckerProps>
     } catch {}
     recognitionRef.current = null;
     latestTranscriptRef.current = "";
+    latestConfidenceRef.current = null;
     setListening(false);
     setInterimTranscript("");
     setErrorMsg(null);
     setEvaluation(null);
+    setLastConfidence(null);
     setManualInput("");
   }, [targetText]);
 
-  const scoreAndDisplay = (spokenText: string) => {
+  const scoreAndDisplay = (spokenText: string, asrConfidence?: number | null) => {
     const trimmed = spokenText.trim();
     if (!trimmed) {
       setErrorMsg("Chưa ghi nhận được giọng nói. Hãy mở mic và đọc rõ hơn nhé.");
       return;
     }
 
-    const result = evaluatePronunciation({
+    const rawResult = evaluatePronunciation({
       targetText,
       targetPinyin,
       spokenText: trimmed,
     });
 
+    // Web Speech API often auto-corrects slight mispronunciations on short words,
+    // but reports a lower acoustic confidence (< 0.8). Factor that into the score.
+    let result = rawResult;
+    if (
+      typeof asrConfidence === "number" &&
+      asrConfidence > 0 &&
+      asrConfidence < 0.82 &&
+      rawResult.score >= 80
+    ) {
+      const confPercent = Math.max(45, Math.round(asrConfidence * 100));
+      const adjustedScore = Math.round(rawResult.score * 0.55 + confPercent * 0.45);
+      result = {
+        ...rawResult,
+        score: adjustedScore,
+        overallFeedback: `Hệ thống nhận diện đúng chữ nhưng độ rõ âm thanh chỉ đạt ${confPercent}% (thanh điệu hoặc âm đầu chưa thật sự sắc nét). Hãy nghe lại mẫu và đọc dứt khoát hơn.`,
+      };
+    }
+
     setEvaluation(result);
+    setLastConfidence(
+      typeof asrConfidence === "number" && asrConfidence > 0
+        ? Math.round(asrConfidence * 100)
+        : null
+    );
     if (result.score >= 80) {
       soundService.playSuccess();
     } else if (result.score < 50) {
@@ -198,21 +225,32 @@ export const VoicePronunciationChecker: React.FC<VoicePronunciationCheckerProps>
     speechService.stop();
     setErrorMsg(null);
     setEvaluation(null);
+    setLastConfidence(null);
     setInterimTranscript("");
     latestTranscriptRef.current = "";
+    latestConfidenceRef.current = null;
     userStoppedRef.current = false;
 
     rec.lang = "zh-CN";
     rec.interimResults = true;
     rec.continuous = false;
-    rec.maxAlternatives = 1;
+    rec.maxAlternatives = 5;
 
     rec.onresult = (event) => {
       let combined = "";
+      const confidences: number[] = [];
       for (let i = 0; i < event.results.length; i++) {
-        combined += event.results[i]?.[0]?.transcript || "";
+        const alt = event.results[i]?.[0];
+        combined += alt?.transcript || "";
+        if (typeof alt?.confidence === "number" && alt.confidence > 0) {
+          confidences.push(alt.confidence);
+        }
       }
       latestTranscriptRef.current = combined.trim();
+      latestConfidenceRef.current =
+        confidences.length > 0
+          ? confidences.reduce((sum, c) => sum + c, 0) / confidences.length
+          : null;
       setInterimTranscript(combined.trim());
     };
 
@@ -227,8 +265,9 @@ export const VoicePronunciationChecker: React.FC<VoicePronunciationCheckerProps>
       setListening(false);
       recognitionRef.current = null;
       const transcript = latestTranscriptRef.current;
+      const confidence = latestConfidenceRef.current;
       if (transcript) {
-        scoreAndDisplay(transcript);
+        scoreAndDisplay(transcript, confidence);
       } else if (!userStoppedRef.current) {
         setErrorMsg("Chưa nghe thấy từ nào. Hãy bấm Micro và đọc to, rõ từng âm tiết.");
       }
@@ -285,6 +324,7 @@ export const VoicePronunciationChecker: React.FC<VoicePronunciationCheckerProps>
               type="button"
               onClick={() => {
                 setEvaluation(null);
+                setLastConfidence(null);
                 setInterimTranscript("");
                 setErrorMsg(null);
               }}
@@ -381,11 +421,16 @@ export const VoicePronunciationChecker: React.FC<VoicePronunciationCheckerProps>
               </div>
             </div>
 
-            <div className="text-right text-xs">
+            <div className="text-right text-xs space-y-0.5">
               <div className="text-ink-light">Hệ thống nghe được:</div>
               <div className="font-chinese text-base font-bold text-ink">
                 {evaluation.spokenText}
               </div>
+              {lastConfidence !== null && (
+                <div className="text-[11px] font-semibold text-ink-muted">
+                  Độ rõ nhận dạng: <span className="text-ink">{lastConfidence}%</span>
+                </div>
+              )}
             </div>
           </div>
 
