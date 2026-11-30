@@ -10,6 +10,7 @@ import {
   Tooltip,
   CartesianGrid,
 } from "recharts";
+import { ScrollableChartContainer } from "./ScrollableChartContainer";
 
 interface ScoreHistoryChartProps {
   data: { date: string; score: number; examTitle: string }[];
@@ -25,7 +26,7 @@ export const ScoreHistoryChart: React.FC<ScoreHistoryChartProps> = ({ data }) =>
   }
 
   return (
-    <div className="h-64 w-full">
+    <ScrollableChartContainer itemCount={data.length} heightClassName="h-64">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 10, right: 20, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#F0EBE1" />
@@ -56,6 +57,6 @@ export const ScoreHistoryChart: React.FC<ScoreHistoryChartProps> = ({ data }) =>
           />
         </LineChart>
       </ResponsiveContainer>
-    </div>
+    </ScrollableChartContainer>
   );
 };
