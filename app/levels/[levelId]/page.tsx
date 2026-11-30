@@ -219,11 +219,11 @@ export default function LevelDetailPage() {
             </p>
           ) : levelProg?.canTakeLevelTest ? (
             <p className="text-sm text-coral-dark font-bold">
-              🎉 Bạn đã làm đủ {levelProg.qualifyingExams}/{levelProg.totalExams} đề đạt từ 60% trở lên! Bài thi lên cấp đã sẵn sàng mở khóa.
+              🎉 Bạn đã làm đủ {levelProg.qualifyingExams}/{levelProg.totalExams} đề đạt từ 86% trở lên! Bài thi lên cấp đã sẵn sàng mở khóa.
             </p>
           ) : (
             <p className="text-xs sm:text-sm text-charcoal/70">
-              Tiến độ mở khóa: Đã đạt {levelProg?.qualifyingExams || 0}/{Math.min(levelProg?.totalExams || REQUIRED_EXAMS_FOR_LEVEL_TEST, REQUIRED_EXAMS_FOR_LEVEL_TEST)} đề yêu cầu (còn thiếu{" "}
+              Tiến độ mở khóa: Đã đạt {levelProg?.qualifyingExams || 0}/{Math.min(levelProg?.totalExams || REQUIRED_EXAMS_FOR_LEVEL_TEST, REQUIRED_EXAMS_FOR_LEVEL_TEST)} đề yêu cầu (đạt ≥ 86%/đề, còn thiếu{" "}
               <strong className="text-coral">{levelProg?.examsNeededForTest || 0} đề</strong> nữa).
             </p>
           )}

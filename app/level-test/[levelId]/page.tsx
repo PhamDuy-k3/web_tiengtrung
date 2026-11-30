@@ -82,7 +82,7 @@ export default function LevelTestPage() {
         <p className="text-sm text-ink-light leading-relaxed">
           {!isLevelUnlocked
             ? "Bạn cần mở khóa cấp độ này trước khi làm bài kiểm tra lên cấp."
-            : `Bạn cần hoàn thành thêm ${levelProg?.examsNeededForTest ?? 0} đề đạt từ 60% trở lên để mở khóa bài kiểm tra lên cấp.`}
+            : `Bạn cần hoàn thành thêm ${levelProg?.examsNeededForTest ?? 0} đề đạt từ 86% trở lên để mở khóa bài kiểm tra lên cấp.`}
         </p>
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           <Link href="/" className="px-5 py-2.5 rounded-2xl bg-parchment-200 text-ink font-bold text-sm">

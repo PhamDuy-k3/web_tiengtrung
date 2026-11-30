@@ -74,8 +74,8 @@ export default function ExamResultPage() {
     );
   }
 
-  const isPassed = attempt.score >= 60;
-  const isExcellent = attempt.score >= 80;
+  const isPassed = attempt.passed ?? attempt.score >= 86;
+  const isExcellent = attempt.score >= 86;
 
   const resultItems = Object.values(attempt.answers);
   const wrongCount = attempt.incorrectCount;

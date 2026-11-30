@@ -1372,7 +1372,7 @@ export const advancedExams: Exam[] = [
     "topicId": "adv-kinh-te",
     "levelId": "advanced",
     "title": "Tổng hợp HSK 5–6 khung mới: Kinh tế, Doanh nghiệp & Đổi mới",
-    "description": "Bộ câu hỏi chuẩn HSK 5–6 khung mới kết hợp chủ đề tăng trưởng kinh tế châu Á (H41001), hợp đồng, hiệu suất và cạnh tranh.",
+    "description": "Bộ câu hỏi chuẩn HSK 5–6 khung mới kết hợp chủ đề tăng trưởng kinh tế châu Á, hợp đồng, hiệu suất và cạnh tranh.",
     "questions": [
       {
         "id": "a-kt-4-1",
@@ -1561,7 +1561,7 @@ export const advancedExams: Exam[] = [
         ],
         "chineseText": "亚洲经济的增长速度正在逐渐提高。",
         "pinyin": "Yàzhōu jīngjì de zēngzhǎng sùdù zhèngzài zhújiàn tígāo.",
-        "prompt": "Nghe (Câu 87 · H41001) và sắp xếp lại câu:",
+        "prompt": "Nghe và sắp xếp lại câu:",
         "tiles": [
           "增长速度",
           "亚洲经济的",

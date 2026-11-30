@@ -40,7 +40,8 @@ import type { SrsCard, SrsQuality, SrsReviewItem } from "@/types/srs";
 
 const STORAGE_KEY = "hanyu:v2";
 const LEGACY_STORAGE_KEY = "hanyu:v1";
-export const REQUIRED_EXAMS_FOR_LEVEL_TEST = 2;
+export const REQUIRED_EXAMS_FOR_LEVEL_TEST = 16;
+export const LEVEL_UP_QUALIFYING_SCORE_PERCENT = 86;
 
 const DEFAULT_PROFILE: UserProfile = {
   name: "Học viên Hanyu",
@@ -512,7 +513,7 @@ class LocalRepository implements IRepository {
 
     const score = totalQuestions > 0 ? Math.round(totalScore / totalQuestions) : 0;
     const isLevelTest = payload.examId.startsWith("level-test-");
-    const passed = isLevelTest ? score >= 80 : score >= 60;
+    const passed = isLevelTest ? score >= 80 : score >= LEVEL_UP_QUALIFYING_SCORE_PERCENT;
 
     const attempt: ExamAttempt = {
       id: `attempt-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`,
@@ -905,7 +906,7 @@ class LocalRepository implements IRepository {
       const p = store.progress[ex.id];
       if (p && p.attempts > 0) {
         completedExams++;
-        if (p.bestScore >= 60) {
+        if (p.bestScore >= LEVEL_UP_QUALIFYING_SCORE_PERCENT) {
           qualifyingExams++;
         }
       }

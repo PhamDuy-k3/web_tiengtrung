@@ -304,7 +304,7 @@ export const intermediateExams: Exam[] = [
     "topicId": "inter-giao-thong",
     "levelId": "intermediate",
     "title": "HSK 3–4 chuẩn: Xe cộ, Thời tiết & Đi lại",
-    "description": "Câu hỏi luyện tập chuẩn HSK 3–4 (H31001 & H41001) về xe cộ, thời tiết theo mùa, đi lại và khoảng cách.",
+    "description": "Câu hỏi luyện tập chuẩn HSK 3–4 về xe cộ, thời tiết theo mùa, đi lại và khoảng cách.",
     "questions": [
       {
         "id": "i-gt-3-1",
@@ -317,7 +317,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 14 · H31001) — Người nói mua loại xe gì?",
+        "prompt": "Nghe — Người nói mua loại xe gì?",
         "chineseText": "这辆二手车虽然旧了一点儿，但是开起来很舒服。",
         "pinyin": "Zhè liàng èrshǒuchē suīrán jiù le yìdiǎnr, dànshì kāi qǐlái hěn shūfu.",
         "options": [
@@ -340,7 +340,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "từ_vựng"
         ],
-        "prompt": "Trích H41001 (Câu 46): \"我去超市买东西，______帮你把快递取回来。\"",
+        "prompt": "\"我去超市买东西，______帮你把快递取回来。\"",
         "options": [
           "顺便",
           "估计",
@@ -361,7 +361,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H31001 (Câu 31): \"北方到了秋天经常刮风，出门要多穿点儿衣服。\" — Thời tiết mùa thu ở miền Bắc thế nào?",
+        "prompt": "\"北方到了秋天经常刮风，出门要多穿点儿衣服。\" — Thời tiết mùa thu ở miền Bắc thế nào?",
         "options": [
           "Thường có gió (刮风)",
           "Nóng nực quanh năm",
@@ -411,7 +411,7 @@ export const intermediateExams: Exam[] = [
           "p3": "Khách sạn",
           "p4": "Tàu điện ngầm"
         },
-        "explanation": "Các từ xuất hiện trực tiếp trong H31001 (Câu 22, 31, 34, 64)."
+        "explanation": "Các từ trong đề chuẩn."
       },
       {
         "id": "i-gt-3-5",
@@ -424,7 +424,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 34 · H31001) — Ngày mai thời tiết thế nào?",
+        "prompt": "Nghe — Ngày mai thời tiết thế nào?",
         "chineseText": "天气预报说明天是晴天，你可以穿新裙子了。",
         "pinyin": "Tiānqì yùbào shuō míngtiān shì qíngtiān, nǐ kěyǐ chuān xīn qúnzi le.",
         "options": [
@@ -490,7 +490,7 @@ export const intermediateExams: Exam[] = [
         ],
         "chineseText": "我家离那条河很近。",
         "pinyin": "Wǒ jiā lí nà tiáo hé hěn jìn.",
-        "prompt": "Nghe (Câu 63 · H31001) và sắp xếp câu:",
+        "prompt": "Nghe và sắp xếp câu:",
         "tiles": [
           "很近",
           "我家",
@@ -518,7 +518,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 49): \"看今天的天气，______下午会下大雨，我们早点儿出发吧。\"",
+        "prompt": "\"看今天的天气，______下午会下大雨，我们早点儿出发吧。\"",
         "options": [
           "估计",
           "禁止",
@@ -539,7 +539,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "xếp_câu"
         ],
-        "prompt": "Sắp xếp câu chuẩn HSK 4 (Câu 91 · H41001): \"Xin hãy sắp xếp những con số này theo thứ tự từ nhỏ đến lớn.\"",
+        "prompt": "Sắp xếp câu chuẩn HSK 4: \"Xin hãy sắp xếp những con số này theo thứ tự từ nhỏ đến lớn.\"",
         "tiles": [
           "请按",
           "排列这些数字",
@@ -562,7 +562,7 @@ export const intermediateExams: Exam[] = [
     "topicId": "inter-giao-thong",
     "levelId": "intermediate",
     "title": "Tổng hợp chuẩn HSK 3–4: Giao thông, Du lịch & Môi trường",
-    "description": "Câu hỏi trích xuất từ đề thi thật HSK 3 (H31001) & HSK 4 (H41001) về hành lý, hộ chiếu, du lịch và đô thị.",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 3 & HSK 4 về hành lý, hộ chiếu, du lịch và đô thị.",
     "questions": [
       {
         "id": "i-gt-4-1",
@@ -576,7 +576,7 @@ export const intermediateExams: Exam[] = [
           "luyện_nghe",
           "du_lịch"
         ],
-        "prompt": "Nghe (Câu 33 · H31001) — Người nói đang gặp vấn đề gì?",
+        "prompt": "Nghe — Người nói đang gặp vấn đề gì?",
         "chineseText": "我的蓝色行李箱找不到了，里面有重要文件。",
         "pinyin": "Wǒ de lánsè xínglixiāng zhǎo bú dào le, lǐmiàn yǒu zhòngyào wénjiàn.",
         "options": [
@@ -600,7 +600,7 @@ export const intermediateExams: Exam[] = [
           "luyện_nghe",
           "hộ_chiếu"
         ],
-        "prompt": "Nghe (Câu 39 · H31001) — Hộ chiếu đang để ở đâu?",
+        "prompt": "Nghe — Hộ chiếu đang để ở đâu?",
         "chineseText": "别着急，护照就放在衬衫口袋里。",
         "pinyin": "Bié zháojí, hùzhào jiù fàng zài chènshān kǒudài lǐ.",
         "options": [
@@ -623,7 +623,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H31001 (Câu 65): \"上海这些年的变化真大，坐地铁去哪儿都很方便。\" — Câu này nói về điều gì?",
+        "prompt": "\"上海这些年的变化真大，坐地铁去哪儿都很方便。\" — Câu này nói về điều gì?",
         "options": [
           "Thượng Hải giao thông rất bất tiện",
           "Thượng Hải những năm gần đây thay đổi lớn, đi tàu điện ngầm rất tiện",
@@ -674,7 +674,7 @@ export const intermediateExams: Exam[] = [
           "p3": "Tiện thể",
           "p4": "Nghiêm cấm"
         },
-        "explanation": "行李箱 (xínglixiāng), 护照 (hùzhào), 顺便 (shùnbiàn - H41001 Q46), 禁止 (jìnzhǐ - H41001 Q48)."
+        "explanation": "行李箱 (xínglixiāng), 护照 (hùzhào), 顺便 (shùnbiàn - đề chuẩn HSK Q46), 禁止 (jìnzhǐ - đề chuẩn HSK Q48)."
       },
       {
         "id": "i-gt-4-5",
@@ -687,7 +687,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "từ_vựng_hsk4"
         ],
-        "prompt": "Trích H41001 (Câu 48): \"车站和公共场所______抽烟。\" (Nhà ga và nơi công cộng nghiêm cấm hút thuốc.)",
+        "prompt": "\"车站和公共场所______抽烟。\" (Nhà ga và nơi công cộng nghiêm cấm hút thuốc.)",
         "options": [
           "禁止",
           "估计",
@@ -729,7 +729,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "sắp_xếp_đoạn"
         ],
-        "prompt": "Sắp xếp 3 câu sau thành đoạn hội thoại/văn bản hợp lý (dạng câu 56–65 H41001):\nA. 所以我们决定坐高铁去\nB. 坐飞机虽然快，但机票太贵了\nC. 而且高铁站离市区更近",
+        "prompt": "Sắp xếp 3 câu sau thành đoạn hội thoại/văn bản hợp lý (dạng câu 56–65 đề chuẩn HSK):\nA. 所以我们决定坐高铁去\nB. 坐飞机虽然快，但机票太贵了\nC. 而且高铁站离市区更近",
         "options": [
           "A - B - C",
           "B - A - C",
@@ -752,7 +752,7 @@ export const intermediateExams: Exam[] = [
         ],
         "chineseText": "这个城市的环境变得越来越好了。",
         "pinyin": "Zhè gè chéngshì de huánjìng biànde yuèláiyuè hǎo le.",
-        "prompt": "Nghe (Câu 73 · H31001) và sắp xếp lại câu:",
+        "prompt": "Nghe và sắp xếp lại câu:",
         "tiles": [
           "变得",
           "这个城市的",
@@ -780,7 +780,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H31001 (Câu 29): \"周末天气不错，我们一起去爬山吧。\" — Cuối tuần họ dự định làm gì?",
+        "prompt": "\"周末天气不错，我们一起去爬山吧。\" — Cuối tuần họ dự định làm gì?",
         "options": [
           "Đi bơi",
           "Đi leo núi",
@@ -801,7 +801,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "xếp_câu"
         ],
-        "prompt": "Sắp xếp câu chuẩn HSK 4 (Câu 95 · H41001): \"Tôi rất quen thuộc với thành phố này.\"",
+        "prompt": "Sắp xếp câu chuẩn HSK 4: \"Tôi rất quen thuộc với thành phố này.\"",
         "tiles": [
           "对",
           "我",
@@ -1124,7 +1124,7 @@ export const intermediateExams: Exam[] = [
     "topicId": "inter-cong-viec",
     "levelId": "intermediate",
     "title": "HSK 3–4 chuẩn: Giáo dục, Dịch thuật & Thu nhập",
-    "description": "Câu hỏi luyện tập chuẩn HSK 3–4 (H31001 & H41001) về giảng dạy, dịch thuật, học tập và đổi việc.",
+    "description": "Câu hỏi luyện tập chuẩn HSK 3–4 về giảng dạy, dịch thuật, học tập và đổi việc.",
     "questions": [
       {
         "id": "i-cv-3-1",
@@ -1137,7 +1137,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 26 · H31001) — Thầy giáo dạy môn gì?",
+        "prompt": "Nghe — Thầy giáo dạy môn gì?",
         "chineseText": "王老师在小学教数学，学生们都很喜欢他。",
         "pinyin": "Wáng lǎoshī zài xiǎoxué jiāo shùxué, xuéshengmen dōu hěn xǐhuan tā.",
         "options": [
@@ -1160,7 +1160,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "từ_vựng"
         ],
-        "prompt": "Trích H41001 (Câu 53): \"公司最近______到了很多优秀年轻人的求职简历。\"",
+        "prompt": "\"公司最近______到了很多优秀年轻人的求职简历。\"",
         "options": [
           "收",
           "推迟",
@@ -1181,7 +1181,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 77): \"他做兼职翻译，每翻译一千字收费150元。\" — Nếu anh ấy dịch 2.000 chữ thì nhận được bao nhiêu tiền?",
+        "prompt": "\"他做兼职翻译，每翻译一千字收费150元。\" — Nếu anh ấy dịch 2.000 chữ thì nhận được bao nhiêu tiền?",
         "options": [
           "150 tệ",
           "200 tệ",
@@ -1231,7 +1231,7 @@ export const intermediateExams: Exam[] = [
           "p3": "Môn Toán",
           "p4": "Thành tích"
         },
-        "explanation": "Các từ trích từ H31001 (Câu 26, 75) và H41001 (Câu 74, 77)."
+        "explanation": "Các từ trong đề chuẩn và đề chuẩn HSK (Câu 74, 77)."
       },
       {
         "id": "i-cv-3-5",
@@ -1244,7 +1244,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 38 · H31001) — Cô ấy từng học ở đâu?",
+        "prompt": "Nghe — Cô ấy từng học ở đâu?",
         "chineseText": "她大学毕业后在国外读书读了三年，现在刚回国工作。",
         "pinyin": "Tā dàxué bìyè hòu zài guówài dúshū dú le sān nián, xiànzài gāng huíguó gōngzuò.",
         "options": [
@@ -1267,7 +1267,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "phiên_âm"
         ],
-        "prompt": "Chọn pinyin đúng của nghề nghiệp \"律师\" (luật sư, Câu 74 · H41001):",
+        "prompt": "Chọn pinyin đúng của nghề nghiệp \"律师\" (luật sư, Câu 74 · đề chuẩn HSK):",
         "options": [
           "lǜshī",
           "lùshī",
@@ -1288,7 +1288,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "dịch_câu"
         ],
-        "prompt": "Dịch sang tiếng Trung (Câu 72 · H31001): \"Bài thi buổi sáng tương đối đơn giản.\"",
+        "prompt": "Dịch sang tiếng Trung: \"Bài thi buổi sáng tương đối đơn giản.\"",
         "correctAnswer": [
           "上午的考试比较简单",
           "上午的考试比较简单。"
@@ -1308,7 +1308,7 @@ export const intermediateExams: Exam[] = [
         ],
         "chineseText": "其他班的成绩也有很大提高。",
         "pinyin": "Qítā bān de chéngjì yě yǒu hěn dà tígāo.",
-        "prompt": "Nghe (Câu 75 · H31001) và sắp xếp lại câu:",
+        "prompt": "Nghe và sắp xếp lại câu:",
         "tiles": [
           "也有",
           "其他班的",
@@ -1336,7 +1336,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 90): \"今年活动报名人数已经超过了900。\" — Số người đăng ký tham gia năm nay thế nào?",
+        "prompt": "\"今年活动报名人数已经超过了900。\" — Số người đăng ký tham gia năm nay thế nào?",
         "options": [
           "Dưới 900 người",
           "Vừa tròn 900 người",
@@ -1382,7 +1382,7 @@ export const intermediateExams: Exam[] = [
     "topicId": "inter-cong-viec",
     "levelId": "intermediate",
     "title": "Tổng hợp chuẩn HSK 3–4: Công việc, Hội họp & Nghề nghiệp",
-    "description": "Câu hỏi trích xuất từ đề thi thật HSK 3 (H31001) & HSK 4 (H41001) về văn phòng, kinh doanh và trách nhiệm.",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 3 & HSK 4 về văn phòng, kinh doanh và trách nhiệm.",
     "questions": [
       {
         "id": "i-cv-4-1",
@@ -1396,7 +1396,7 @@ export const intermediateExams: Exam[] = [
           "luyện_nghe",
           "văn_phòng"
         ],
-        "prompt": "Nghe (Câu 12 · H31001) — Phòng họp ở tầng mấy?",
+        "prompt": "Nghe — Phòng họp ở tầng mấy?",
         "chineseText": "请问，今天的会议室在八层吗？",
         "pinyin": "Qǐngwèn, jīntiān de huìyìshì zài bā céng ma?",
         "options": [
@@ -1420,7 +1420,7 @@ export const intermediateExams: Exam[] = [
           "luyện_nghe",
           "công_việc"
         ],
-        "prompt": "Nghe (Câu 19 · H31001) — Người nói yêu cầu gửi tài liệu qua đâu?",
+        "prompt": "Nghe — Người nói yêu cầu gửi tài liệu qua đâu?",
         "chineseText": "请你把文件发到我的电子邮件里。",
         "pinyin": "Qǐng nǐ bǎ wénjiàn fā dào wǒ de diànzǐ yóujiàn lǐ.",
         "options": [
@@ -1443,7 +1443,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H31001 (Câu 61): \"今天工作不努力，明天努力找工作。\" — Câu này khuyên chúng ta điều gì?",
+        "prompt": "\"今天工作不努力，明天努力找工作。\" — Câu này khuyên chúng ta điều gì?",
         "options": [
           "Ngày mai hãy tìm việc mới",
           "Hôm nay nên làm việc chăm chỉ để không mất việc",
@@ -1464,7 +1464,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "từ_vựng"
         ],
-        "prompt": "Nối từ vựng công sở trích từ H41001 với nghĩa tiếng Việt:",
+        "prompt": "Nối từ vựng công sở trích từ đề chuẩn HSK với nghĩa tiếng Việt:",
         "pairs": [
           {
             "id": "p1",
@@ -1493,7 +1493,7 @@ export const intermediateExams: Exam[] = [
           "p3": "Vất vả",
           "p4": "Công cụ"
         },
-        "explanation": "Các từ trích từ phần Đọc hiểu H41001 (Câu 47, 52, 54, 55)."
+        "explanation": "Các từ trích từ phần Đọc hiểu đề chuẩn HSK (Câu 47, 52, 54, 55)."
       },
       {
         "id": "i-cv-4-5",
@@ -1506,7 +1506,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "từ_vựng_hsk4"
         ],
-        "prompt": "Trích H41001 (Câu 47): \"因为天气原因，原定今天的比赛______到下周举行。\" (Vì lý do thời tiết, cuộc thi dự kiến hôm nay hoãn sang tuần sau.)",
+        "prompt": "\"因为天气原因，原定今天的比赛______到下周举行。\" (Vì lý do thời tiết, cuộc thi dự kiến hôm nay hoãn sang tuần sau.)",
         "options": [
           "推迟",
           "完成",
@@ -1527,7 +1527,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "phiên_âm"
         ],
-        "prompt": "Chọn pinyin đúng của từ \"责任感\" (tinh thần trách nhiệm, Câu 93 · H41001):",
+        "prompt": "Chọn pinyin đúng của từ \"责任感\" (tinh thần trách nhiệm, Câu 93 · đề chuẩn HSK):",
         "options": [
           "zérèngǎn",
           "zérěngǎn",
@@ -1548,7 +1548,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 68): \"调查发现，阅读能力强的人，不仅工作表现更好，而且工资往往也更高。\" — Đoạn văn nói lên điều gì?",
+        "prompt": "\"调查发现，阅读能力强的人，不仅工作表现更好，而且工资往往也更高。\" — Đoạn văn nói lên điều gì?",
         "options": [
           "Đọc sách không liên quan đến thu nhập",
           "Người có năng lực đọc hiểu tốt thường làm việc hiệu quả và lương cao hơn",
@@ -1571,7 +1571,7 @@ export const intermediateExams: Exam[] = [
         ],
         "chineseText": "代表们决定结束会议。",
         "pinyin": "Dàibiǎomen juédìng jiéshù huìyì.",
-        "prompt": "Nghe (Câu 94 · H41001) và sắp xếp lại câu:",
+        "prompt": "Nghe và sắp xếp lại câu:",
         "tiles": [
           "结束",
           "代表们",
@@ -1599,7 +1599,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 76): \"做生意之前，一定要先做好市场调查，了解顾客真正需要什么。\" — Trước khi kinh doanh cần làm gì?",
+        "prompt": "\"做生意之前，一定要先做好市场调查，了解顾客真正需要什么。\" — Trước khi kinh doanh cần làm gì?",
         "options": [
           "Vay thật nhiều tiền ngay",
           "Khảo sát thị trường và tìm hiểu nhu cầu khách hàng",
@@ -1620,7 +1620,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "xếp_câu"
         ],
-        "prompt": "Sắp xếp câu chuẩn HSK 4 (Câu 93 · H41001): \"Điều một cảnh sát đủ tiêu chuẩn cần nhất là tinh thần trách nhiệm.\"",
+        "prompt": "Sắp xếp câu chuẩn HSK 4: \"Điều một cảnh sát đủ tiêu chuẩn cần nhất là tinh thần trách nhiệm.\"",
         "tiles": [
           "最需要的是",
           "一个合格的警察",
@@ -1941,7 +1941,7 @@ export const intermediateExams: Exam[] = [
     "topicId": "inter-suc-khoe",
     "levelId": "intermediate",
     "title": "HSK 3–4 chuẩn: Tâm lý, Thói quen & Đối nhân xử thế",
-    "description": "Câu hỏi luyện tập chuẩn HSK 3–4 (H31001 & H41001) về cảm xúc, thói quen sinh hoạt và cách ứng xử.",
+    "description": "Câu hỏi luyện tập chuẩn HSK 3–4 về cảm xúc, thói quen sinh hoạt và cách ứng xử.",
     "questions": [
       {
         "id": "i-sk-3-1",
@@ -1954,7 +1954,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 79 · H41001) — Khi trẻ con nổi nóng (发脾气), cha mẹ nên làm gì?",
+        "prompt": "Nghe — Khi trẻ con nổi nóng (发脾气), cha mẹ nên làm gì?",
         "chineseText": "孩子发脾气时，家长先不要批评，应该等他冷静下来再沟通。",
         "pinyin": "Háizi fā píqi shí, jiāzhǎng xiān búyào pīpíng, yīnggāi děng tā lěngjìng xiàlái zài gōutōng.",
         "options": [
@@ -1977,7 +1977,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "từ_vựng"
         ],
-        "prompt": "Trích H41001 (Câu 75): \"人不可能不犯错，学会______自己，才能心情愉快地继续前进。\"",
+        "prompt": "\"人不可能不犯错，学会______自己，才能心情愉快地继续前进。\"",
         "options": [
           "原谅",
           "禁止",
@@ -1998,7 +1998,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 80): \"真正的朋友不仅在你成功时为你高兴，更会在你遇到困难时伸出援手。\" — Người bạn thực sự là người như thế nào?",
+        "prompt": "\"真正的朋友不仅在你成功时为你高兴，更会在你遇到困难时伸出援手。\" — Người bạn thực sự là người như thế nào?",
         "options": [
           "Chỉ xuất hiện khi bạn giàu có",
           "Chúc mừng khi bạn thành công và giúp đỡ khi bạn gặp khó khăn",
@@ -2048,7 +2048,7 @@ export const intermediateExams: Exam[] = [
           "p3": "Mật khẩu",
           "p4": "Ngại ngùng / Nhút nhát"
         },
-        "explanation": "Các từ trích từ H41001 (Câu 74, 75, 79, 85)."
+        "explanation": "Các từ trong đề chuẩn."
       },
       {
         "id": "i-sk-3-5",
@@ -2061,7 +2061,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 69 · H31001) — Người nói đã mua những loại quả gì?",
+        "prompt": "Nghe — Người nói đã mua những loại quả gì?",
         "chineseText": "我今天去水果店买了香蕉、葡萄和西瓜。",
         "pinyin": "Wǒ jīntiān qù shuǐguǒdiàn mǎi le xiāngjiāo, pútao hé xīguā.",
         "options": [
@@ -2105,7 +2105,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "dịch_câu"
         ],
-        "prompt": "Dịch sang tiếng Trung (Câu 71 · H31001): \"Em trai vui vẻ cười lên.\"",
+        "prompt": "Dịch sang tiếng Trung: \"Em trai vui vẻ cười lên.\"",
         "correctAnswer": [
           "弟弟高兴地笑了",
           "弟弟高兴地笑了。"
@@ -2155,7 +2155,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 85): \"现在生活处处需要密码，密码太简单不安全，太复杂又容易忘记。\" — Nỗi phiền muộn được nhắc đến là gì?",
+        "prompt": "\"现在生活处处需要密码，密码太简单不安全，太复杂又容易忘记。\" — Nỗi phiền muộn được nhắc đến là gì?",
         "options": [
           "Không ai dùng điện thoại nữa",
           "Mật khẩu đơn giản thì kém an toàn, phức tạp lại dễ quên",
@@ -2191,7 +2191,7 @@ export const intermediateExams: Exam[] = [
           "竟然成了律师",
           "。"
         ],
-        "explanation": "Trích ý Câu 74 · H41001: 竟然 (không ngờ lại).",
+        "explanation": "竟然 (không ngờ lại).",
         "pinyin": "Xiǎoshíhou hěn hàixiū de érzi zhǎngdà hòu jìngrán chéng le lǜshī."
       }
     ]
@@ -2201,7 +2201,7 @@ export const intermediateExams: Exam[] = [
     "topicId": "inter-suc-khoe",
     "levelId": "intermediate",
     "title": "Tổng hợp chuẩn HSK 3–4: Sức khỏe, Y tế & Thói quen sống",
-    "description": "Câu hỏi trích xuất từ đề thi thật HSK 3 (H31001) & HSK 4 (H41001) về khám bệnh, thuốc men và chăm sóc sức khỏe.",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 3 & HSK 4 về khám bệnh, thuốc men và chăm sóc sức khỏe.",
     "questions": [
       {
         "id": "i-sk-4-1",
@@ -2215,7 +2215,7 @@ export const intermediateExams: Exam[] = [
           "luyện_nghe",
           "bệnh_tật"
         ],
-        "prompt": "Nghe (Câu 21 · H31001) — Anh ấy bị làm sao?",
+        "prompt": "Nghe — Anh ấy bị làm sao?",
         "chineseText": "他有点儿感冒，而且还发烧了，得去医院看看。",
         "pinyin": "Tā yǒudiǎnr gǎnmào, érqiě hái fāshāo le, děi qù yīyuàn kànkan.",
         "options": [
@@ -2239,7 +2239,7 @@ export const intermediateExams: Exam[] = [
           "luyện_nghe",
           "sinh_hoạt"
         ],
-        "prompt": "Nghe (Câu 40 · H31001) — Tại sao người nói không nghe điện thoại?",
+        "prompt": "Nghe — Tại sao người nói không nghe điện thoại?",
         "chineseText": "不好意思，刚才我在洗澡，没听见电话响。",
         "pinyin": "Bù hǎoyìsi, gāngcái wǒ zài xǐzǎo, méi tīngjiàn diànhuà xiǎng.",
         "options": [
@@ -2262,7 +2262,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 66): \"医学研究证明，用35度左右的温水刷牙，对保护牙齿最有利。\" — Nên đánh răng bằng nước thế nào?",
+        "prompt": "\"医学研究证明，用35度左右的温水刷牙，对保护牙齿最有利。\" — Nên đánh răng bằng nước thế nào?",
         "options": [
           "Nước thật lạnh",
           "Nước sôi 100 độ",
@@ -2313,7 +2313,7 @@ export const intermediateExams: Exam[] = [
           "p3": "Nước ấm",
           "p4": "Tính khí / Nóng nảy"
         },
-        "explanation": "Các từ xuất hiện trong H31001 (Câu 21) và H41001 (Câu 66, 79)."
+        "explanation": "Các từ trong đề chuẩn và đề chuẩn HSK (Câu 66, 79)."
       },
       {
         "id": "i-sk-4-5",
@@ -2326,7 +2326,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "câu_bị_động"
         ],
-        "prompt": "Trích H31001 (Câu 59): \"医院的房间每天都______护士打扫得很干净。\" (Phòng bệnh viện mỗi ngày đều được y tá quét dọn rất sạch sẽ.)",
+        "prompt": "\"医院的房间每天都______护士打扫得很干净。\" (Phòng bệnh viện mỗi ngày đều được y tá quét dọn rất sạch sẽ.)",
         "options": [
           "被",
           "把",
@@ -2368,7 +2368,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 78): \"成年人每天睡7个小时左右，不仅有利于身体健康，白天的精力也更充沛。\" — Ngủ khoảng bao lâu mỗi ngày là hợp lý?",
+        "prompt": "\"成年人每天睡7个小时左右，不仅有利于身体健康，白天的精力也更充沛。\" — Ngủ khoảng bao lâu mỗi ngày là hợp lý?",
         "options": [
           "4 tiếng",
           "Khoảng 7 tiếng",
@@ -2391,7 +2391,7 @@ export const intermediateExams: Exam[] = [
         ],
         "chineseText": "那位医生送给他一个礼物。",
         "pinyin": "Nà wèi yīshēng sòng gěi tā yí gè lǐwù.",
-        "prompt": "Nghe (Câu 74 · H31001) và sắp xếp lại câu:",
+        "prompt": "Nghe và sắp xếp lại câu:",
         "tiles": [
           "送给他",
           "那位医生",
@@ -2417,7 +2417,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 72): \"这种感冒药吃完后容易犯困，因此服药期间最好不要开车。\" — Cần lưu ý gì khi uống loại thuốc cảm này?",
+        "prompt": "\"这种感冒药吃完后容易犯困，因此服药期间最好不要开车。\" — Cần lưu ý gì khi uống loại thuốc cảm này?",
         "options": [
           "Phải uống lúc đói",
           "Thuốc dễ gây buồn ngủ, không nên lái xe khi đang dùng thuốc",
@@ -2438,7 +2438,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "xếp_câu"
         ],
-        "prompt": "Sắp xếp câu chuẩn HSK 4 (Câu 88 · H41001): \"Chiếc ghế này được cung cấp dành riêng cho người cao tuổi.\"",
+        "prompt": "Sắp xếp câu chuẩn HSK 4: \"Chiếc ghế này được cung cấp dành riêng cho người cao tuổi.\"",
         "tiles": [
           "是专为",
           "这椅子",
@@ -2763,7 +2763,7 @@ export const intermediateExams: Exam[] = [
     "topicId": "inter-giai-tri",
     "levelId": "intermediate",
     "title": "HSK 3–4 chuẩn: Đọc sách, Trang phục & Tính cách",
-    "description": "Câu hỏi luyện tập chuẩn HSK 3–4 (H31001 & H41001) về đọc báo, màu sắc trang phục, sở thích và giao lưu.",
+    "description": "Câu hỏi luyện tập chuẩn HSK 3–4 về đọc báo, màu sắc trang phục, sở thích và giao lưu.",
     "questions": [
       {
         "id": "i-gtri-3-1",
@@ -2776,7 +2776,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 83 · H41001) — Màu sắc quần áo phản ánh điều gì?",
+        "prompt": "Nghe — Màu sắc quần áo phản ánh điều gì?",
         "chineseText": "人们选择衣服的颜色，往往能反映出一个人的性格特点。",
         "pinyin": "Rénmen xuǎnzé yīfu de yánsè, wǎngwǎng néng fǎnyìng chū yí gè rén de xìnggé tèdiǎn.",
         "options": [
@@ -2799,7 +2799,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "lượng_từ"
         ],
-        "prompt": "Trích H31001 (Câu 60): \"今天下午我们只有两______音乐课。\"",
+        "prompt": "\"今天下午我们只有两______音乐课。\"",
         "options": [
           "节",
           "刻",
@@ -2820,7 +2820,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 71): \"爷爷每天早上都要一边喝茶，一边读报纸，这已经成了他的习惯。\" — Thói quen buổi sáng của ông nội là gì?",
+        "prompt": "\"爷爷每天早上都要一边喝茶，一边读报纸，这已经成了他的习惯。\" — Thói quen buổi sáng của ông nội là gì?",
         "options": [
           "Vừa uống trà vừa đọc báo",
           "Chạy bộ trong công viên",
@@ -2871,7 +2871,7 @@ export const intermediateExams: Exam[] = [
           "p3": "Tính cách",
           "p4": "Rượu vang nho"
         },
-        "explanation": "Các từ xuất hiện trong H31001 (Câu 62) và H41001 (Câu 67, 71, 83)."
+        "explanation": "Các từ trong đề chuẩn và đề chuẩn HSK (Câu 67, 71, 83)."
       },
       {
         "id": "i-gtri-3-5",
@@ -2884,7 +2884,7 @@ export const intermediateExams: Exam[] = [
           "h31001",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 62 · H31001) — Người viết cần hoàn thành bài viết dài bao nhiêu chữ?",
+        "prompt": "Nghe — Người viết cần hoàn thành bài viết dài bao nhiêu chữ?",
         "chineseText": "老师要求我们用中文写一个一百字左右的小故事。",
         "pinyin": "Lǎoshī yāoqiú wǒmen yòng Zhōngwén xiě yí gè yìbǎi zì zuǒyòu de xiǎo gùshi.",
         "options": [
@@ -2935,7 +2935,7 @@ export const intermediateExams: Exam[] = [
           "我喜欢在公司旁边的咖啡馆喝咖啡",
           "我喜欢在公司旁边的咖啡馆喝咖啡。"
         ],
-        "explanation": "Trích ý Câu 66 · H31001: 在公司旁边喝咖啡."
+        "explanation": "在公司旁边喝咖啡."
       },
       {
         "id": "i-gtri-3-8",
@@ -2950,7 +2950,7 @@ export const intermediateExams: Exam[] = [
         ],
         "chineseText": "那本小说的作者很有名。",
         "pinyin": "Nà běn xiǎoshuō de zuòzhě hěn yǒumíng.",
-        "prompt": "Nghe (Câu 92 · H41001) và sắp xếp lại câu:",
+        "prompt": "Nghe và sắp xếp lại câu:",
         "tiles": [
           "作者",
           "那本小说的",
@@ -2976,7 +2976,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 67): \"大多数葡萄酒的酒瓶底部都有一个凹进去的设计，这样放起来更稳。\" — Thiết kế lõm ở đáy chai rượu vang nhằm mục đích gì?",
+        "prompt": "\"大多数葡萄酒的酒瓶底部都有一个凹进去的设计，这样放起来更稳。\" — Thiết kế lõm ở đáy chai rượu vang nhằm mục đích gì?",
         "options": [
           "Để chai đứng vững hơn",
           "Để giảm lượng rượu",
@@ -3012,7 +3012,7 @@ export const intermediateExams: Exam[] = [
           "看书",
           "。"
         ],
-        "explanation": "Phó từ \"一直\" (luôn luôn, suốt) trích từ Câu 57 · H31001.",
+        "explanation": "Phó từ \"一直\" (luôn luôn, suốt) trích từ Câu 57 · đề chuẩn HSK.",
         "pinyin": "Tā yìzhí hěn xǐhuan kànshū."
       }
     ]
@@ -3022,7 +3022,7 @@ export const intermediateExams: Exam[] = [
     "topicId": "inter-giai-tri",
     "levelId": "intermediate",
     "title": "Tổng hợp chuẩn HSK 3–4: Giải trí, Thể thao & Nghệ thuật",
-    "description": "Câu hỏi trích xuất từ đề thi thật HSK 3 (H31001) & HSK 4 (H41001) về bóng đá, biểu diễn, Kinh kịch, điện ảnh và tiểu thuyết.",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 3 & HSK 4 về bóng đá, biểu diễn, Kinh kịch, điện ảnh và tiểu thuyết.",
     "questions": [
       {
         "id": "i-gtri-4-1",
@@ -3036,7 +3036,7 @@ export const intermediateExams: Exam[] = [
           "luyện_nghe",
           "thể_thao"
         ],
-        "prompt": "Nghe (Câu 27 · H31001) — Tối mai có sự kiện gì?",
+        "prompt": "Nghe — Tối mai có sự kiện gì?",
         "chineseText": "明天晚上八点有一场精彩的足球比赛。",
         "pinyin": "Míngtiān wǎnshang bā diǎn yǒu yì chǎng jīngcǎi de zúqiú bǐsài.",
         "options": [
@@ -3060,7 +3060,7 @@ export const intermediateExams: Exam[] = [
           "luyện_nghe",
           "biểu_diễn"
         ],
-        "prompt": "Nghe (Câu 37 · H31001) — Buổi biểu diễn bắt đầu lúc mấy giờ?",
+        "prompt": "Nghe — Buổi biểu diễn bắt đầu lúc mấy giờ?",
         "chineseText": "演出下午两点半准时开始，我们早点儿去吧。",
         "pinyin": "Yǎnchū xiàwǔ liǎng diǎn bàn zhǔnshí kāishǐ, wǒmen zǎodiǎnr qù ba.",
         "options": [
@@ -3084,7 +3084,7 @@ export const intermediateExams: Exam[] = [
           "đọc_hiểu",
           "nghệ_thuật"
         ],
-        "prompt": "Trích H41001 (Câu 73): \"京剧是中国著名的传统艺术，对不少现代音乐的创作也产生了重要影响。\" — Nhận định nào đúng về Kinh kịch?",
+        "prompt": "\"京剧是中国著名的传统艺术，对不少现代音乐的创作也产生了重要影响。\" — Nhận định nào đúng về Kinh kịch?",
         "options": [
           "Kinh kịch chỉ mới xuất hiện gần đây",
           "Kinh kịch có ảnh hưởng quan trọng đến sáng tác âm nhạc hiện đại",
@@ -3135,7 +3135,7 @@ export const intermediateExams: Exam[] = [
           "p3": "Tiểu thuyết",
           "p4": "Phim câm"
         },
-        "explanation": "Từ vựng trích từ H31001 (Câu 37) và H41001 (Câu 73, 81, 92)."
+        "explanation": "Từ vựng trong đề chuẩn và đề chuẩn HSK (Câu 73, 81, 92)."
       },
       {
         "id": "i-gtri-4-5",
@@ -3148,7 +3148,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "điện_ảnh"
         ],
-        "prompt": "Trích H41001 (Câu 81): \"早期的电影几乎都是______电影，没有声音，只靠画面讲故事。\" (Phim thời kỳ đầu hầu như đều là phim câm.)",
+        "prompt": "\"早期的电影几乎都是______电影，没有声音，只靠画面讲故事。\" (Phim thời kỳ đầu hầu như đều là phim câm.)",
         "options": [
           "无声",
           "彩色",
@@ -3169,7 +3169,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "phiên_âm"
         ],
-        "prompt": "Chọn pinyin đúng của động từ \"羡慕\" (ngưỡng mộ / ghen tị, Câu 86 · H41001):",
+        "prompt": "Chọn pinyin đúng của động từ \"羡慕\" (ngưỡng mộ / ghen tị, Câu 86 · đề chuẩn HSK):",
         "options": [
           "xiànmù",
           "xiánmù",
@@ -3190,7 +3190,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 81): \"无声电影虽然没有声音，但演员的动作和表情非常丰富，同样很吸引观众。\" — Phim câm thu hút khán giả nhờ điều gì?",
+        "prompt": "\"无声电影虽然没有声音，但演员的动作和表情非常丰富，同样很吸引观众。\" — Phim câm thu hút khán giả nhờ điều gì?",
         "options": [
           "Âm thanh sống động",
           "Động tác và biểu cảm phong phú của diễn viên",
@@ -3213,7 +3213,7 @@ export const intermediateExams: Exam[] = [
         ],
         "chineseText": "她很羡慕会弹钢琴的人。",
         "pinyin": "Tā hěn xiànmù huì tán gāngqín de rén.",
-        "prompt": "Nghe (Câu 86 · H41001) và sắp xếp lại câu:",
+        "prompt": "Nghe và sắp xếp lại câu:",
         "tiles": [
           "会弹钢琴",
           "很羡慕",
@@ -3241,7 +3241,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H41001 (Câu 92 & ngữ cảnh): \"那本小说的作者很有名，他的作品语言幽默，深受年轻读者欢迎。\" — Tác phẩm của tác giả này có đặc điểm gì?",
+        "prompt": "\"那本小说的作者很有名，他的作品语言幽默，深受年轻读者欢迎。\" — Tác phẩm của tác giả này có đặc điểm gì?",
         "options": [
           "Ngôn ngữ hài hước, rất được độc giả trẻ yêu thích",
           "Rất khó đọc và buồn chán",
@@ -3262,7 +3262,7 @@ export const intermediateExams: Exam[] = [
           "h41001",
           "xếp_câu"
         ],
-        "prompt": "Sắp xếp câu chuẩn HSK 4 (Câu 89 · H41001): \"Tiếng Trung của anh ấy nói rất lưu loát.\"",
+        "prompt": "Sắp xếp câu chuẩn HSK 4: \"Tiếng Trung của anh ấy nói rất lưu loát.\"",
         "tiles": [
           "说得",
           "他的中文",
@@ -3288,7 +3288,7 @@ export const intermediateLevelTestSampleExams: Exam[] = [
     topicId: "inter-giao-thong",
     levelId: "intermediate",
     title: "Đề mẫu chuẩn HSK 3",
-    description: "15 câu chuẩn HSK 3 trích từ bộ đề H31001 phục vụ bài kiểm tra vượt cấp Trung cấp.",
+    description: "15 câu chuẩn HSK 3 trích từ bộ đề đề chuẩn HSK phục vụ bài kiểm tra vượt cấp Trung cấp.",
     questions: [
       {
         id: "i-h31001-1",
@@ -3518,7 +3518,7 @@ export const intermediateLevelTestSampleExams: Exam[] = [
     topicId: "inter-cong-viec",
     levelId: "intermediate",
     title: "Đề mẫu chuẩn HSK 4",
-    description: "15 câu chuẩn HSK 4 trích từ bộ đề H41001 phục vụ bài kiểm tra vượt cấp Trung cấp.",
+    description: "15 câu chuẩn HSK 4 trích từ bộ đề đề chuẩn HSK phục vụ bài kiểm tra vượt cấp Trung cấp.",
     questions: [
       {
         id: "i-h41001-1",

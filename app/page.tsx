@@ -345,7 +345,7 @@ export default function HomePage() {
           <div>
             <h2 className="text-2xl font-black text-ink">Chọn cấp độ luyện tập</h2>
             <p className="text-xs text-ink-light mt-1">
-              Hoàn thành ≥ {REQUIRED_EXAMS_FOR_LEVEL_TEST} đề đạt ≥ 60% để mở khóa bài kiểm tra lên cấp
+              Hoàn thành đủ {REQUIRED_EXAMS_FOR_LEVEL_TEST} đề đạt ≥ 86% để mở khóa bài kiểm tra lên cấp
             </p>
           </div>
         </div>
@@ -439,7 +439,7 @@ export default function HomePage() {
                           <p className={`${th.accent} font-bold`}>⚡ Đủ điều kiện! Có thể thi ngay.</p>
                         ) : (
                           <p className="text-ink-light">
-                            Cần thêm <strong className="text-ink">{prog.examsNeededForTest} đề</strong> đạt ≥ 60% để mở khóa.
+                            Cần thêm <strong className="text-ink">{prog.examsNeededForTest} đề</strong> đạt ≥ 86% để mở khóa.
                           </p>
                         )}
                       </div>
@@ -472,7 +472,7 @@ export default function HomePage() {
                               className="flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl text-xs font-semibold border bg-parchment-100 border-parchment-300 text-ink-light/70 cursor-not-allowed"
                             >
                               <Lock size={13} />
-                              <span>Cần thêm {prog.examsNeededForTest} đề đạt ≥ 60% để thi</span>
+                              <span>Cần thêm {prog.examsNeededForTest} đề đạt ≥ 86% để thi</span>
                             </button>
                           )}
                         </>

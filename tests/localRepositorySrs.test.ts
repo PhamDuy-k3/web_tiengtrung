@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { localRepository } from "@/services/localRepository";
-import { mockVocabulary } from "@/data/mock";
+import {
+  LEVEL_UP_QUALIFYING_SCORE_PERCENT,
+  REQUIRED_EXAMS_FOR_LEVEL_TEST,
+  localRepository,
+} from "@/services/localRepository";
+import { allMockExams, mockVocabulary } from "@/data/mock";
 import type { Question, QuestionResult } from "@/types";
 
 function mockStorage() {
@@ -218,5 +222,64 @@ describe("LocalRepository SRS", () => {
     expect(mission.reviewRewardClaimed).toBe(true);
     expect(after.totalXp - before.totalXp).toBe(20);
     expect(after.lastActiveDate).toBe("2026-11-25");
+  });
+
+  it("requires completing all 16 basic exams at >= 86% to unlock the level-up test", async () => {
+    const storage = mockStorage();
+    vi.stubGlobal("window", {});
+    vi.stubGlobal("localStorage", storage);
+
+    expect(REQUIRED_EXAMS_FOR_LEVEL_TEST).toBe(16);
+    expect(LEVEL_UP_QUALIFYING_SCORE_PERCENT).toBe(86);
+
+    const basicExams = allMockExams.filter((exam) => exam.levelId === "basic");
+    expect(basicExams).toHaveLength(16);
+
+    const makeResult = (score: number): QuestionResult => ({
+      question: question(),
+      userAnswer: "A",
+      isCorrect: score >= 86,
+      score,
+      matchedAnswer: "A",
+      feedback: "OK",
+    });
+
+    // 15 exams at 90% + 1 exam at 85% should NOT unlock
+    for (let i = 0; i < 15; i++) {
+      await localRepository.submitAttempt({
+        examId: basicExams[i].id,
+        levelId: "basic",
+        examTitle: basicExams[i].title,
+        answers: { [basicExams[i].questions[0].id]: makeResult(90) },
+        durationSeconds: 10,
+      });
+    }
+    await localRepository.submitAttempt({
+      examId: basicExams[15].id,
+      levelId: "basic",
+      examTitle: basicExams[15].title,
+      answers: { [basicExams[15].questions[0].id]: makeResult(85) },
+      durationSeconds: 10,
+    });
+
+    const beforeUnlock = await localRepository.getLevelProgress("basic");
+    expect(beforeUnlock.completedExams).toBe(16);
+    expect(beforeUnlock.qualifyingExams).toBe(15);
+    expect(beforeUnlock.examsNeededForTest).toBe(1);
+    expect(beforeUnlock.canTakeLevelTest).toBe(false);
+
+    // Passing the 16th exam at 86% unlocks the level-up test
+    await localRepository.submitAttempt({
+      examId: basicExams[15].id,
+      levelId: "basic",
+      examTitle: basicExams[15].title,
+      answers: { [basicExams[15].questions[0].id]: makeResult(86) },
+      durationSeconds: 10,
+    });
+
+    const unlocked = await localRepository.getLevelProgress("basic");
+    expect(unlocked.qualifyingExams).toBe(16);
+    expect(unlocked.examsNeededForTest).toBe(0);
+    expect(unlocked.canTakeLevelTest).toBe(true);
   });
 });

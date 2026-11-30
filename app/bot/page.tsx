@@ -42,13 +42,11 @@ interface BotLog {
 
 const INITIAL_STEPS: BotStep[] = [
   { id: "reset", label: "1. Khởi tạo từ Cơ bản (chỉ mở basic)", status: "pending" },
-  { id: "basic-1", label: "2. Làm đề Cơ bản #1 (đạt ≥ 60%)", status: "pending" },
-  { id: "basic-2", label: "3. Làm đề Cơ bản #2 (đạt ≥ 60%)", status: "pending" },
-  { id: "basic-test", label: "4. Thi Vượt Cấp Cơ bản → Mở Trung cấp", status: "pending" },
-  { id: "inter-1", label: "5. Làm đề Trung cấp #1 (đạt ≥ 60%)", status: "pending" },
-  { id: "inter-2", label: "6. Làm đề Trung cấp #2 (đạt ≥ 60%)", status: "pending" },
-  { id: "inter-test", label: "7. Thi Vượt Cấp Trung cấp → Mở Nâng cao", status: "pending" },
-  { id: "verify-adv", label: "8. Truy cập cấp độ Nâng cao", status: "pending" },
+  { id: "basic-exams", label: "2. Làm hết 16 đề Cơ bản (đạt ≥ 86%/đề)", status: "pending" },
+  { id: "basic-test", label: "3. Thi Vượt Cấp Cơ bản → Mở Trung cấp", status: "pending" },
+  { id: "inter-exams", label: "4. Làm hết 16 đề Trung cấp (đạt ≥ 86%/đề)", status: "pending" },
+  { id: "inter-test", label: "5. Thi Vượt Cấp Trung cấp → Mở Nâng cao", status: "pending" },
+  { id: "verify-adv", label: "6. Truy cập cấp độ Nâng cao", status: "pending" },
 ];
 
 function sleep(ms: number): Promise<void> {
@@ -201,7 +199,9 @@ export default function BotRunnerPage() {
       );
       if (textInput) {
         const answerStr = Array.isArray(question.correctAnswer)
-          ? question.correctAnswer.join("")
+          ? question.type === "short_translate"
+            ? (question.correctAnswer[0] ?? "")
+            : question.correctAnswer.join("")
           : typeof question.correctAnswer === "string"
           ? question.correctAnswer
           : "";
@@ -249,7 +249,9 @@ export default function BotRunnerPage() {
           const buttons = Array.from(card.querySelectorAll("button")).filter(
             (btn) => !btn.disabled
           );
-          const tileBtn = buttons.find((btn) => btn.textContent?.trim() === tileText.trim());
+          const tileBtn = [...buttons]
+            .reverse()
+            .find((btn) => btn.textContent?.trim() === tileText.trim());
           if (tileBtn) {
             tileBtn.click();
             await sleep(Math.min(60, speedMs));
@@ -264,17 +266,17 @@ export default function BotRunnerPage() {
         for (const pair of question.pairs) {
           if (stopRequestedRef.current) throw new Error("BOT_STOPPED");
           const buttons = Array.from(card.querySelectorAll("button"));
-          const leftBtn = buttons.find(
-            (btn) => !btn.disabled && btn.textContent?.includes(pair.left)
-          );
+          const leftBtn =
+            buttons.find((btn) => !btn.disabled && btn.textContent?.trim() === pair.left.trim()) ??
+            buttons.find((btn) => !btn.disabled && btn.textContent?.includes(pair.left));
           if (leftBtn) {
             leftBtn.click();
             await sleep(Math.min(50, speedMs));
           }
           const rightButtons = Array.from(card.querySelectorAll("button"));
-          const rightBtn = rightButtons.find(
-            (btn) => !btn.disabled && btn.textContent?.includes(pair.right)
-          );
+          const rightBtn =
+            rightButtons.find((btn) => !btn.disabled && btn.textContent?.trim() === pair.right.trim()) ??
+            rightButtons.find((btn) => !btn.disabled && btn.textContent?.includes(pair.right));
           if (rightBtn) {
             rightBtn.click();
             await sleep(Math.min(60, speedMs));
@@ -415,18 +417,22 @@ export default function BotRunnerPage() {
       setUnlockedLevels(initialUnlocked);
       updateStep("reset", "done", `Mở khóa: ${initialUnlocked.join(", ") || "basic"}`);
 
-      // Step 2 & 3: 2 Basic exams
-      const bExam1 = basicExams[0];
-      const bExam2 = basicExams[1];
-      updateStep("basic-1", "running");
-      const s1 = await runPracticeExamInIframe(bExam1.id, bExam1.title);
-      updateStep("basic-1", s1 >= 60 ? "done" : "error", `${s1}%`);
+      // Step 2: Complete all Basic exams (>= 86%)
+      updateStep("basic-exams", "running", `0/${basicExams.length} đề`);
+      let basicMinScore = 100;
+      for (let i = 0; i < basicExams.length; i++) {
+        const exam = basicExams[i];
+        const score = await runPracticeExamInIframe(exam.id, exam.title);
+        basicMinScore = Math.min(basicMinScore, score);
+        if (score < 86) {
+          updateStep("basic-exams", "error", `Đề ${i + 1}/${basicExams.length}: ${score}% (< 86%)`);
+          throw new Error(`Đề Cơ bản "${exam.title}" chỉ đạt ${score}% (cần ≥ 86%).`);
+        }
+        updateStep("basic-exams", "running", `${i + 1}/${basicExams.length} đề (đều ≥ 86%)`);
+      }
+      updateStep("basic-exams", "done", `${basicExams.length}/${basicExams.length} đề (thấp nhất ${basicMinScore}%)`);
 
-      updateStep("basic-2", "running");
-      const s2 = await runPracticeExamInIframe(bExam2.id, bExam2.title);
-      updateStep("basic-2", s2 >= 60 ? "done" : "error", `${s2}%`);
-
-      // Step 4: Basic level test -> Intermediate
+      // Step 3: Basic level test -> Intermediate
       updateStep("basic-test", "running");
       const basicTestRes = await runLevelTestInIframe("basic", "Cơ bản");
       if (!basicTestRes.unlocked.includes("intermediate")) {
@@ -435,18 +441,22 @@ export default function BotRunnerPage() {
       }
       updateStep("basic-test", "done", `${basicTestRes.score}% → Đã mở Trung cấp`);
 
-      // Step 5 & 6: 2 Intermediate exams
-      const iExam1 = intermediateExams[0];
-      const iExam2 = intermediateExams[1];
-      updateStep("inter-1", "running");
-      const s3 = await runPracticeExamInIframe(iExam1.id, iExam1.title);
-      updateStep("inter-1", s3 >= 60 ? "done" : "error", `${s3}%`);
+      // Step 4: Complete all Intermediate exams (>= 86%)
+      updateStep("inter-exams", "running", `0/${intermediateExams.length} đề`);
+      let interMinScore = 100;
+      for (let i = 0; i < intermediateExams.length; i++) {
+        const exam = intermediateExams[i];
+        const score = await runPracticeExamInIframe(exam.id, exam.title);
+        interMinScore = Math.min(interMinScore, score);
+        if (score < 86) {
+          updateStep("inter-exams", "error", `Đề ${i + 1}/${intermediateExams.length}: ${score}% (< 86%)`);
+          throw new Error(`Đề Trung cấp "${exam.title}" chỉ đạt ${score}% (cần ≥ 86%).`);
+        }
+        updateStep("inter-exams", "running", `${i + 1}/${intermediateExams.length} đề (đều ≥ 86%)`);
+      }
+      updateStep("inter-exams", "done", `${intermediateExams.length}/${intermediateExams.length} đề (thấp nhất ${interMinScore}%)`);
 
-      updateStep("inter-2", "running");
-      const s4 = await runPracticeExamInIframe(iExam2.id, iExam2.title);
-      updateStep("inter-2", s4 >= 60 ? "done" : "error", `${s4}%`);
-
-      // Step 7: Intermediate level test -> Advanced
+      // Step 5: Intermediate level test -> Advanced
       updateStep("inter-test", "running");
       const interTestRes = await runLevelTestInIframe("intermediate", "Trung cấp");
       if (!interTestRes.unlocked.includes("advanced")) {

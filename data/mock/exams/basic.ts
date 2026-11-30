@@ -311,7 +311,7 @@ export const basicExams: Exam[] = [
     "topicId": "basic-chao-hoi",
     "levelId": "basic",
     "title": "HSK 1–2 chuẩn: Đối đáp, Danh xưng & Năng lực",
-    "description": "Câu hỏi luyện tập chuẩn HSK 1–2 (H20901 & Đề cương khung mới) về giao tiếp, học tập và hỏi thăm.",
+    "description": "Câu hỏi luyện tập chuẩn HSK 1–2 về giao tiếp, học tập và hỏi thăm.",
     "questions": [
       {
         "id": "b-ch-3-1",
@@ -324,7 +324,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (H20901 · Đọc/Nghe) — Hai người nói chuyện về điều gì?",
+        "prompt": "Nghe — Hai người nói chuyện về điều gì?",
         "chineseText": "大家好！我姓王，今天很高兴认识大家。",
         "pinyin": "Dàjiā hǎo! Wǒ xìng Wáng, jīntiān hěn gāoxìng rènshi dàjiā.",
         "options": [
@@ -368,7 +368,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H20901: \"A: 喂，请问张老师在吗？ B: 他去北京了，下星期才回来。\" — Thầy Trương đang ở đâu?",
+        "prompt": "\"A: 喂，请问张老师在吗？ B: 他去北京了，下星期才回来。\" — Thầy Trương đang ở đâu?",
         "options": [
           "Đang ở văn phòng",
           "Đã đi Bắc Kinh rồi",
@@ -568,7 +568,7 @@ export const basicExams: Exam[] = [
     "topicId": "basic-chao-hoi",
     "levelId": "basic",
     "title": "Tổng hợp chuẩn HSK 1–2: Chào hỏi & Giao tiếp",
-    "description": "Câu hỏi trích xuất từ đề thi thật HSK 1 (H10000) & HSK 2 (H20901) về chào hỏi, giới thiệu và hội thoại cơ bản.",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 1 & HSK 2 về chào hỏi, giới thiệu và hội thoại cơ bản.",
     "questions": [
       {
         "id": "b-ch-4-1",
@@ -582,7 +582,7 @@ export const basicExams: Exam[] = [
           "luyện_nghe",
           "nghề_nghiệp"
         ],
-        "prompt": "Nghe (Câu 8 · H10000) và chọn nghề nghiệp của người bạn:",
+        "prompt": "Nghe và chọn nghề nghiệp của người bạn:",
         "chineseText": "我朋友是老师。",
         "pinyin": "Wǒ péngyou shì lǎoshī.",
         "options": [
@@ -592,7 +592,7 @@ export const basicExams: Exam[] = [
           "司机 (Tài xế)"
         ],
         "correctAnswer": "老师 (Giáo viên)",
-        "explanation": "Câu gốc H10000: 我朋友是老师 (Bạn tôi là giáo viên)."
+        "explanation": "Câu gốc: 我朋友是老师 (Bạn tôi là giáo viên)."
       },
       {
         "id": "b-ch-4-2",
@@ -606,7 +606,7 @@ export const basicExams: Exam[] = [
           "luyện_nghe",
           "xưng_hô"
         ],
-        "prompt": "Nghe (Câu 9 · H10000) và chọn lời mời đúng:",
+        "prompt": "Nghe và chọn lời mời đúng:",
         "chineseText": "李小姐，请坐。",
         "pinyin": "Lǐ xiǎojiě, qǐng zuò.",
         "options": [
@@ -616,7 +616,7 @@ export const basicExams: Exam[] = [
           "谢谢你，不客气"
         ],
         "correctAnswer": "李小姐，请坐",
-        "explanation": "Câu gốc H10000: 李小姐，请坐 (Cô Lý, mời ngồi). 小姐 (xiǎojiě) dùng để xưng hô lịch sự với phụ nữ trẻ."
+        "explanation": "Câu gốc: 李小姐，请坐 (Cô Lý, mời ngồi). 小姐 (xiǎojiě) dùng để xưng hô lịch sự với phụ nữ trẻ."
       },
       {
         "id": "b-ch-4-3",
@@ -630,7 +630,7 @@ export const basicExams: Exam[] = [
           "đọc_hiểu",
           "xưng_hô"
         ],
-        "prompt": "Đọc đoạn hội thoại (Câu 15 · H10000): \"A: 他们是谁？ B: 他们三个都是我的学生。\" — Ba người đó là ai?",
+        "prompt": "Đọc đoạn hội thoại: \"A: 他们是谁？ B: 他们三个都是我的学生。\" — Ba người đó là ai?",
         "options": [
           "Bạn của A",
           "Thầy giáo của B",
@@ -651,7 +651,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "đối_đáp"
         ],
-        "prompt": "Nối câu giao tiếp chuẩn HSK 2 (H20901) với lời đáp phù hợp:",
+        "prompt": "Nối câu giao tiếp chuẩn HSK 2 với lời đáp phù hợp:",
         "pairs": [
           {
             "id": "p1",
@@ -680,7 +680,7 @@ export const basicExams: Exam[] = [
           "p3": "对，我们是同学。",
           "p4": "谢谢！"
         },
-        "explanation": "Các cặp hội thoại trích từ phần Đọc hiểu HSK 2 (H20901): 向您学习 (học hỏi anh/chị), 认识 (quen biết)."
+        "explanation": "Các cặp hội thoại trích từ phần Đọc hiểu HSK 2: 向您学习 (học hỏi anh/chị), 认识 (quen biết)."
       },
       {
         "id": "b-ch-4-5",
@@ -694,7 +694,7 @@ export const basicExams: Exam[] = [
           "luyện_nghe",
           "ngôn_ngữ"
         ],
-        "prompt": "Nghe (Câu 17 · H10000) và chọn nội dung đúng:",
+        "prompt": "Nghe và chọn nội dung đúng:",
         "chineseText": "我会说汉语，我能写一些汉字。",
         "pinyin": "Wǒ huì shuō Hànyǔ, wǒ néng xiě yìxiē Hànzì.",
         "options": [
@@ -738,7 +738,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "ngữ_pháp_hsk2"
         ],
-        "prompt": "Hoàn thành câu chuẩn HSK 2 (H20901): \"我们______向您学习！\" (Chúng tôi muốn học hỏi từ ngài!)",
+        "prompt": "Hoàn thành câu chuẩn HSK 2: \"我们______向您学习！\" (Chúng tôi muốn học hỏi từ ngài!)",
         "options": [
           "要",
           "会",
@@ -746,7 +746,7 @@ export const basicExams: Exam[] = [
           "在"
         ],
         "correctAnswer": "要",
-        "explanation": "我们要向您学习！(Trích câu 51, H20901). 向 + đối tượng + 学习 = học hỏi ai đó."
+        "explanation": "我们要向您学习！(Câu mẫu chuẩn). 向 + đối tượng + 学习 = học hỏi ai đó."
       },
       {
         "id": "b-ch-4-8",
@@ -789,7 +789,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H20901 (Câu 31): \"A: 你的汉语真不错！ B: 哪里，听说还可以，读和写不好。\" — Trình độ tiếng Trung của B thế nào?",
+        "prompt": "\"A: 你的汉语真不错！ B: 哪里，听说还可以，读和写不好。\" — Trình độ tiếng Trung của B thế nào?",
         "options": [
           "Nghe nói đọc viết đều rất giỏi",
           "Nghe nói tạm được, đọc và viết chưa tốt",
@@ -810,7 +810,7 @@ export const basicExams: Exam[] = [
           "h10000",
           "xếp_câu"
         ],
-        "prompt": "Sắp xếp thành câu hoàn chỉnh (H10000): \"Cả ba người họ đều là học sinh của tôi.\"",
+        "prompt": "Sắp xếp thành câu hoàn chỉnh: \"Cả ba người họ đều là học sinh của tôi.\"",
         "tiles": [
           "他们三个",
           "都是",
@@ -1140,7 +1140,7 @@ export const basicExams: Exam[] = [
     "topicId": "basic-gia-dinh",
     "levelId": "basic",
     "title": "HSK 1–2 chuẩn: Gia đình, Thú cưng & So sánh 比",
-    "description": "Câu hỏi luyện tập chuẩn HSK 1–2 (H20901 & Đề cương khung mới) về gia đình, thú cưng và cấu trúc so sánh.",
+    "description": "Câu hỏi luyện tập chuẩn HSK 1–2 về gia đình, thú cưng và cấu trúc so sánh.",
     "questions": [
       {
         "id": "b-gd-3-1",
@@ -1153,7 +1153,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 54 · H20901) — Người nói hỏi về con vật nào?",
+        "prompt": "Nghe — Người nói hỏi về con vật nào?",
         "chineseText": "小狗怎么了？它今天怎么不吃东西？",
         "pinyin": "Xiǎogǒu zěnme le? Tā jīntiān zěnme bù chī dōngxi?",
         "options": [
@@ -1197,7 +1197,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H20901 (Câu 55): \"弟弟没有他高。\" — Câu nào sau đây diễn đạt đúng ý này?",
+        "prompt": "\"弟弟没有他高。\" — Câu nào sau đây diễn đạt đúng ý này?",
         "options": [
           "Em trai cao hơn anh ấy",
           "Em trai không cao bằng anh ấy",
@@ -1326,7 +1326,7 @@ export const basicExams: Exam[] = [
         ],
         "chineseText": "弟弟没有他高。",
         "pinyin": "Dìdi méiyǒu tā gāo.",
-        "prompt": "Nghe (Câu 55 · H20901) và sắp xếp câu:",
+        "prompt": "Nghe và sắp xếp câu:",
         "tiles": [
           "没有",
           "高",
@@ -1400,7 +1400,7 @@ export const basicExams: Exam[] = [
     "topicId": "basic-gia-dinh",
     "levelId": "basic",
     "title": "Tổng hợp chuẩn HSK 1–2: Gia đình, Trường học & Tuổi tác",
-    "description": "Câu hỏi trích xuất từ đề thi thật HSK 1 (H10000) & HSK 2 (H20901) về người thân, trường học và số đếm.",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 1 & HSK 2 về người thân, trường học và số đếm.",
     "questions": [
       {
         "id": "b-gd-4-1",
@@ -1414,7 +1414,7 @@ export const basicExams: Exam[] = [
           "luyện_nghe",
           "gia_đình"
         ],
-        "prompt": "Nghe (Câu 10 · H10000) và chọn thông tin đúng:",
+        "prompt": "Nghe và chọn thông tin đúng:",
         "chineseText": "我儿子在大学读书。",
         "pinyin": "Wǒ érzi zài dàxué dúshū.",
         "options": [
@@ -1438,7 +1438,7 @@ export const basicExams: Exam[] = [
           "luyện_nghe",
           "tuổi_tác"
         ],
-        "prompt": "Nghe (Câu 19 · H10000) — Con gái của người nói năm nay bao nhiêu tuổi?",
+        "prompt": "Nghe — Con gái của người nói năm nay bao nhiêu tuổi?",
         "chineseText": "我有一个女儿，今年四岁了。",
         "pinyin": "Wǒ yǒu yí gè nǚ’ér, jīnnián sì suì le.",
         "options": [
@@ -1461,7 +1461,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H20901 (Câu 47): \"我女儿已经5岁多了，她很喜欢唱歌。\" — Câu nào sau đây ĐÚNG?",
+        "prompt": "\"我女儿已经5岁多了，她很喜欢唱歌。\" — Câu nào sau đây ĐÚNG?",
         "options": [
           "Con gái năm nay mới 2 tuổi",
           "Con gái hơn 5 tuổi và rất thích hát",
@@ -1524,7 +1524,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 23 · H20901) — Em gái sống ở đâu?",
+        "prompt": "Nghe — Em gái sống ở đâu?",
         "chineseText": "妹妹不在家住，她住学校里。",
         "pinyin": "Mèimei bú zài jiā zhù, tā zhù xuéxiào lǐ.",
         "options": [
@@ -1568,7 +1568,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "ngữ_pháp_hsk2"
         ],
-        "prompt": "Trích H20901 (Câu 25): \"刚才______儿子打的电话。\" (Vừa nãy là điện thoại con trai gọi đấy.)",
+        "prompt": "\"刚才______儿子打的电话。\" (Vừa nãy là điện thoại con trai gọi đấy.)",
         "options": [
           "是",
           "有",
@@ -1591,7 +1591,7 @@ export const basicExams: Exam[] = [
         ],
         "chineseText": "我儿子在大学读书。",
         "pinyin": "Wǒ érzi zài dàxué dúshū.",
-        "prompt": "Nghe và sắp xếp lại câu (H10000):",
+        "prompt": "Nghe và sắp xếp lại câu:",
         "tiles": [
           "读书",
           "在",
@@ -1619,7 +1619,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "số_đếm"
         ],
-        "prompt": "Trích H20901 (Câu 33): \"我们学校有两千多学生。\" — Trường đó có bao nhiêu học sinh?",
+        "prompt": "\"我们学校有两千多学生。\" — Trường đó có bao nhiêu học sinh?",
         "options": [
           "Hơn 200 học sinh",
           "Hơn 2.000 học sinh",
@@ -1640,7 +1640,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "xếp_câu"
         ],
-        "prompt": "Sắp xếp thành câu hoàn chỉnh (H20901): \"Hôm nay là sinh nhật của bố.\"",
+        "prompt": "Sắp xếp thành câu hoàn chỉnh: \"Hôm nay là sinh nhật của bố.\"",
         "tiles": [
           "今天",
           "是",
@@ -1970,7 +1970,7 @@ export const basicExams: Exam[] = [
     "topicId": "basic-mua-sam",
     "levelId": "basic",
     "title": "HSK 1–2 chuẩn: Mua sắm, Quần áo & Đồ uống",
-    "description": "Câu hỏi luyện tập chuẩn HSK 1–2 (H20901 & Đề cương khung mới) về quần áo, màu sắc, quán ăn và số lượng.",
+    "description": "Câu hỏi luyện tập chuẩn HSK 1–2 về quần áo, màu sắc, quán ăn và số lượng.",
     "questions": [
       {
         "id": "b-ms-3-1",
@@ -2230,7 +2230,7 @@ export const basicExams: Exam[] = [
     "topicId": "basic-mua-sam",
     "levelId": "basic",
     "title": "Tổng hợp chuẩn HSK 1–2: Mua sắm, Giá cả & Ẩm thực",
-    "description": "Câu hỏi trích xuất từ đề thi thật HSK 1 (H10000) & HSK 2 (H20901) về mua đồ, hỏi giá và ăn uống.",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 1 & HSK 2 về mua đồ, hỏi giá và ăn uống.",
     "questions": [
       {
         "id": "b-ms-4-1",
@@ -2244,7 +2244,7 @@ export const basicExams: Exam[] = [
           "luyện_nghe",
           "giá_cả"
         ],
-        "prompt": "Nghe (Câu 11 · H10000) — Chiếc ghế này giá bao nhiêu tiền?",
+        "prompt": "Nghe — Chiếc ghế này giá bao nhiêu tiền?",
         "chineseText": "这个椅子多少钱？七十块。",
         "pinyin": "Zhè gè yǐzi duōshao qián? Qīshí kuài.",
         "options": [
@@ -2268,7 +2268,7 @@ export const basicExams: Exam[] = [
           "luyện_nghe",
           "mua_sắm"
         ],
-        "prompt": "Nghe (Câu 13 · H10000) — Người kia vừa đi đâu về?",
+        "prompt": "Nghe — Người kia vừa đi đâu về?",
         "chineseText": "你去哪儿了？我去买了些东西。",
         "pinyin": "Nǐ qù nǎr le? Wǒ qù mǎi le xiē dōngxi.",
         "options": [
@@ -2291,7 +2291,7 @@ export const basicExams: Exam[] = [
           "h10000",
           "ẩm_thực"
         ],
-        "prompt": "Trích H10000 (Câu 14): \"A: 今天我请你吃饭。 B: 太好了，我想吃中国菜。\" — B muốn ăn gì?",
+        "prompt": "\"A: 今天我请你吃饭。 B: 太好了，我想吃中国菜。\" — B muốn ăn gì?",
         "options": [
           "Món ăn Trung Quốc",
           "Hoa quả",
@@ -2354,7 +2354,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 21 · H20901) — Người nói muốn mua loại quả nào?",
+        "prompt": "Nghe — Người nói muốn mua loại quả nào?",
         "chineseText": "天气太热了，我想买一个西瓜。",
         "pinyin": "Tiānqì tài rè le, wǒ xiǎng mǎi yí gè xīguā.",
         "options": [
@@ -2398,7 +2398,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "từ_vựng"
         ],
-        "prompt": "Trích H20901 (Câu 46): \"这件衣服九百多块钱，很______。\" (Chiếc áo này hơn 900 tệ, rất rẻ.)",
+        "prompt": "\"这件衣服九百多块钱，很______。\" (Chiếc áo này hơn 900 tệ, rất rẻ.)",
         "options": [
           "便宜",
           "高兴",
@@ -2406,7 +2406,7 @@ export const basicExams: Exam[] = [
           "高"
         ],
         "correctAnswer": "便宜",
-        "explanation": "Câu gốc H20901: 九百多块钱，很便宜。"
+        "explanation": "Câu gốc: 九百多块钱，很便宜。"
       },
       {
         "id": "b-ms-4-8",
@@ -2421,7 +2421,7 @@ export const basicExams: Exam[] = [
         ],
         "chineseText": "这个椅子太高了。",
         "pinyin": "Zhè gè yǐzi tài gāo le.",
-        "prompt": "Nghe (Câu 32 · H20901) và sắp xếp câu:",
+        "prompt": "Nghe và sắp xếp câu:",
         "tiles": [
           "高",
           "椅子",
@@ -2451,7 +2451,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H20901 (Câu 46): \"那件衣服九百多块钱，我觉得很便宜。\" — Người nói nhận xét gì về giá chiếc áo?",
+        "prompt": "\"那件衣服九百多块钱，我觉得很便宜。\" — Người nói nhận xét gì về giá chiếc áo?",
         "options": [
           "Giá rất đắt",
           "Giá rất rẻ",
@@ -2797,7 +2797,7 @@ export const basicExams: Exam[] = [
     "topicId": "basic-thoi-gian",
     "levelId": "basic",
     "title": "HSK 1–2 chuẩn: Di chuyển, Giờ giấc & Địa điểm",
-    "description": "Câu hỏi luyện tập chuẩn HSK 1–2 (H20901 & Đề cương khung mới) về ga tàu, sân bay, giờ giấc và khoảng cách.",
+    "description": "Câu hỏi luyện tập chuẩn HSK 1–2 về ga tàu, sân bay, giờ giấc và khoảng cách.",
     "questions": [
       {
         "id": "b-tg-3-1",
@@ -2810,7 +2810,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 52 · H20901) — Người nói hỏi về địa điểm nào?",
+        "prompt": "Nghe — Người nói hỏi về địa điểm nào?",
         "chineseText": "请问，火车站离这儿远吗？",
         "pinyin": "Qǐngwèn, huǒchēzhàn lí zhèr yuǎn ma?",
         "options": [
@@ -2833,7 +2833,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "giới_từ"
         ],
-        "prompt": "Trích H20901 (Câu 52): \"公司______我家不太远，坐公共汽车十五分钟就到。\"",
+        "prompt": "\"公司______我家不太远，坐公共汽车十五分钟就到。\"",
         "options": [
           "离",
           "比",
@@ -2854,7 +2854,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H20901 (Câu 53): \"快点儿吧，已经快8点了，再不走就要迟到了！\"",
+        "prompt": "\"快点儿吧，已经快8点了，再不走就要迟到了！\"",
         "options": [
           "Bây giờ mới 6 giờ sáng",
           "Sắp 8 giờ rồi, phải đi ngay kẻo muộn",
@@ -2917,7 +2917,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 49 · H20901) — Người nói đang trên đường đi đâu?",
+        "prompt": "Nghe — Người nói đang trên đường đi đâu?",
         "chineseText": "我现在正在去机场的路上，二十分钟后到。",
         "pinyin": "Wǒ xiànzài zhèngzài qù jīchǎng de lùshang, èrshí fēnzhōng hòu dào.",
         "options": [
@@ -3011,7 +3011,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "đọc_hiểu"
         ],
-        "prompt": "Trích H20901 (Câu 50): \"昨天我们在公园玩儿得很高兴。\" — Câu nào sau đây ĐÚNG?",
+        "prompt": "\"昨天我们在公园玩儿得很高兴。\" — Câu nào sau đây ĐÚNG?",
         "options": [
           "Hôm qua họ ở nhà cả ngày",
           "Hôm qua họ đi công viên chơi rất vui",
@@ -3057,7 +3057,7 @@ export const basicExams: Exam[] = [
     "topicId": "basic-thoi-gian",
     "levelId": "basic",
     "title": "Tổng hợp chuẩn HSK 1–2: Thời gian, Thời tiết & Lịch trình",
-    "description": "Câu hỏi trích xuất từ đề thi thật HSK 1 (H10000) & HSK 2 (H20901) về ngày tháng, thời tiết và kế hoạch.",
+    "description": "Câu hỏi trích xuất từ đề thi thật HSK 1 & HSK 2 về ngày tháng, thời tiết và kế hoạch.",
     "questions": [
       {
         "id": "b-tg-4-1",
@@ -3071,7 +3071,7 @@ export const basicExams: Exam[] = [
           "luyện_nghe",
           "ngày_tháng"
         ],
-        "prompt": "Nghe (Câu 16 · H10000) — Ngày mai là ngày mấy, thứ mấy?",
+        "prompt": "Nghe — Ngày mai là ngày mấy, thứ mấy?",
         "chineseText": "明天是二月二十五日，星期三。",
         "pinyin": "Míngtiān shì èr yuè èrshíwǔ rì, xīngqīsān.",
         "options": [
@@ -3095,7 +3095,7 @@ export const basicExams: Exam[] = [
           "luyện_nghe",
           "thời_tiết"
         ],
-        "prompt": "Nghe (Câu 20 · H10000) — Thời tiết hôm qua như thế nào?",
+        "prompt": "Nghe — Thời tiết hôm qua như thế nào?",
         "chineseText": "昨天下雨了，很冷。",
         "pinyin": "Zuótiān xiàyǔ le, hěn lěng.",
         "options": [
@@ -3118,7 +3118,7 @@ export const basicExams: Exam[] = [
           "h10000",
           "lịch_trình"
         ],
-        "prompt": "Trích H10000 (Câu 18): \"下个月，我和王老师去北京。\" — Khi nào họ đi Bắc Kinh?",
+        "prompt": "\"下个月，我和王老师去北京。\" — Khi nào họ đi Bắc Kinh?",
         "options": [
           "Tuần sau",
           "Tháng sau",
@@ -3181,7 +3181,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "luyện_nghe"
         ],
-        "prompt": "Nghe (Câu 28 · H20901) — Thời tiết hôm nay ra sao?",
+        "prompt": "Nghe — Thời tiết hôm nay ra sao?",
         "chineseText": "今天是阴天，不冷也不热。",
         "pinyin": "Jīntiān shì yīntiān, bù lěng yě bú rè.",
         "options": [
@@ -3225,7 +3225,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "thời_gian"
         ],
-        "prompt": "Trích H20901 (Câu 30): \"我明天______有课，不能去。\" (Chiều mai tôi có tiết học, không đi được.)",
+        "prompt": "\"我明天______有课，不能去。\" (Chiều mai tôi có tiết học, không đi được.)",
         "options": [
           "下午",
           "昨天",
@@ -3248,7 +3248,7 @@ export const basicExams: Exam[] = [
         ],
         "chineseText": "不睡了，现在就起。",
         "pinyin": "Bú shuì le, xiànzài jiù qǐ.",
-        "prompt": "Nghe (Câu 24 · H20901) và sắp xếp câu:",
+        "prompt": "Nghe và sắp xếp câu:",
         "tiles": [
           "起",
           "不睡了，",
@@ -3276,7 +3276,7 @@ export const basicExams: Exam[] = [
           "h20901",
           "lịch_trình"
         ],
-        "prompt": "Trích H20901 (Câu 35): \"我买了15号到北京的车票。\" — Người nói sẽ đi Bắc Kinh vào ngày nào?",
+        "prompt": "\"我买了15号到北京的车票。\" — Người nói sẽ đi Bắc Kinh vào ngày nào?",
         "options": [
           "Ngày 5",
           "Ngày 15",
@@ -3297,7 +3297,7 @@ export const basicExams: Exam[] = [
           "h10000",
           "xếp_câu"
         ],
-        "prompt": "Sắp xếp thành câu hoàn chỉnh (Câu 12 · H10000): \"Anh ấy lái xe hơn ba năm rồi.\"",
+        "prompt": "Sắp xếp thành câu hoàn chỉnh: \"Anh ấy lái xe hơn ba năm rồi.\"",
         "tiles": [
           "他",
           "开车",
@@ -3577,11 +3577,11 @@ export const basicLevelTestSampleExams: Exam[] = [
           p4: "20块。",
           p5: "中国人。",
         },
-        explanation: "5 cặp hỏi-đáp giao tiếp cơ bản HSK 1 trích từ Đề mẫu H10000 (câu 31–35).",
+        explanation: "5 cặp hỏi-đáp giao tiếp cơ bản HSK 1 trích từ Đề mẫu đề chuẩn HSK (câu 31–35).",
       },
     ],
   },
-  // ==================== ĐỀ MẪU CHÍNH THỨC HSK 2 (H20901) ====================
+  // ==================== ĐỀ MẪU CHÍNH THỨC HSK 2 ====================
   {
     id: "basic-h20901-sample",
     topicId: "basic-mua-sam",
