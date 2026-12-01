@@ -160,19 +160,24 @@ export async function fetchLeaderboardEntries(limit = 50): Promise<{
     return { entries: [], currentUserId: userData.user?.id ?? null, error: error.message };
   }
 
-  const normalized = ((rows as Partial<LeaderboardEntry>[]) || []).map((row) => ({
-    user_id: row.user_id || "",
-    display_name: row.display_name || "Học viên",
-    total_xp: row.total_xp ?? 0,
-    streak: row.streak ?? 1,
-    completed_exams: row.completed_exams ?? 0,
-    unlocked_levels_count: row.unlocked_levels_count ?? 1,
-    game_shooter_best: row.game_shooter_best ?? 0,
-    game_match_best: row.game_match_best ?? 0,
-    game_listen_best: row.game_listen_best ?? 0,
-    game_total_score: row.game_total_score ?? 0,
-    updated_at: row.updated_at || new Date().toISOString(),
-  }));
+  const normalized = ((rows as Partial<LeaderboardEntry>[]) || []).map((row) => {
+    const shooter = row.game_shooter_best ?? 0;
+    const match = row.game_match_best ?? 0;
+    const listen = row.game_listen_best ?? 0;
+    return {
+      user_id: row.user_id || "",
+      display_name: row.display_name || "Học viên",
+      total_xp: row.total_xp ?? 0,
+      streak: row.streak ?? 1,
+      completed_exams: row.completed_exams ?? 0,
+      unlocked_levels_count: row.unlocked_levels_count ?? 1,
+      game_shooter_best: shooter,
+      game_match_best: match,
+      game_listen_best: listen,
+      game_total_score: Math.max(row.game_total_score ?? 0, shooter + match + listen),
+      updated_at: row.updated_at || new Date().toISOString(),
+    };
+  });
 
   return {
     entries: normalized,

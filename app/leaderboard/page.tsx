@@ -99,9 +99,14 @@ export default function LeaderboardPage() {
   }, [entries, profile, localExamsCount, localGameScores]);
 
   const sortedEntries = useMemo(() => {
-    const copy = [...displayEntries];
     if (boardType === "game") {
-      copy.sort((a, b) => {
+      const filtered = displayEntries.filter((e) => {
+        if (gameSortBy === "shooter") return e.game_shooter_best > 0;
+        if (gameSortBy === "match") return e.game_match_best > 0;
+        if (gameSortBy === "listen") return e.game_listen_best > 0;
+        return e.game_total_score > 0;
+      });
+      filtered.sort((a, b) => {
         if (gameSortBy === "shooter") {
           return b.game_shooter_best - a.game_shooter_best || b.game_total_score - a.game_total_score;
         }
@@ -113,17 +118,22 @@ export default function LeaderboardPage() {
         }
         return b.game_total_score - a.game_total_score || b.total_xp - a.total_xp;
       });
-      return copy;
+      return filtered;
     }
 
-    copy.sort((a, b) => {
+    const filtered = displayEntries.filter((e) => {
+      if (learningSortBy === "exams") return e.completed_exams > 0;
+      if (learningSortBy === "streak") return e.total_xp > 0 || e.completed_exams > 0 || e.streak > 1;
+      return e.total_xp > 0;
+    });
+    filtered.sort((a, b) => {
       if (learningSortBy === "streak") return b.streak - a.streak || b.total_xp - a.total_xp;
       if (learningSortBy === "exams") {
         return b.completed_exams - a.completed_exams || b.total_xp - a.total_xp;
       }
       return b.total_xp - a.total_xp || b.streak - a.streak;
     });
-    return copy;
+    return filtered;
   }, [displayEntries, boardType, learningSortBy, gameSortBy]);
 
   const myRank = useMemo(() => {
@@ -325,8 +335,7 @@ export default function LeaderboardPage() {
       ) : (
         <>
           {/* Elevated 3-Step Golden Podium Stage with Panda Mascot */}
-          {topThree.length > 0 && (
-            <section className="relative rounded-[2rem] bg-[radial-gradient(ellipse_at_top,_rgba(253,230,138,0.5),_rgba(255,255,255,0.96)_62%,_#faf6ee_100%)] border border-amber-200/80 shadow-soft px-3 pt-7 pb-7 sm:px-10 sm:pt-9 sm:pb-9 overflow-hidden">
+          <section className="relative rounded-[2rem] bg-[radial-gradient(ellipse_at_top,_rgba(253,230,138,0.5),_rgba(255,255,255,0.96)_62%,_#faf6ee_100%)] border border-amber-200/80 shadow-soft px-3 pt-7 pb-7 sm:px-10 sm:pt-9 sm:pb-9 overflow-hidden">
               {/* Soft spotlight halo behind #1 */}
               <div className="pointer-events-none absolute top-6 left-1/2 -translate-x-1/2 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-amber-300/20 blur-3xl" />
 
@@ -492,11 +501,30 @@ export default function LeaderboardPage() {
               {/* Stage Ground Shadow */}
               <div className="max-w-2xl mx-auto h-3 bg-gradient-to-r from-transparent via-amber-900/15 to-transparent rounded-full -mt-1 blur-[2px]" />
             </section>
-          )}
 
-          {/* Full Ranking List */}
-          <div className="bg-white rounded-3xl border border-parchment-300 shadow-soft overflow-hidden">
-            <div className="divide-y divide-parchment-200">
+          {/* Full Ranking List or Empty State */}
+          {sortedEntries.length === 0 ? (
+            <div className="bg-white rounded-3xl border border-parchment-300 shadow-soft p-8 text-center space-y-3">
+              <div className="text-base font-black text-ink">
+                {boardType === "game"
+                  ? "Chưa có ai ghi điểm ở mục này"
+                  : "Chưa có học viên nào có điểm ở mục này"}
+              </div>
+              <p className="text-xs sm:text-sm text-ink-light max-w-md mx-auto">
+                {boardType === "game"
+                  ? "Hãy vào chơi Mini Game Hán tự để lập kỷ lục đầu tiên và giành vị trí #1 trên bục vàng!"
+                  : "Hãy làm bài luyện tập hoặc thi thử để tích lũy XP và lên bảng xếp hạng."}
+              </p>
+              <Link
+                href={boardType === "game" ? "/games" : "/"}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-celadon hover:bg-celadon-600 text-white font-bold text-xs sm:text-sm transition-colors"
+              >
+                {boardType === "game" ? "Chơi Mini Game ngay" : "Học ngay"}
+              </Link>
+            </div>
+          ) : (
+            <div className="bg-white rounded-3xl border border-parchment-300 shadow-soft overflow-hidden">
+              <div className="divide-y divide-parchment-200">
               {sortedEntries.map((entry, idx) => {
                 const isMe = entry.user_id === currentUserId || entry.user_id === "local-user";
                 return (
@@ -575,8 +603,9 @@ export default function LeaderboardPage() {
                   </div>
                 );
               })}
+              </div>
             </div>
-          </div>
+          )}
         </>
       )}
     </div>

@@ -1,7 +1,19 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Crosshair, Flame, Heart, RotateCcw, Sparkles, Trophy, Volume2, Zap } from "lucide-react";
+import {
+  Crosshair,
+  Flame,
+  Heart,
+  Maximize2,
+  Minimize2,
+  RotateCcw,
+  RotateCw,
+  Sparkles,
+  Trophy,
+  Volume2,
+  Zap,
+} from "lucide-react";
 import type { VocabularyItem } from "@/data/mock";
 import { shuffleArray } from "@/lib/shuffle";
 import { speechService } from "@/lib/speech";
@@ -77,10 +89,14 @@ export const HanziShooterGame: React.FC<HanziShooterGameProps> = ({
   onNewBest,
   showPinyinHint,
 }) => {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const wasNativeFullscreenRef = useRef(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [running, setRunning] = useState(false);
   const [gameOver, setGameOver] = useState(false);
   const [autoFire, setAutoFire] = useState(false);
+  const [isLandscapeMode, setIsLandscapeMode] = useState(false);
+  const [isPortraitViewport, setIsPortraitViewport] = useState(false);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(1);
   const [lives, setLives] = useState(3);
@@ -596,26 +612,106 @@ export const HanziShooterGame: React.FC<HanziShooterGameProps> = ({
     return () => cancelAnimationFrame(rafId);
   }, [running, bestScore, onNewBest, spawnWave]);
 
+  useEffect(() => {
+    const syncViewport = () => {
+      setIsPortraitViewport(window.innerHeight > window.innerWidth);
+    };
+    const handleFullscreenChange = () => {
+      if (document.fullscreenElement) {
+        wasNativeFullscreenRef.current = true;
+      } else if (wasNativeFullscreenRef.current) {
+        wasNativeFullscreenRef.current = false;
+        setIsLandscapeMode(false);
+        try {
+          (screen.orientation as { unlock?: () => void })?.unlock?.();
+        } catch {
+          // ignore
+        }
+      }
+    };
+    syncViewport();
+    window.addEventListener("resize", syncViewport);
+    window.addEventListener("orientationchange", syncViewport);
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => {
+      window.removeEventListener("resize", syncViewport);
+      window.removeEventListener("orientationchange", syncViewport);
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    };
+  }, []);
+
+  const enterLandscapeMode = async () => {
+    setIsLandscapeMode(true);
+    try {
+      if (containerRef.current?.requestFullscreen && !document.fullscreenElement) {
+        await containerRef.current.requestFullscreen();
+      }
+      const orientation = screen.orientation as { lock?: (mode: string) => Promise<void> };
+      await orientation?.lock?.("landscape");
+    } catch {
+      // Fallback CSS 90deg landscape rotation handles iOS Safari and unsupported browsers
+    }
+  };
+
+  const exitLandscapeMode = async () => {
+    setIsLandscapeMode(false);
+    wasNativeFullscreenRef.current = false;
+    try {
+      (screen.orientation as { unlock?: () => void })?.unlock?.();
+    } catch {
+      // ignore
+    }
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // ignore
+    }
+  };
+
+  const toggleLandscapeMode = () => {
+    if (isLandscapeMode) {
+      void exitLandscapeMode();
+    } else {
+      void enterLandscapeMode();
+    }
+  };
+
+  const rotated90 = isLandscapeMode && isPortraitViewport;
+
+  const getCanvasXFromPointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return stateRef.current.shipX;
+    const rect = canvas.getBoundingClientRect();
+    if (rotated90) {
+      return ((e.clientY - rect.top) / rect.height) * CANVAS_W;
+    }
+    return ((e.clientX - rect.left) / rect.width) * CANVAS_W;
+  };
+
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!running || !canvasRef.current) return;
-    const rect = canvasRef.current.getBoundingClientRect();
-    const scaleX = CANVAS_W / rect.width;
-    const x = (e.clientX - rect.left) * scaleX;
+    const x = getCanvasXFromPointer(e);
     stateRef.current.shipX = Math.max(36, Math.min(CANVAS_W - 36, x));
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!running || !canvasRef.current) return;
-    const rect = canvasRef.current.getBoundingClientRect();
-    const scaleX = CANVAS_W / rect.width;
-    const x = (e.clientX - rect.left) * scaleX;
+    const x = getCanvasXFromPointer(e);
     const clamped = Math.max(36, Math.min(CANVAS_W - 36, x));
     stateRef.current.shipX = clamped;
     fireBullet(clamped);
   };
 
+  const wrapperClass = isLandscapeMode
+    ? rotated90
+      ? "fixed top-0 left-full w-[100dvh] h-[100vw] rotate-90 origin-top-left z-[120] bg-slate-950 flex flex-col justify-between overflow-hidden"
+      : "fixed inset-0 z-[120] bg-slate-950 flex flex-col justify-between overflow-hidden"
+    : "rounded-3xl overflow-hidden border-2 border-slate-800 bg-slate-950 shadow-2xl";
+
   return (
-    <div className="rounded-3xl overflow-hidden border-2 border-slate-800 bg-slate-950 shadow-2xl">
+    <div ref={containerRef} className={wrapperClass}>
       {!running && !gameOver ? (
         <div className="relative p-8 sm:p-12 text-center space-y-6 bg-[radial-gradient(ellipse_at_top,_rgba(45,138,104,0.28),_transparent_65%)]">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-black uppercase tracking-wider">
@@ -645,16 +741,29 @@ export const HanziShooterGame: React.FC<HanziShooterGameProps> = ({
               <p>Rê chuột / chạm hoặc dùng ← → + Space (có Auto-fire).</p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={startGame}
-            className="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-base shadow-xl shadow-emerald-500/25 transition-all active:scale-95"
-          >
-            🚀 Xuất kích ngay
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={startGame}
+              className="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-base shadow-xl shadow-emerald-500/25 transition-all active:scale-95"
+            >
+              🚀 Xuất kích ngay
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                void enterLandscapeMode();
+                startGame();
+              }}
+              className="px-5 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-sm inline-flex items-center gap-2 transition-all active:scale-95"
+            >
+              <RotateCw size={16} className="text-emerald-400" />
+              <span>Xoay ngang toàn màn hình</span>
+            </button>
+          </div>
         </div>
       ) : gameOver ? (
-        <div className="p-8 sm:p-12 text-center space-y-6 bg-[radial-gradient(ellipse_at_top,_rgba(245,158,11,0.2),_transparent_65%)]">
+        <div className="p-8 sm:p-12 text-center space-y-6 bg-[radial-gradient(ellipse_at_top,_rgba(245,158,11,0.2),_transparent_65%)] my-auto">
           <div className="text-5xl">🏆</div>
           <h2 className="text-2xl sm:text-3xl font-black text-white">Nhiệm vụ hoàn tất!</h2>
           <div className="flex justify-center gap-4 sm:gap-6">
@@ -667,19 +776,41 @@ export const HanziShooterGame: React.FC<HanziShooterGameProps> = ({
               <div className="text-3xl font-black text-white mt-1">{wave}</div>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={startGame}
-            className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-sm inline-flex items-center gap-2 shadow-lg"
-          >
-            <RotateCcw size={16} />
-            <span>Chơi lại</span>
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={startGame}
+              className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-sm inline-flex items-center gap-2 shadow-lg"
+            >
+              <RotateCcw size={16} />
+              <span>Chơi lại</span>
+            </button>
+            {isLandscapeMode && (
+              <button
+                type="button"
+                onClick={toggleLandscapeMode}
+                className="px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm inline-flex items-center gap-2"
+              >
+                <Minimize2 size={16} />
+                <span>Thoát toàn màn hình</span>
+              </button>
+            )}
+          </div>
         </div>
       ) : (
-        <div className="p-3 sm:p-4 space-y-3">
+        <div
+          className={
+            isLandscapeMode
+              ? "flex-1 flex flex-col justify-between gap-2 p-2 sm:p-3 min-h-0"
+              : "p-3 sm:p-4 space-y-3"
+          }
+        >
           {/* Arcade HUD */}
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/90 px-4 py-3 rounded-2xl border border-slate-700/80">
+          <div
+            className={`flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 rounded-2xl border border-slate-700/80 ${
+              isLandscapeMode ? "px-3 py-1.5" : "px-4 py-3"
+            }`}
+          >
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1">
                 {[0, 1, 2].map((i) => (
@@ -722,7 +853,7 @@ export const HanziShooterGame: React.FC<HanziShooterGameProps> = ({
               </div>
             )}
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setAutoFire((v) => !v)}
@@ -736,6 +867,15 @@ export const HanziShooterGame: React.FC<HanziShooterGameProps> = ({
                 <Zap size={12} />
                 <span>Auto</span>
               </button>
+              <button
+                type="button"
+                onClick={toggleLandscapeMode}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700 transition-all"
+                title={isLandscapeMode ? "Thu nhỏ màn hình" : "Xoay ngang toàn màn hình"}
+              >
+                {isLandscapeMode ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
+                <span className="hidden sm:inline">{isLandscapeMode ? "Thu nhỏ" : "Xoay ngang"}</span>
+              </button>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-black">
                 <Flame size={13} />
                 x{combo}
@@ -748,14 +888,24 @@ export const HanziShooterGame: React.FC<HanziShooterGameProps> = ({
           </div>
 
           {/* Space Canvas */}
-          <div className="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950">
+          <div
+            className={
+              isLandscapeMode
+                ? "relative flex-1 min-h-0 flex items-center justify-center rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950"
+                : "relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950"
+            }
+          >
             <canvas
               ref={canvasRef}
               width={CANVAS_W}
               height={CANVAS_H}
               onPointerMove={handlePointerMove}
               onPointerDown={handlePointerDown}
-              className="w-full h-auto block cursor-crosshair touch-none"
+              className={
+                isLandscapeMode
+                  ? "max-w-full max-h-full w-auto h-full aspect-[16/9] block cursor-crosshair touch-none"
+                  : "w-full h-auto block cursor-crosshair touch-none"
+              }
             />
           </div>
 
