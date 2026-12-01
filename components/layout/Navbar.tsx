@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Flame, Zap, User, BookOpen, ShieldCheck, BarChart2, Menu, X, Compass, Mic, Heart, History, Gamepad2 } from "lucide-react";
+import { Flame, Zap, User, BookOpen, ShieldCheck, BarChart2, Menu, X, Compass, Mic, Heart, History, Gamepad2, Trophy } from "lucide-react";
 import { useUserStore } from "@/store/useUserStore";
 import { CloudSyncButton } from "./CloudSyncButton";
 
@@ -188,6 +188,17 @@ export const Navbar: React.FC = () => {
                 >
                   <Gamepad2 size={18} />
                   <span>Mini Game Hán Tự</span>
+                </Link>
+                <Link
+                  href="/leaderboard"
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
+                    pathname === "/leaderboard"
+                      ? "bg-celadon-100 text-celadon"
+                      : "text-ink-light hover:bg-parchment-200 hover:text-ink"
+                  }`}
+                >
+                  <Trophy size={18} />
+                  <span>Bảng xếp hạng</span>
                 </Link>
                 <Link
                   href="/history"

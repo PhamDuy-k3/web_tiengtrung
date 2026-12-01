@@ -147,6 +147,13 @@ export default function HomePage() {
                 <History size={15} className="text-ink-light" />
                 <span>Lịch sử bài làm</span>
               </Link>
+              <Link
+                href="/leaderboard"
+                className="px-4 py-2.5 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-100 text-ink font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Trophy size={15} className="text-gilt-deep" />
+                <span>Bảng xếp hạng</span>
+              </Link>
             </div>
           </div>
 

@@ -20,6 +20,8 @@ import { speechService } from "@/lib/speech";
 import { soundService } from "@/lib/sound";
 import { triggerConfetti } from "@/components/ui/Confetti";
 import { HanziShooterGame } from "@/components/games/HanziShooterGame";
+import { syncGameHighScoresToSupabase } from "@/services/supabaseSync";
+import { useUserStore } from "@/store/useUserStore";
 import type { LevelId } from "@/types";
 
 type GameMode = "shooter" | "match" | "listen";
@@ -40,6 +42,8 @@ export default function MiniGamesPage() {
 
   const pool = useMemo(() => filterVocabByLevel(level), [level]);
 
+  const { profile } = useUserStore();
+
   // High scores
   const [shooterBest, setShooterBest] = useState(0);
   const [matchBest, setMatchBest] = useState(0);
@@ -47,17 +51,37 @@ export default function MiniGamesPage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    setShooterBest(Number(localStorage.getItem(SHOOTER_BEST_KEY) || 0));
-    setMatchBest(Number(localStorage.getItem(MATCH_BEST_KEY) || 0));
-    setListenBest(Number(localStorage.getItem(LISTEN_BEST_KEY) || 0));
-  }, []);
-
-  const handleNewShooterBest = useCallback((nextScore: number) => {
-    setShooterBest(nextScore);
-    if (typeof window !== "undefined") {
-      localStorage.setItem(SHOOTER_BEST_KEY, String(nextScore));
+    const sBest = Number(localStorage.getItem(SHOOTER_BEST_KEY) || 0);
+    const mBest = Number(localStorage.getItem(MATCH_BEST_KEY) || 0);
+    const lBest = Number(localStorage.getItem(LISTEN_BEST_KEY) || 0);
+    setShooterBest(sBest);
+    setMatchBest(mBest);
+    setListenBest(lBest);
+    if (sBest > 0 || mBest > 0 || lBest > 0) {
+      void syncGameHighScoresToSupabase({
+        shooterBest: sBest,
+        matchBest: mBest,
+        listenBest: lBest,
+        displayName: profile?.name,
+      });
     }
-  }, []);
+  }, [profile?.name]);
+
+  const handleNewShooterBest = useCallback(
+    (nextScore: number) => {
+      setShooterBest(nextScore);
+      if (typeof window !== "undefined") {
+        localStorage.setItem(SHOOTER_BEST_KEY, String(nextScore));
+      }
+      void syncGameHighScoresToSupabase({
+        shooterBest: nextScore,
+        matchBest,
+        listenBest,
+        displayName: profile?.name,
+      });
+    },
+    [matchBest, listenBest, profile?.name]
+  );
 
   // =========================================================
   // MODE 1: SPEED MATCH (60s)
@@ -115,9 +139,15 @@ export default function MiniGamesPage() {
       if (typeof window !== "undefined") {
         localStorage.setItem(MATCH_BEST_KEY, String(matchScore));
       }
+      void syncGameHighScoresToSupabase({
+        shooterBest,
+        matchBest: matchScore,
+        listenBest,
+        displayName: profile?.name,
+      });
       triggerConfetti();
     }
-  }, [matchFinished, matchScore, matchBest]);
+  }, [matchFinished, matchScore, matchBest, shooterBest, listenBest, profile?.name]);
 
   const handleSelectHanzi = (item: VocabularyItem) => {
     if (!matchRunning || matchedIds.has(item.id)) return;
@@ -216,6 +246,12 @@ export default function MiniGamesPage() {
           if (typeof window !== "undefined") {
             localStorage.setItem(LISTEN_BEST_KEY, String(nextScore));
           }
+          void syncGameHighScoresToSupabase({
+            shooterBest,
+            matchBest,
+            listenBest: nextScore,
+            displayName: profile?.name,
+          });
           triggerConfetti();
         }
       } else {

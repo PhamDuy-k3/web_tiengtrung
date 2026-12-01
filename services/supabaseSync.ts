@@ -3,7 +3,36 @@ import { migrateStorageData } from "@/lib/storageMigration";
 import type { LocalStorageData } from "@/types";
 
 const TABLE_NAME = "user_learning_data";
+const LEADERBOARD_TABLE = "leaderboard_entries";
 let syncTimer: ReturnType<typeof setTimeout> | null = null;
+
+export interface LeaderboardEntry {
+  user_id: string;
+  display_name: string;
+  total_xp: number;
+  streak: number;
+  completed_exams: number;
+  unlocked_levels_count: number;
+  game_shooter_best: number;
+  game_match_best: number;
+  game_listen_best: number;
+  game_total_score: number;
+  updated_at: string;
+}
+
+function readLocalGameScores(): {
+  shooterBest: number;
+  matchBest: number;
+  listenBest: number;
+} {
+  if (typeof window === "undefined") {
+    return { shooterBest: 0, matchBest: 0, listenBest: 0 };
+  }
+  const shooterBest = Number(localStorage.getItem("hanyu_game_shooter_best") || 0) || 0;
+  const matchBest = Number(localStorage.getItem("hanyu_game_match_best") || 0) || 0;
+  const listenBest = Number(localStorage.getItem("hanyu_game_listen_best") || 0) || 0;
+  return { shooterBest, matchBest, listenBest };
+}
 
 export interface CloudSyncResult {
   ok: boolean;
@@ -41,7 +70,114 @@ export async function pushLearningDataToSupabase(
   if (error) {
     return { ok: false, error: error.message };
   }
+
+  // Best-effort update to public leaderboard_entries (non-blocking)
+  const displayName =
+    data.profile.name && data.profile.name !== "Học viên Hanyu"
+      ? data.profile.name
+      : user.email?.split("@")[0] || "Học viên";
+
+  const { shooterBest, matchBest, listenBest } = readLocalGameScores();
+
+  await supabase.from(LEADERBOARD_TABLE).upsert(
+    {
+      user_id: user.id,
+      display_name: displayName,
+      total_xp: data.profile.totalXp ?? 0,
+      streak: data.profile.streak ?? 1,
+      completed_exams: Object.keys(data.progress || {}).length,
+      unlocked_levels_count: data.profile.unlockedLevels?.length ?? 1,
+      game_shooter_best: shooterBest,
+      game_match_best: matchBest,
+      game_listen_best: listenBest,
+      game_total_score: shooterBest + matchBest + listenBest,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: "user_id" }
+  );
+
   return { ok: true };
+}
+
+/**
+ * Best-effort sync of mini-game high scores to public leaderboard_entries.
+ */
+export async function syncGameHighScoresToSupabase(scores: {
+  shooterBest: number;
+  matchBest: number;
+  listenBest: number;
+  displayName?: string;
+}): Promise<void> {
+  const supabase = getSupabaseClient();
+  if (!supabase) return;
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return;
+
+  const payload: Record<string, unknown> = {
+    user_id: user.id,
+    game_shooter_best: scores.shooterBest,
+    game_match_best: scores.matchBest,
+    game_listen_best: scores.listenBest,
+    game_total_score: scores.shooterBest + scores.matchBest + scores.listenBest,
+    updated_at: new Date().toISOString(),
+  };
+
+  if (scores.displayName && scores.displayName !== "Học viên Hanyu") {
+    payload.display_name = scores.displayName;
+  }
+
+  await supabase.from(LEADERBOARD_TABLE).upsert(payload, { onConflict: "user_id" });
+}
+
+/**
+ * Fetches public leaderboard entries ordered by XP descending.
+ */
+export async function fetchLeaderboardEntries(limit = 50): Promise<{
+  entries: LeaderboardEntry[];
+  currentUserId: string | null;
+  error?: string;
+}> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    return { entries: [], currentUserId: null };
+  }
+
+  const [{ data: userData }, { data: rows, error }] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase
+      .from(LEADERBOARD_TABLE)
+      .select(
+        "user_id, display_name, total_xp, streak, completed_exams, unlocked_levels_count, game_shooter_best, game_match_best, game_listen_best, game_total_score, updated_at"
+      )
+      .order("total_xp", { ascending: false })
+      .limit(limit),
+  ]);
+
+  if (error) {
+    return { entries: [], currentUserId: userData.user?.id ?? null, error: error.message };
+  }
+
+  const normalized = ((rows as Partial<LeaderboardEntry>[]) || []).map((row) => ({
+    user_id: row.user_id || "",
+    display_name: row.display_name || "Học viên",
+    total_xp: row.total_xp ?? 0,
+    streak: row.streak ?? 1,
+    completed_exams: row.completed_exams ?? 0,
+    unlocked_levels_count: row.unlocked_levels_count ?? 1,
+    game_shooter_best: row.game_shooter_best ?? 0,
+    game_match_best: row.game_match_best ?? 0,
+    game_listen_best: row.game_listen_best ?? 0,
+    game_total_score: row.game_total_score ?? 0,
+    updated_at: row.updated_at || new Date().toISOString(),
+  }));
+
+  return {
+    entries: normalized,
+    currentUserId: userData.user?.id ?? null,
+  };
 }
 
 /**
