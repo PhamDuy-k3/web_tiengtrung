@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { LogIn, Sparkles, UserPlus } from "lucide-react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabaseClient";
 import { localRepository } from "@/services/localRepository";
@@ -16,11 +16,15 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
   const configured = isSupabaseConfigured();
   const [checking, setChecking] = useState(configured);
   const [authenticated, setAuthenticated] = useState(!configured);
+  const [activeUserId, setActiveUserId] = useState<string>("guest");
+  const [syncVersion, setSyncVersion] = useState(0);
   const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [messageType, setMessageType] = useState<"info" | "error">("info");
+  const suppressAutoLoginRef = useRef(false);
   const loadProfile = useUserStore((s) => s.loadProfile);
   const updateName = useUserStore((s) => s.updateName);
 
@@ -35,50 +39,71 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
 
     let mounted = true;
 
-    const clearStaleLocalIfLoggedOut = async () => {
-      if (typeof window !== "undefined" && localStorage.getItem("hanyu_last_user_id")) {
-        cancelPendingCloudPush();
+    const clearLocalSessionData = async () => {
+      cancelPendingCloudPush();
+      if (typeof window !== "undefined") {
         localStorage.removeItem("hanyu_last_user_id");
         localStorage.removeItem("hanyu_game_shooter_best");
         localStorage.removeItem("hanyu_game_match_best");
         localStorage.removeItem("hanyu_game_listen_best");
-        await localRepository.resetData(true);
-        await loadProfile();
       }
+      await localRepository.resetData(true);
+      await loadProfile();
+    };
+
+    const activateUserSession = async (userId: string, userEmail?: string | null) => {
+      await localRepository.syncWithCloud();
+      await loadProfile();
+      const currentName = useUserStore.getState().profile?.name;
+      if (userEmail && (!currentName || currentName === "Học viên Hanyu")) {
+        await updateName(userEmail.split("@")[0]);
+      }
+      if (!mounted) return;
+      setActiveUserId(userId);
+      setSyncVersion((v) => v + 1);
+      setAuthenticated(true);
+      setChecking(false);
     };
 
     void supabase.auth.getUser().then(async ({ data }) => {
       if (!mounted) return;
       if (data.user) {
-        setAuthenticated(true);
+        await activateUserSession(data.user.id, data.user.email);
       } else {
-        await clearStaleLocalIfLoggedOut();
+        if (typeof window !== "undefined" && localStorage.getItem("hanyu_last_user_id")) {
+          await clearLocalSessionData();
+        }
+        if (!mounted) return;
+        setActiveUserId("guest");
         setAuthenticated(false);
+        setChecking(false);
       }
-      setChecking(false);
     });
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
       if (!mounted) return;
+      if (suppressAutoLoginRef.current) return;
+
       if (session?.user) {
-        setAuthenticated(true);
         if (event === "SIGNED_IN") {
-          void (async () => {
-            await localRepository.syncWithCloud();
-            await loadProfile();
-            const currentName = useUserStore.getState().profile?.name;
-            const userEmail = session.user.email;
-            if (userEmail && (!currentName || currentName === "Học viên Hanyu")) {
-              await updateName(userEmail.split("@")[0]);
-            }
-          })();
+          void activateUserSession(session.user.id, session.user.email);
+        } else {
+          setActiveUserId(session.user.id);
+          setAuthenticated(true);
+          setChecking(false);
         }
       } else {
-        setAuthenticated(false);
+        void (async () => {
+          await clearLocalSessionData();
+          if (!mounted) return;
+          setActiveUserId("guest");
+          setSyncVersion((v) => v + 1);
+          setAuthenticated(false);
+          setChecking(false);
+        })();
       }
-      setChecking(false);
     });
 
     return () => {
@@ -96,20 +121,41 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
     setMessage(null);
     try {
       if (isSignUp) {
+        suppressAutoLoginRef.current = true;
         const { data, error } = await supabase.auth.signUp({ email, password });
         if (error) throw error;
         if (data.session) {
-          setAuthenticated(true);
-        } else {
-          setMessage("Đăng ký thành công! Vui lòng kiểm tra email để xác nhận tài khoản rồi đăng nhập.");
+          await supabase.auth.signOut();
         }
+        suppressAutoLoginRef.current = false;
+        setIsSignUp(false);
+        setPassword("");
+        setMessageType("info");
+        setMessage(
+          data.session
+            ? "Đăng ký thành công! Vui lòng đăng nhập bằng tài khoản vừa tạo."
+            : "Đăng ký thành công! Vui lòng xác nhận email (nếu có) rồi đăng nhập."
+        );
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        setAuthenticated(true);
+        if (data.user) {
+          await localRepository.syncWithCloud();
+          await loadProfile();
+          const currentName = useUserStore.getState().profile?.name;
+          if (data.user.email && (!currentName || currentName === "Học viên Hanyu")) {
+            await updateName(data.user.email.split("@")[0]);
+          }
+          setActiveUserId(data.user.id);
+          setSyncVersion((v) => v + 1);
+          setAuthenticated(true);
+          setPassword("");
+        }
       }
     } catch (err) {
+      suppressAutoLoginRef.current = false;
       const raw = err instanceof Error ? err.message : "";
+      setMessageType("error");
       setMessage(raw ? translateSupabaseError(raw) : "Đăng nhập hoặc đăng ký thất bại.");
     } finally {
       setBusy(false);
@@ -118,7 +164,9 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
 
   return (
     <>
-      {children}
+      <div key={`${activeUserId}-${syncVersion}`} className="contents">
+        {children}
+      </div>
 
       {!checking && !authenticated && (
         <div
@@ -206,7 +254,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
               </div>
 
               {message && (
-                <div className="text-xs text-celadon-dark bg-celadon-50 border border-celadon-200 rounded-xl px-3.5 py-2.5">
+                <div
+                  className={`text-xs rounded-xl px-3.5 py-2.5 border ${
+                    messageType === "error"
+                      ? "text-rose-700 bg-rose-50 border-rose-200"
+                      : "text-celadon-dark bg-celadon-50 border-celadon-200"
+                  }`}
+                >
                   {message}
                 </div>
               )}
@@ -216,7 +270,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
                 disabled={busy}
                 className="w-full py-3 rounded-xl bg-celadon hover:bg-celadon-600 text-white font-black text-sm shadow-soft transition-colors disabled:opacity-50"
               >
-                {busy ? "Đang xử lý..." : isSignUp ? "Đăng ký & Bắt đầu học" : "Đăng nhập"}
+                {busy ? "Đang xử lý..." : isSignUp ? "Đăng ký tài khoản" : "Đăng nhập"}
               </button>
             </form>
           </div>

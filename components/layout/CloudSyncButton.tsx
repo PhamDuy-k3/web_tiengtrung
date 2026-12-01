@@ -94,11 +94,15 @@ export const CloudSyncButton: React.FC = () => {
         const { data, error } = await supabase.auth.signUp({ email, password });
         if (error) throw error;
         if (data.session) {
-          await runAutoSync(email);
-          setOpen(false);
-        } else {
-          setMessage("Đăng ký thành công! Vui lòng kiểm tra email để xác nhận tài khoản rồi đăng nhập.");
+          await supabase.auth.signOut();
         }
+        setIsSignUp(false);
+        setPassword("");
+        setMessage(
+          data.session
+            ? "Đăng ký thành công! Vui lòng đăng nhập bằng tài khoản vừa tạo."
+            : "Đăng ký thành công! Vui lòng kiểm tra email để xác nhận tài khoản rồi đăng nhập."
+        );
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
