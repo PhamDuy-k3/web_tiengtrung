@@ -22,6 +22,12 @@ export default function ProfilePage() {
     void supabase.auth.getUser().then(({ data }) => {
       setAccountEmail(data.user?.email ?? null);
     });
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setAccountEmail(session?.user?.email ?? null);
+    });
+    return () => subscription.unsubscribe();
   }, []);
 
   useEffect(() => {

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { CloudOff, LogIn, LogOut, UserCheck, X } from "lucide-react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabaseClient";
 import { localRepository } from "@/services/localRepository";
+import { cancelPendingCloudPush } from "@/services/supabaseSync";
 import { useUserStore } from "@/store/useUserStore";
 
 function translateSupabaseError(raw: string): string {
@@ -139,6 +140,7 @@ export const CloudSyncButton: React.FC = () => {
     const supabase = getSupabaseClient();
     if (!supabase) return;
     setBusy(true);
+    cancelPendingCloudPush();
     await supabase.auth.signOut();
     if (typeof window !== "undefined") {
       localStorage.removeItem("hanyu_last_user_id");

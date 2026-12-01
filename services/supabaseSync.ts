@@ -226,7 +226,15 @@ export async function pullLearningDataFromSupabase(): Promise<CloudSyncResult> {
  * Reconciles local vs cloud data on sign-in or manual sync.
  * Prefers the dataset with more completed attempts / XP, or pulls cloud when local is fresh.
  */
+export function cancelPendingCloudPush(): void {
+  if (syncTimer) {
+    clearTimeout(syncTimer);
+    syncTimer = null;
+  }
+}
+
 export async function syncWithSupabase(localData: LocalStorageData): Promise<CloudSyncResult> {
+  cancelPendingCloudPush();
   const supabase = getSupabaseClient();
   if (!supabase) return { ok: false, data: null, error: "Supabase chưa được cấu hình." };
 
@@ -285,8 +293,13 @@ export async function syncWithSupabase(localData: LocalStorageData): Promise<Clo
 
   const cloudScore = cloudData.attempts.length * 1000 + cloudData.profile.totalXp;
   const localScore = localData.attempts.length * 1000 + localData.profile.totalXp;
+  const localBelongsToDifferentNamedProfile =
+    !lastUserId &&
+    localData.profile.name !== "Học viên Hanyu" &&
+    cloudData.profile.name !== "Học viên Hanyu" &&
+    localData.profile.name !== cloudData.profile.name;
 
-  if (localEmpty || cloudScore >= localScore) {
+  if (localEmpty || localBelongsToDifferentNamedProfile || cloudScore >= localScore) {
     return { ok: true, action: "pulled", data: cloudData };
   }
 
