@@ -19,6 +19,7 @@ import { repository } from "@/services";
 import { useUserStore } from "@/store/useUserStore";
 import { AudioButton, QuizRenderer } from "@/features/quiz";
 import { VoicePronunciationChecker } from "@/components/voice/VoicePronunciationChecker";
+import { PinyinInteractiveModule } from "@/components/pinyin/PinyinInteractiveModule";
 import { MascotWithBubble } from "@/components/mascot/MascotWithBubble";
 import { triggerConfetti } from "@/components/ui/Confetti";
 import { gradeQuestion } from "@/lib/grading";
@@ -378,8 +379,25 @@ export default function RoadmapLessonPage() {
         </section>
       ) : (
         <>
-          {/* STEP 1: FLASHCARDS */}
+          {/* STEP 1: FLASHCARDS (+ INTERACTIVE PINYIN FOR WEEK 1 LESSONS) */}
           {tab === "vocab" && currentCard && (
+            <div className="space-y-6">
+              {(lesson.id === "w1_l1" ||
+                lesson.id === "w1_l2" ||
+                /pinyin|thanh mẫu|vận mẫu|phát âm/i.test(lesson.topic)) && (
+                <section className="rounded-3xl border border-celadon-200 bg-celadon-50/40 p-5 sm:p-6 shadow-soft space-y-4">
+                  <div className="space-y-1">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase text-celadon-700 bg-white px-2.5 py-0.5 rounded-full border border-celadon-200">
+                      Bảng chữ cái Pinyin & Phát âm chuẩn
+                    </span>
+                    <h2 className="text-lg font-black text-ink">
+                      Bấm vào từng chữ cái để nghe phát âm mẫu và xem hướng dẫn khẩu hình
+                    </h2>
+                  </div>
+                  <PinyinInteractiveModule />
+                </section>
+              )}
+
             <section className="rounded-3xl border border-parchment-300 bg-white p-5 sm:p-8 shadow-soft space-y-6">
               <div className="flex items-center justify-between text-xs font-bold text-ink-light">
                 <span>Thẻ {cardIndex + 1} / {studyCards.length}</span>
@@ -477,6 +495,7 @@ export default function RoadmapLessonPage() {
                 )}
               </div>
             </section>
+            </div>
           )}
 
           {/* STEP 2: GRAMMAR */}

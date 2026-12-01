@@ -522,6 +522,29 @@ export default function RoadmapPage() {
         </div>
       )}
 
+      {activeRoadmap && (
+        <div className="rounded-3xl bg-white border border-celadon-200 p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-celadon-700 bg-celadon-50 px-2.5 py-0.5 rounded-full border border-celadon-200">
+              Bài học nhập môn trong lộ trình
+            </span>
+            <h2 className="text-base sm:text-lg font-black text-ink">
+              Bảng chữ cái Pinyin (Thanh mẫu, Vận mẫu, 4 Thanh điệu) & Cách phát âm chuẩn
+            </h2>
+            <p className="text-xs sm:text-sm text-ink-light">
+              Nghe phát âm mẫu từng chữ cái, xem hướng dẫn đặt lưỡi – bật hơi và tránh các lỗi người Việt hay mắc.
+            </p>
+          </div>
+          <Link
+            href="/pinyin"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-celadon hover:bg-celadon-600 text-white font-bold text-xs sm:text-sm shrink-0 transition-colors"
+          >
+            <span>Mở bảng Pinyin</span>
+            <ChevronRight size={15} />
+          </Link>
+        </div>
+      )}
+
       {/* ================= Timeline of Weeks ================= */}
       <div className="space-y-6">
         {activeRoadmap?.weeks.map((week) => (

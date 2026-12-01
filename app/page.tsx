@@ -456,6 +456,15 @@ export default function HomePage() {
                             Vào luyện đề
                             <ArrowRight size={16} />
                           </Link>
+                          {lvl.id === "basic" && (
+                            <Link
+                              href="/pinyin"
+                              className="flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl text-xs font-bold transition-colors border bg-celadon-50 border-celadon-200 text-celadon-700 hover:bg-celadon-100"
+                            >
+                              <BookMarked size={14} />
+                              Học bảng chữ cái Pinyin & Phát âm
+                            </Link>
+                          )}
                           {prog.canTakeLevelTest || prog.hasPassedLevelTest ? (
                             <Link
                               href={`/level-test/${lvl.id}`}

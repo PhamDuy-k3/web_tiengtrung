@@ -253,6 +253,29 @@ export default function LevelDetailPage() {
         )}
       </div>
 
+      {level.id === "basic" && (
+        <div className="p-5 sm:p-6 bg-gradient-to-r from-celadon-50 to-mint-light/50 rounded-3xl border border-celadon-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase text-celadon-700 bg-white px-2.5 py-0.5 rounded-full border border-celadon-200">
+              Bước 0 · Cho người mới bắt đầu
+            </div>
+            <h2 className="font-black text-lg text-charcoal">
+              Bảng chữ cái Pinyin & Cách phát âm chuẩn
+            </h2>
+            <p className="text-xs sm:text-sm text-charcoal/70">
+              Học đủ 23 thanh mẫu, vận mẫu, 4 thanh điệu kèm âm thanh mẫu và hướng dẫn khẩu hình chi tiết trước khi làm đề.
+            </p>
+          </div>
+          <Link
+            href="/pinyin"
+            className="px-5 py-3 rounded-2xl font-bold text-sm shrink-0 flex items-center gap-2 bg-celadon hover:bg-celadon-600 text-white shadow-soft transition-all"
+          >
+            <span>Học bảng Pinyin ngay</span>
+            <ArrowRight size={16} />
+          </Link>
+        </div>
+      )}
+
       <section className="space-y-4">
         <div>
           <h2 className="text-xl font-black text-charcoal">Chọn chế độ luyện</h2>
