@@ -9,6 +9,37 @@ let syncTimer: ReturnType<typeof setTimeout> | null = null;
 let activeSyncPromise: Promise<CloudSyncResult> | null = null;
 let isSyncing = false;
 
+export function createFreshLearningData(name = "Học viên Hanyu"): LocalStorageData {
+  const today = new Date().toISOString().split("T")[0];
+  return {
+    version: "2.4",
+    profile: {
+      name,
+      streak: 1,
+      lastActiveDate: today,
+      unlockedLevels: ["basic"],
+      completedLevelTests: [],
+      badges: [
+        {
+          id: "badge-start",
+          name: "Khởi đầu mới",
+          description: "Gia nhập đại gia đình học tiếng Trung Hanyu",
+          icon: "🌱",
+          unlockedAt: new Date().toISOString(),
+        },
+      ],
+      totalXp: 0,
+    },
+    attempts: [],
+    mistakes: {},
+    progress: {},
+    srs: {},
+    completedLessons: [],
+    dailyMissionRewards: {},
+    reportedQuestions: [],
+  };
+}
+
 export interface LeaderboardEntry {
   user_id: string;
   display_name: string;
@@ -280,12 +311,9 @@ export async function syncWithSupabase(localData: LocalStorageData): Promise<Clo
         if (cloudData) {
           return { ok: true, action: "pulled", data: cloudData };
         }
-        const freshData = migrateStorageData({});
-        if (freshData) {
-          freshData.profile.name = user.email?.split("@")[0] || "Học viên Hanyu";
-          await pushLearningDataToSupabase(freshData);
-          return { ok: true, action: "pulled", data: freshData };
-        }
+        const freshData = createFreshLearningData(user.email?.split("@")[0] || "Học viên Hanyu");
+        await pushLearningDataToSupabase(freshData);
+        return { ok: true, action: "pulled", data: freshData };
       }
 
       if (!cloudData) {
