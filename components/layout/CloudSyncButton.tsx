@@ -1,11 +1,44 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
 import { Cloud, CloudOff, LogOut, RefreshCw, X } from "lucide-react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabaseClient";
 import { localRepository } from "@/services/localRepository";
 import { useUserStore } from "@/store/useUserStore";
+
+function translateSupabaseError(raw: string): string {
+  const msg = raw.toLowerCase();
+  if (msg.includes("invalid login credentials")) {
+    return "Email hoặc mật khẩu không chính xác.";
+  }
+  if (msg.includes("email not confirmed")) {
+    return "Email chưa được xác nhận. Vui lòng kiểm tra hộp thư để xác nhận tài khoản.";
+  }
+  if (msg.includes("user already registered") || msg.includes("already been registered")) {
+    return "Email này đã được đăng ký. Vui lòng chuyển sang tab Đăng nhập.";
+  }
+  if (msg.includes("password should be at least")) {
+    return "Mật khẩu phải có ít nhất 6 ký tự.";
+  }
+  if (msg.includes("invalid email") || msg.includes("unable to validate email")) {
+    return "Địa chỉ email không hợp lệ.";
+  }
+  if (msg.includes("rate limit") || msg.includes("security purposes")) {
+    return "Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.";
+  }
+  if (msg.includes("failed to fetch") || msg.includes("network")) {
+    return "Không thể kết nối tới Supabase. Vui lòng kiểm tra kết nối mạng.";
+  }
+  if (msg.includes("permission denied")) {
+    return "Chưa cấp quyền truy cập bảng dữ liệu. Hãy chạy lại file supabase/schema.sql trong SQL Editor.";
+  }
+  if (msg.includes("signup") && msg.includes("disabled")) {
+    return "Tính năng đăng ký tài khoản đang bị tắt trên Supabase.";
+  }
+  return "Có lỗi xảy ra khi đăng nhập/đăng ký. Vui lòng kiểm tra lại thông tin và thử lại.";
+}
 
 export const CloudSyncButton: React.FC = () => {
   const [open, setOpen] = useState(false);
@@ -16,24 +49,49 @@ export const CloudSyncButton: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const loadProfile = useUserStore((s) => s.loadProfile);
+  const router = useRouter();
+  const syncInFlightRef = useRef(false);
 
   const configured = isSupabaseConfigured();
+
+  const runAutoSync = useCallback(async () => {
+    if (syncInFlightRef.current) return null;
+    syncInFlightRef.current = true;
+    try {
+      const res = await localRepository.syncWithCloud();
+      await loadProfile();
+      if (res.ok && res.action === "pulled") {
+        router.refresh();
+      }
+      return res;
+    } finally {
+      syncInFlightRef.current = false;
+    }
+  }, [loadProfile, router]);
 
   useEffect(() => {
     const supabase = getSupabaseClient();
     if (!supabase) return;
 
     void supabase.auth.getUser().then(({ data }) => {
-      setUserEmail(data.user?.email ?? null);
+      const emailFound = data.user?.email ?? null;
+      setUserEmail(emailFound);
+      if (emailFound) {
+        void runAutoSync();
+      }
     });
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUserEmail(session?.user?.email ?? null);
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      const emailFound = session?.user?.email ?? null;
+      setUserEmail(emailFound);
+      if (event === "SIGNED_IN" && emailFound) {
+        void runAutoSync();
+      }
     });
     return () => subscription.unsubscribe();
-  }, []);
+  }, [runAutoSync]);
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,11 +105,12 @@ export const CloudSyncButton: React.FC = () => {
         const { data, error } = await supabase.auth.signUp({ email, password });
         if (error) throw error;
         if (data.session) {
-          const syncRes = await localRepository.syncWithCloud();
-          await loadProfile();
+          const syncRes = await runAutoSync();
           setMessage(
-            syncRes.ok
-              ? "Đăng ký thành công & đã đồng bộ dữ liệu lên Cloud!"
+            syncRes?.ok
+              ? "Đăng ký thành công & đã tự động đồng bộ lên Cloud!"
+              : syncRes?.error
+              ? translateSupabaseError(syncRes.error)
               : "Đăng ký thành công!"
           );
         } else {
@@ -60,18 +119,20 @@ export const CloudSyncButton: React.FC = () => {
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        const syncRes = await localRepository.syncWithCloud();
-        await loadProfile();
+        const syncRes = await runAutoSync();
         setMessage(
-          syncRes.ok
+          syncRes?.ok
             ? syncRes.action === "pulled"
               ? "Đã đăng nhập & khôi phục dữ liệu từ Cloud!"
-              : "Đã đăng nhập & đẩy tiến độ lên Cloud!"
-            : syncRes.error || "Đã đăng nhập."
+              : "Đã đăng nhập & tự động đồng bộ lên Cloud!"
+            : syncRes?.error
+            ? translateSupabaseError(syncRes.error)
+            : "Đã đăng nhập."
         );
       }
     } catch (err) {
-      setMessage(err instanceof Error ? err.message : "Đăng nhập thất bại.");
+      const raw = err instanceof Error ? err.message : "";
+      setMessage(raw ? translateSupabaseError(raw) : "Đăng nhập hoặc đăng ký thất bại.");
     } finally {
       setBusy(false);
     }
@@ -88,7 +149,9 @@ export const CloudSyncButton: React.FC = () => {
           ? res.action === "pulled"
             ? "Đã tải tiến độ mới nhất từ Supabase!"
             : "Đã đồng bộ tiến độ lên Supabase!"
-          : res.error || "Đồng bộ thất bại."
+          : res.error
+          ? translateSupabaseError(res.error)
+          : "Đồng bộ thất bại."
       );
     } finally {
       setBusy(false);
