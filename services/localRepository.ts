@@ -34,6 +34,7 @@ import { migrateStorageData } from "@/lib/storageMigration";
 import { createSrsCard, getSrsItemId, isSrsMastered, scheduleSrsReview } from "@/lib/srs";
 import { selectAdaptiveQuestions } from "@/services/adaptiveExamGenerator";
 import { generateVocabularyExam as buildVocabularyExam } from "@/services/vocabularyQuestionGenerator";
+import { scheduleCloudPush, syncWithSupabase } from "@/services/supabaseSync";
 import type { GrammarLesson } from "@/types/grammar";
 import type { ContentReviewItem } from "@/types/contentReview";
 import type { SrsCard, SrsQuality, SrsReviewItem } from "@/types/srs";
@@ -130,15 +131,30 @@ class LocalRepository implements IRepository {
     return initial;
   }
 
-  private saveStorage(data: LocalStorageData): boolean {
+  private saveStorage(data: LocalStorageData, skipCloudPush = false): boolean {
     if (typeof window === "undefined") return false;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      if (!skipCloudPush) {
+        scheduleCloudPush(data);
+      }
       return true;
     } catch (e) {
       console.error("Lỗi ghi dữ liệu vào localStorage:", e);
       return false;
     }
+  }
+
+  /**
+   * Synchronizes local learning progress with Supabase for the signed-in user.
+   */
+  async syncWithCloud(): Promise<{ ok: boolean; action?: "pulled" | "pushed" | "none"; error?: string }> {
+    const localData = this.loadStorage();
+    const res = await syncWithSupabase(localData);
+    if (res.ok && res.action === "pulled" && res.data) {
+      this.saveStorage(res.data, true);
+    }
+    return { ok: res.ok, action: res.action, error: res.error };
   }
 
   async getLevels(): Promise<Level[]> {

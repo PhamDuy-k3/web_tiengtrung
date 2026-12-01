@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.13.0",
+    "@supabase/supabase-js": "^2.120.0",
     "canvas-confetti": "^1.9.4",
     "clsx": "^2.1.1",
     "hanzi-writer": "^3.7.3",

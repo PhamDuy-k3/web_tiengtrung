@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Flame, Zap, User, BookOpen, ShieldCheck, BarChart2, Menu, X, Compass, Mic, Heart, Clock } from "lucide-react";
 import { useUserStore } from "@/store/useUserStore";
+import { CloudSyncButton } from "./CloudSyncButton";
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
@@ -90,6 +91,9 @@ export const Navbar: React.FC = () => {
                 <Zap size={15} className="fill-celadon-300 text-celadon shrink-0" />
                 <span>{isHydrated ? profile?.totalXp || 0 : 0} XP</span>
               </div>
+
+              {/* Cloud Sync */}
+              <CloudSyncButton />
 
               {/* History / Review past attempts */}
               <Link
