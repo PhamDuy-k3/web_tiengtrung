@@ -183,7 +183,7 @@ export default function ExamPracticePage() {
       (typeof savedAnswers[k] !== "object" || Object.keys(savedAnswers[k]).length > 0)
   ).length;
 
-  const progressPercent = totalQuestions > 0 ? Math.round(((currentIndex + 1) / totalQuestions) * 100) : 0;
+  const progressPercent = totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0;
 
   const handleAnswerChange = (val: AnswerValue) => {
     if (!currentQuestion) return;

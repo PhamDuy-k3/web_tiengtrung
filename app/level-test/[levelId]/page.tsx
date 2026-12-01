@@ -315,7 +315,7 @@ export default function LevelTestPage() {
               <div className="w-full h-2.5 rounded-full bg-parchment-200 overflow-hidden">
                 <div
                   className="h-full bg-vermillion rounded-full transition-all duration-300"
-                  style={{ width: `${Math.round(((currentIndex + 1) / totalQuestions) * 100)}%` }}
+                  style={{ width: `${totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0}%` }}
                 ></div>
               </div>
             </div>
