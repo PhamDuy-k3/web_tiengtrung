@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useRouter } from "next/navigation";
 import { CloudOff, LogIn, LogOut, UserCheck, X } from "lucide-react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabaseClient";
 import { localRepository } from "@/services/localRepository";
@@ -20,7 +19,6 @@ export const CloudSyncButton: React.FC = () => {
   const profile = useUserStore((s) => s.profile);
   const loadProfile = useUserStore((s) => s.loadProfile);
   const updateName = useUserStore((s) => s.updateName);
-  const router = useRouter();
   const syncPromiseRef = useRef<Promise<{ ok: boolean; action?: "pulled" | "pushed" | "none"; error?: string }> | null>(null);
 
   const configured = isSupabaseConfigured();
@@ -37,9 +35,6 @@ export const CloudSyncButton: React.FC = () => {
         if (emailForDefaultName && (!currentName || currentName === "Học viên Hanyu")) {
           await updateName(emailForDefaultName.split("@")[0]);
         }
-        if (res.ok && res.action === "pulled") {
-          router.refresh();
-        }
         return res;
       } finally {
         syncPromiseRef.current = null;
@@ -47,40 +42,23 @@ export const CloudSyncButton: React.FC = () => {
     })();
     syncPromiseRef.current = task;
     return task;
-  }, [loadProfile, updateName, router]);
+  }, [loadProfile, updateName]);
 
   useEffect(() => {
     const supabase = getSupabaseClient();
     if (!supabase) return;
 
-    void supabase.auth.getUser().then(async ({ data }) => {
-      const emailFound = data.user?.email ?? null;
-      setUserEmail(emailFound);
-      if (emailFound) {
-        void runAutoSync(emailFound);
-      } else if (typeof window !== "undefined" && localStorage.getItem("hanyu_last_user_id")) {
-        // Previous signed-in session expired/signed out elsewhere: clear stale account local data
-        cancelPendingCloudPush();
-        localStorage.removeItem("hanyu_last_user_id");
-        localStorage.removeItem("hanyu_game_shooter_best");
-        localStorage.removeItem("hanyu_game_match_best");
-        localStorage.removeItem("hanyu_game_listen_best");
-        await localRepository.resetData(true);
-        await loadProfile();
-      }
+    void supabase.auth.getUser().then(({ data }) => {
+      setUserEmail(data.user?.email ?? null);
     });
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      const emailFound = session?.user?.email ?? null;
-      setUserEmail(emailFound);
-      if (event === "SIGNED_IN" && emailFound) {
-        void runAutoSync(emailFound);
-      }
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUserEmail(session?.user?.email ?? null);
     });
     return () => subscription.unsubscribe();
-  }, [runAutoSync, loadProfile]);
+  }, []);
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -124,6 +102,7 @@ export const CloudSyncButton: React.FC = () => {
     cancelPendingCloudPush();
     await supabase.auth.signOut();
     if (typeof window !== "undefined") {
+      sessionStorage.removeItem("hanyu_session_synced_uid");
       localStorage.removeItem("hanyu_last_user_id");
       localStorage.removeItem("hanyu_game_shooter_best");
       localStorage.removeItem("hanyu_game_match_best");
@@ -136,7 +115,6 @@ export const CloudSyncButton: React.FC = () => {
     setPassword("");
     setMessage(null);
     setBusy(false);
-    router.refresh();
   };
 
   return (

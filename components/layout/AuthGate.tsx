@@ -26,6 +26,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
   const [messageType, setMessageType] = useState<"info" | "error">("info");
   const suppressAutoLoginRef = useRef(false);
   const initialResolvedRef = useRef(false);
+  const activeUserIdRef = useRef<string>("guest");
   const loadProfile = useUserStore((s) => s.loadProfile);
   const updateName = useUserStore((s) => s.updateName);
 
@@ -43,6 +44,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
     const clearLocalSessionData = async () => {
       cancelPendingCloudPush();
       if (typeof window !== "undefined") {
+        sessionStorage.removeItem("hanyu_session_synced_uid");
         localStorage.removeItem("hanyu_last_user_id");
         localStorage.removeItem("hanyu_game_shooter_best");
         localStorage.removeItem("hanyu_game_match_best");
@@ -52,18 +54,33 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
       await loadProfile();
     };
 
+    const isInIframe = typeof window !== "undefined" && window.self !== window.top;
+
     const activateUserSession = async (
       userId: string,
       userEmail?: string | null,
-      remountChildren = false
+      remountChildren = false,
+      forceSync = false
     ) => {
-      await localRepository.syncWithCloud();
+      const alreadySyncedInTab =
+        isInIframe ||
+        (typeof window !== "undefined" &&
+          sessionStorage.getItem("hanyu_session_synced_uid") === userId &&
+          localStorage.getItem("hanyu_last_user_id") === userId);
+
+      if (!isInIframe && (forceSync || !alreadySyncedInTab)) {
+        await localRepository.syncWithCloud();
+        if (typeof window !== "undefined") {
+          sessionStorage.setItem("hanyu_session_synced_uid", userId);
+        }
+      }
       await loadProfile();
       const currentName = useUserStore.getState().profile?.name;
-      if (userEmail && (!currentName || currentName === "Học viên Hanyu")) {
+      if (!isInIframe && userEmail && (!currentName || currentName === "Học viên Hanyu")) {
         await updateName(userEmail.split("@")[0]);
       }
       if (!mounted) return;
+      activeUserIdRef.current = userId;
       setActiveUserId(userId);
       if (remountChildren) {
         setSyncVersion((v) => v + 1);
@@ -79,7 +96,12 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
         await activateUserSession(userData.user.id, userData.user.email, false);
       } else {
         if (error) {
-          await supabase.auth.signOut().catch(() => {});
+          const { data: sData } = await supabase.auth.getSession();
+          if (sData.session) {
+            suppressAutoLoginRef.current = true;
+            await supabase.auth.signOut().catch(() => {});
+            suppressAutoLoginRef.current = false;
+          }
         }
         if (typeof window !== "undefined" && localStorage.getItem("hanyu_last_user_id")) {
           await clearLocalSessionData();
@@ -100,20 +122,33 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
 
       if (session?.user) {
         if (event === "SIGNED_IN") {
+          // Ignore duplicate SIGNED_IN events for the already-active user (e.g. from same-origin /bot iframe)
+          if (activeUserIdRef.current === session.user.id) {
+            setAuthenticated(true);
+            setChecking(false);
+            return;
+          }
           const shouldRemount = initialResolvedRef.current;
           initialResolvedRef.current = true;
-          void activateUserSession(session.user.id, session.user.email, shouldRemount);
+          void activateUserSession(session.user.id, session.user.email, shouldRemount, true);
         } else {
+          activeUserIdRef.current = session.user.id;
           setActiveUserId(session.user.id);
           setAuthenticated(true);
           setChecking(false);
         }
       } else if (event === "SIGNED_OUT") {
         void (async () => {
-          await clearLocalSessionData();
+          if (!isInIframe) {
+            await clearLocalSessionData();
+          }
           if (!mounted) return;
+          const wasLoggedIn = activeUserIdRef.current !== "guest";
+          activeUserIdRef.current = "guest";
           setActiveUserId("guest");
-          setSyncVersion((v) => v + 1);
+          if (wasLoggedIn) {
+            setSyncVersion((v) => v + 1);
+          }
           setAuthenticated(false);
           setChecking(false);
         })();
@@ -156,12 +191,16 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
         if (error) throw error;
         if (data.user) {
           await localRepository.syncWithCloud();
+          if (typeof window !== "undefined") {
+            sessionStorage.setItem("hanyu_session_synced_uid", data.user.id);
+          }
           await loadProfile();
           const currentName = useUserStore.getState().profile?.name;
           if (data.user.email && (!currentName || currentName === "Học viên Hanyu")) {
             await updateName(data.user.email.split("@")[0]);
           }
           setActiveUserId(data.user.id);
+          activeUserIdRef.current = data.user.id;
           setSyncVersion((v) => v + 1);
           setAuthenticated(true);
           setPassword("");

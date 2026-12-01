@@ -22,7 +22,10 @@ import {
   intermediateLevelTestSampleExams,
   advancedLevelTestSampleExams,
 } from "@/data/mock";
-import type { LevelId, Question } from "@/types";
+import { localRepository } from "@/services/localRepository";
+import { cancelPendingCloudPush, pushLearningDataToSupabase } from "@/services/supabaseSync";
+import { useUserStore } from "@/store/useUserStore";
+import type { LevelId, LocalStorageData, Question } from "@/types";
 
 type StepStatus = "pending" | "running" | "done" | "error";
 
@@ -193,7 +196,28 @@ export default function BotRunnerPage() {
         return;
       }
 
-      // 1. Check if typing input/textarea is active (WordOrder/FillInBlank at HSK 3-6, ShortTranslate)
+      // Prefer switching HSK 3-6 typing mode back to Options / Tiles mode for 100% accuracy
+      if (question.type === "fill_in_blank") {
+        const optionsModeBtn = Array.from(card.querySelectorAll("button")).find((btn) =>
+          btn.textContent?.includes("Chọn từ danh sách")
+        );
+        if (optionsModeBtn) {
+          optionsModeBtn.click();
+          await sleep(Math.min(60, speedMs));
+        }
+      }
+
+      if (question.type === "word_order" || question.type === "listen_word_order") {
+        const tilesModeBtn = Array.from(card.querySelectorAll("button")).find((btn) =>
+          btn.textContent?.includes("Dùng viên gạch")
+        );
+        if (tilesModeBtn) {
+          tilesModeBtn.click();
+          await sleep(Math.min(60, speedMs));
+        }
+      }
+
+      // 1. Check if typing input/textarea is active (ShortTranslate, or fallback typing)
       const textInput = card.querySelector<HTMLInputElement | HTMLTextAreaElement>(
         'input[type="text"], input:not([type]), textarea'
       );
@@ -261,25 +285,29 @@ export default function BotRunnerPage() {
         return;
       }
 
-      // 4. Matching
+      // 4. Matching (MatchingQuestion renders clickable <div> cards, not <button>)
       if (question.type === "matching" && question.pairs) {
         for (const pair of question.pairs) {
           if (stopRequestedRef.current) throw new Error("BOT_STOPPED");
-          const buttons = Array.from(card.querySelectorAll("button"));
-          const leftBtn =
-            buttons.find((btn) => !btn.disabled && btn.textContent?.trim() === pair.left.trim()) ??
-            buttons.find((btn) => !btn.disabled && btn.textContent?.includes(pair.left));
-          if (leftBtn) {
-            leftBtn.click();
+          const leftCandidates = Array.from(card.querySelectorAll<HTMLElement>("div.font-chinese"));
+          const leftEl =
+            leftCandidates.find((el) => el.textContent?.trim() === pair.left.trim()) ??
+            leftCandidates.find((el) => el.textContent?.includes(pair.left));
+          if (leftEl) {
+            leftEl.click();
             await sleep(Math.min(50, speedMs));
+          } else {
+            addLog("warn", `Không tìm thấy vế trái "${pair.left}" cho ${qId}`);
           }
-          const rightButtons = Array.from(card.querySelectorAll("button"));
-          const rightBtn =
-            rightButtons.find((btn) => !btn.disabled && btn.textContent?.trim() === pair.right.trim()) ??
-            rightButtons.find((btn) => !btn.disabled && btn.textContent?.includes(pair.right));
-          if (rightBtn) {
-            rightBtn.click();
+          const rightCandidates = Array.from(card.querySelectorAll<HTMLElement>("span"));
+          const rightEl =
+            rightCandidates.find((el) => el.textContent?.trim() === pair.right.trim()) ??
+            rightCandidates.find((el) => el.textContent?.includes(pair.right));
+          if (rightEl) {
+            rightEl.click();
             await sleep(Math.min(60, speedMs));
+          } else {
+            addLog("warn", `Không tìm thấy vế phải "${pair.right}" cho ${qId}`);
           }
         }
         await sleep(speedMs);
@@ -294,33 +322,33 @@ export default function BotRunnerPage() {
       await navigateIframe(`/practice/${examId}`);
 
       const iframe = iframeRef.current!;
+
+      // Wait until quiz card mounts (re-read contentDocument in case AuthGate remounts)
+      await waitUntil(() => iframe.contentDocument?.querySelector("[data-question-id]"), 20000);
       const doc = iframe.contentDocument!;
       const win = iframe.contentWindow!;
 
-      // Wait until quiz card mounts
-      await waitUntil(() => doc.querySelector("[data-question-id]"), 15000);
-
       for (let guard = 0; guard < 50; guard++) {
         if (stopRequestedRef.current) throw new Error("BOT_STOPPED");
-        await answerCurrentQuestionInDom(doc, win);
+        await answerCurrentQuestionInDom(iframe.contentDocument!, iframe.contentWindow!);
 
-        const nextBtn = findButtonByText(doc, "Câu tiếp theo");
-        if (nextBtn) {
-          nextBtn.click();
+        const actionBtn = await waitUntil(() => {
+          const liveDoc = iframe.contentDocument;
+          if (!liveDoc) return null;
+          return findButtonByText(liveDoc, "Câu tiếp theo") ?? findButtonByText(liveDoc, "NỘP BÀI");
+        }, 5000);
+
+        if (actionBtn.textContent?.toLowerCase().includes("câu tiếp theo")) {
+          actionBtn.click();
           await sleep(speedMs);
           continue;
         }
 
-        const submitBtn = findButtonByText(doc, "NỘP BÀI");
-        if (submitBtn) {
-          submitBtn.click();
-          await sleep(180);
-          const confirmBtn = findButtonByText(doc, "Vẫn nộp bài");
-          if (confirmBtn) confirmBtn.click();
-          break;
-        }
-
-        throw new Error("Không tìm thấy nút Câu tiếp theo hoặc NỘP BÀI.");
+        actionBtn.click();
+        await sleep(180);
+        const confirmBtn = findButtonByText(iframe.contentDocument!, "Vẫn nộp bài");
+        if (confirmBtn) confirmBtn.click();
+        break;
       }
 
       // Wait for result route
@@ -345,29 +373,32 @@ export default function BotRunnerPage() {
       await navigateIframe(`/level-test/${levelId}`);
 
       const iframe = iframeRef.current!;
+
+      await waitUntil(() => iframe.contentDocument?.querySelector("[data-question-id]"), 20000);
       const doc = iframe.contentDocument!;
       const win = iframe.contentWindow!;
 
-      await waitUntil(() => doc.querySelector("[data-question-id]"), 15000);
-
       for (let guard = 0; guard < 60; guard++) {
         if (stopRequestedRef.current) throw new Error("BOT_STOPPED");
-        await answerCurrentQuestionInDom(doc, win);
+        await answerCurrentQuestionInDom(iframe.contentDocument!, iframe.contentWindow!);
 
-        const nextBtn = findButtonByText(doc, "Câu tiếp theo");
-        if (nextBtn) {
-          nextBtn.click();
+        const actionBtn = await waitUntil(() => {
+          const liveDoc = iframe.contentDocument;
+          if (!liveDoc) return null;
+          return (
+            findButtonByText(liveDoc, "Câu tiếp theo") ??
+            findButtonByText(liveDoc, "NỘP BÀI THI LÊN CẤP")
+          );
+        }, 5000);
+
+        if (actionBtn.textContent?.toLowerCase().includes("câu tiếp theo")) {
+          actionBtn.click();
           await sleep(speedMs);
           continue;
         }
 
-        const submitBtn = findButtonByText(doc, "NỘP BÀI THI LÊN CẤP");
-        if (submitBtn) {
-          submitBtn.click();
-          break;
-        }
-
-        throw new Error("Không tìm thấy nút Câu tiếp theo hoặc NỘP BÀI THI LÊN CẤP.");
+        actionBtn.click();
+        break;
       }
 
       // Wait for level test result screen
@@ -402,15 +433,21 @@ export default function BotRunnerPage() {
     setSteps(INITIAL_STEPS);
 
     try {
-      // Step 1: Reset localStorage if enabled
+      // Step 1: Reset localStorage & cloud snapshot if enabled
       updateStep("reset", "running");
       if (resetBeforeRun) {
-        localStorage.removeItem("hanyu:v2");
-        localStorage.removeItem("hanyu:v1");
+        cancelPendingCloudPush();
         Object.keys(localStorage)
           .filter((k) => k.startsWith("hanyu:quiz_draft"))
           .forEach((k) => localStorage.removeItem(k));
-        addLog("info", "Đã reset dữ liệu về mặc định (chỉ mở khóa Cơ bản).");
+        await localRepository.resetData(true);
+        const resetRaw = localStorage.getItem("hanyu:v2");
+        if (resetRaw) {
+          const resetParsed = JSON.parse(resetRaw) as LocalStorageData;
+          await pushLearningDataToSupabase(resetParsed);
+        }
+        await useUserStore.getState().loadProfile();
+        addLog("info", "Đã reset dữ liệu (local + cloud) về mặc định (chỉ mở khóa Cơ bản).");
       }
       await navigateIframe("/");
       const initialUnlocked = readUnlockedLevelsFromStorage();
