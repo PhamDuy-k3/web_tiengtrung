@@ -295,7 +295,7 @@ export default function HomePage() {
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-bold text-base text-ink">Sổ tay câu hay sai</h2>
               {badMistakes > 0 && (
-                <span className="badge badge-red shrink-0">{badMistakes} cần ôn</span>
+                <span className="badge badge-red shrink-0 whitespace-nowrap">{badMistakes} cần ôn</span>
               )}
             </div>
             <p className="text-xs text-ink-light leading-relaxed">
@@ -321,7 +321,7 @@ export default function HomePage() {
           <div className="flex-1 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-bold text-base text-ink">Kiểm tra trình độ đầu vào</h2>
-              <span className="badge badge-gold">Tùy chọn</span>
+              <span className="badge badge-gold whitespace-nowrap shrink-0">Tùy chọn</span>
             </div>
             <p className="text-xs text-ink-light leading-relaxed">
               Làm đề 30 câu tổng hợp HSK 1-6 (30 phút) để xếp vào đúng cấp học ngay từ đầu.
