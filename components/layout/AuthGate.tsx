@@ -59,8 +59,12 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
         await updateName(userEmail.split("@")[0]);
       }
       if (!mounted) return;
-      setActiveUserId(userId);
-      setSyncVersion((v) => v + 1);
+      setActiveUserId((prev) => {
+        if (prev !== userId) {
+          setSyncVersion((v) => v + 1);
+        }
+        return userId;
+      });
       setAuthenticated(true);
       setChecking(false);
     };
@@ -84,6 +88,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
       if (!mounted) return;
+      if (event === "INITIAL_SESSION") return;
       if (suppressAutoLoginRef.current) return;
 
       if (session?.user) {
@@ -94,7 +99,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
           setAuthenticated(true);
           setChecking(false);
         }
-      } else {
+      } else if (event === "SIGNED_OUT") {
         void (async () => {
           await clearLocalSessionData();
           if (!mounted) return;
