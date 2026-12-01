@@ -1054,10 +1054,10 @@ class LocalRepository implements IRepository {
     }
   }
 
-  async resetData(): Promise<void> {
+  async resetData(skipCloudPush = false): Promise<void> {
     await this.artificialDelay(150);
     const initial = createInitialStorage();
-    this.saveStorage(initial);
+    this.saveStorage(initial, skipCloudPush);
   }
 }
 

@@ -140,9 +140,20 @@ export const CloudSyncButton: React.FC = () => {
     if (!supabase) return;
     setBusy(true);
     await supabase.auth.signOut();
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("hanyu_last_user_id");
+      localStorage.removeItem("hanyu_game_shooter_best");
+      localStorage.removeItem("hanyu_game_match_best");
+      localStorage.removeItem("hanyu_game_listen_best");
+    }
+    await localRepository.resetData(true);
+    await loadProfile();
     setUserEmail(null);
+    setEmail("");
+    setPassword("");
     setMessage(null);
     setBusy(false);
+    router.refresh();
   };
 
   return (

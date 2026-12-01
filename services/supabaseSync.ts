@@ -4,6 +4,7 @@ import type { LocalStorageData } from "@/types";
 
 const TABLE_NAME = "user_learning_data";
 const LEADERBOARD_TABLE = "leaderboard_entries";
+const LAST_USER_KEY = "hanyu_last_user_id";
 let syncTimer: ReturnType<typeof setTimeout> | null = null;
 
 export interface LeaderboardEntry {
@@ -69,6 +70,10 @@ export async function pushLearningDataToSupabase(
 
   if (error) {
     return { ok: false, error: error.message };
+  }
+
+  if (typeof window !== "undefined") {
+    localStorage.setItem(LAST_USER_KEY, user.id);
   }
 
   // Best-effort update to public leaderboard_entries (non-blocking)
@@ -222,12 +227,50 @@ export async function pullLearningDataFromSupabase(): Promise<CloudSyncResult> {
  * Prefers the dataset with more completed attempts / XP, or pulls cloud when local is fresh.
  */
 export async function syncWithSupabase(localData: LocalStorageData): Promise<CloudSyncResult> {
+  const supabase = getSupabaseClient();
+  if (!supabase) return { ok: false, data: null, error: "Supabase chưa được cấu hình." };
+
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+  if (authError || !user) {
+    return { ok: false, data: null, error: authError?.message || "Người dùng chưa đăng nhập." };
+  }
+
+  const lastUserId = typeof window !== "undefined" ? localStorage.getItem(LAST_USER_KEY) : null;
+  const switchedAccount = Boolean(lastUserId && lastUserId !== user.id);
+
+  if (switchedAccount && typeof window !== "undefined") {
+    localStorage.removeItem("hanyu_game_shooter_best");
+    localStorage.removeItem("hanyu_game_match_best");
+    localStorage.removeItem("hanyu_game_listen_best");
+  }
+
   const pulled = await pullLearningDataFromSupabase();
   if (!pulled.ok) {
     return pulled;
   }
 
+  if (typeof window !== "undefined") {
+    localStorage.setItem(LAST_USER_KEY, user.id);
+  }
+
   const cloudData = pulled.data;
+
+  // Switching to a different account on this browser: never push the previous user's local data
+  if (switchedAccount) {
+    if (cloudData) {
+      return { ok: true, action: "pulled", data: cloudData };
+    }
+    const freshData = migrateStorageData({});
+    if (freshData) {
+      freshData.profile.name = user.email?.split("@")[0] || "Học viên Hanyu";
+      await pushLearningDataToSupabase(freshData);
+      return { ok: true, action: "pulled", data: freshData };
+    }
+  }
+
   if (!cloudData) {
     const pushed = await pushLearningDataToSupabase(localData);
     return pushed.ok
