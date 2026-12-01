@@ -25,6 +25,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
   const [message, setMessage] = useState<string | null>(null);
   const [messageType, setMessageType] = useState<"info" | "error">("info");
   const suppressAutoLoginRef = useRef(false);
+  const initialResolvedRef = useRef(false);
   const loadProfile = useUserStore((s) => s.loadProfile);
   const updateName = useUserStore((s) => s.updateName);
 
@@ -51,7 +52,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
       await loadProfile();
     };
 
-    const activateUserSession = async (userId: string, userEmail?: string | null) => {
+    const activateUserSession = async (
+      userId: string,
+      userEmail?: string | null,
+      remountChildren = false
+    ) => {
       await localRepository.syncWithCloud();
       await loadProfile();
       const currentName = useUserStore.getState().profile?.name;
@@ -59,21 +64,23 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
         await updateName(userEmail.split("@")[0]);
       }
       if (!mounted) return;
-      setActiveUserId((prev) => {
-        if (prev !== userId) {
-          setSyncVersion((v) => v + 1);
-        }
-        return userId;
-      });
+      setActiveUserId(userId);
+      if (remountChildren) {
+        setSyncVersion((v) => v + 1);
+      }
       setAuthenticated(true);
       setChecking(false);
     };
 
-    void supabase.auth.getUser().then(async ({ data }) => {
+    void supabase.auth.getUser().then(async ({ data: userData, error }) => {
       if (!mounted) return;
-      if (data.user) {
-        await activateUserSession(data.user.id, data.user.email);
+      initialResolvedRef.current = true;
+      if (!error && userData.user) {
+        await activateUserSession(userData.user.id, userData.user.email, false);
       } else {
+        if (error) {
+          await supabase.auth.signOut().catch(() => {});
+        }
         if (typeof window !== "undefined" && localStorage.getItem("hanyu_last_user_id")) {
           await clearLocalSessionData();
         }
@@ -93,7 +100,9 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
 
       if (session?.user) {
         if (event === "SIGNED_IN") {
-          void activateUserSession(session.user.id, session.user.email);
+          const shouldRemount = initialResolvedRef.current;
+          initialResolvedRef.current = true;
+          void activateUserSession(session.user.id, session.user.email, shouldRemount);
         } else {
           setActiveUserId(session.user.id);
           setAuthenticated(true);
