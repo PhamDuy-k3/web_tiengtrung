@@ -1,39 +1,40 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import {
-  User,
-  Award,
-  Download,
-  Upload,
-  RotateCcw,
-  Check,
-  AlertTriangle,
-  Flame,
-  Sparkles,
-} from "lucide-react";
-import { repository } from "@/services";
-import { UserProfile } from "@/types";
+import { User, Award, Check, Flame, Sparkles } from "lucide-react";
 import { useUserStore } from "@/store/useUserStore";
+import { getSupabaseClient } from "@/lib/supabaseClient";
 
 export default function ProfilePage() {
   const { profile, isHydrated, loadProfile, updateName } = useUserStore();
 
   const [inputName, setInputName] = useState("");
+  const [accountEmail, setAccountEmail] = useState<string | null>(null);
   const [isSaved, setIsSaved] = useState(false);
-  const [showResetModal, setShowResetModal] = useState(false);
-  const [importStatus, setImportStatus] = useState<string | null>(null);
 
   useEffect(() => {
-    loadProfile();
+    void loadProfile();
   }, [loadProfile]);
 
   useEffect(() => {
-    if (profile?.name) {
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    void supabase.auth.getUser().then(({ data }) => {
+      setAccountEmail(data.user?.email ?? null);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!profile) return;
+    const isDefaultName = !profile.name || profile.name === "Học viên Hanyu";
+    if (isDefaultName && accountEmail) {
+      const derivedName = accountEmail.split("@")[0];
+      setInputName(derivedName);
+      void updateName(derivedName);
+    } else if (profile.name) {
       setInputName(profile.name);
     }
-  }, [profile]);
+  }, [profile, accountEmail, updateName]);
 
   const handleSaveName = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,62 +44,33 @@ export default function ProfilePage() {
     setTimeout(() => setIsSaved(false), 2500);
   };
 
-  const handleExport = async () => {
-    const jsonStr = await repository.exportData();
-    const blob = new Blob([jsonStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `hanyu_backup_${new Date().toISOString().split("T")[0]}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = async (event) => {
-      const text = event.target?.result as string;
-      const success = await repository.importData(text);
-      if (success) {
-        setImportStatus("Nhập dữ liệu thành công!");
-        await loadProfile();
-      } else {
-        setImportStatus("Tệp dữ liệu không hợp lệ hoặc bị lỗi.");
-      }
-      setTimeout(() => setImportStatus(null), 3000);
-    };
-    reader.readAsText(file);
-  };
-
-  const handleResetData = async () => {
-    await repository.resetData();
-    await loadProfile();
-    setShowResetModal(false);
-  };
-
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
       {/* Header */}
       <div className="border-b border-cream-300 pb-4">
         <h1 className="text-2xl sm:text-3xl font-black text-charcoal flex items-center gap-2">
           <User className="text-coral" size={28} />
-          <span>Hồ sơ người học & Quản lý dữ liệu</span>
+          <span>Hồ sơ người học</span>
         </h1>
         <p className="text-xs sm:text-sm text-charcoal/60">
-          Tùy chỉnh thông tin cá nhân, xem huy hiệu đã đạt và sao lưu/khôi phục tiến trình
+          Tùy chỉnh thông tin cá nhân và xem bộ sưu tập huy hiệu đã đạt
         </p>
       </div>
 
       {/* Profile Form Card */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-cream-300 shadow-card space-y-6">
         <form onSubmit={handleSaveName} className="space-y-4">
-          <h2 className="text-lg font-bold text-charcoal">Thông tin người học</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-bold text-charcoal">Thông tin người học</h2>
+            {accountEmail && (
+              <span className="text-xs font-semibold text-celadon-700 bg-celadon-50 border border-celadon-200 px-3 py-1 rounded-full">
+                {accountEmail}
+              </span>
+            )}
+          </div>
           <div>
             <label className="block text-xs font-bold text-charcoal/60 uppercase mb-2">
-              Tên hiển thị (không cần mật khẩu)
+              Tên hiển thị
             </label>
             <div className="flex gap-3">
               <input
@@ -172,102 +144,6 @@ export default function ProfilePage() {
           ))}
         </div>
       </div>
-
-      {/* Data Management: Export / Import / Reset */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-cream-300 shadow-card space-y-6">
-        <h2 className="text-lg font-bold text-charcoal">
-          Quản lý & Sao lưu dữ liệu (LocalStorage)
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* Export JSON */}
-          <div className="p-5 bg-cream-100 rounded-2xl border border-cream-200 space-y-2">
-            <h3 className="font-bold text-sm text-charcoal">Xuất dữ liệu dự phòng</h3>
-            <p className="text-xs text-charcoal/60">
-              Tải toàn bộ lịch sử điểm số, sổ lỗi sai và hồ sơ về máy tính dưới dạng tệp JSON.
-            </p>
-            <button
-              type="button"
-              onClick={handleExport}
-              className="px-4 py-2.5 rounded-xl bg-white border border-cream-300 hover:bg-cream-50 font-bold text-xs flex items-center gap-1.5 shadow-sm text-charcoal"
-            >
-              <Download size={15} />
-              <span>Tải file backup JSON</span>
-            </button>
-          </div>
-
-          {/* Import JSON */}
-          <div className="p-5 bg-cream-100 rounded-2xl border border-cream-200 space-y-2">
-            <h3 className="font-bold text-sm text-charcoal">Khôi phục từ file</h3>
-            <p className="text-xs text-charcoal/60">
-              Nhập tệp JSON sao lưu trước đó để khôi phục lại tiến trình học.
-            </p>
-            <label className="px-4 py-2.5 rounded-xl bg-white border border-cream-300 hover:bg-cream-50 font-bold text-xs inline-flex items-center gap-1.5 shadow-sm text-charcoal cursor-pointer">
-              <Upload size={15} />
-              <span>Chọn file JSON để phục hồi</span>
-              <input
-                type="file"
-                accept=".json"
-                onChange={handleImportFile}
-                className="hidden"
-              />
-            </label>
-            {importStatus && (
-              <div className="text-xs font-bold text-coral">{importStatus}</div>
-            )}
-          </div>
-        </div>
-
-        {/* Danger Zone: Reset Data */}
-        <div className="pt-4 border-t border-cream-200 flex items-center justify-between">
-          <div>
-            <div className="text-sm font-bold text-red-600">Đặt lại toàn bộ dữ liệu</div>
-            <div className="text-xs text-charcoal/50">
-              Xóa sạch toàn bộ điểm số, lịch sử làm bài và sổ lỗi sai về trạng thái ban đầu
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => setShowResetModal(true)}
-            className="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold text-xs transition-colors"
-          >
-            Reset dữ liệu
-          </button>
-        </div>
-      </div>
-
-      {/* Confirmation Reset Modal */}
-      {showResetModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-cream-300 space-y-4 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mx-auto">
-              <AlertTriangle size={32} />
-            </div>
-            <h3 className="text-xl font-bold text-charcoal">
-              Xác nhận xóa toàn bộ dữ liệu?
-            </h3>
-            <p className="text-sm text-charcoal/70">
-              Hành động này sẽ xóa vĩnh viễn tất cả điểm số, sổ lỗi sai và các cấp độ đã mở khóa. Bạn không thể khôi phục nếu chưa tải bản sao lưu JSON.
-            </p>
-            <div className="flex gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowResetModal(false)}
-                className="flex-1 py-3 rounded-2xl bg-cream-200 hover:bg-cream-300 text-charcoal font-bold text-sm"
-              >
-                Hủy bỏ
-              </button>
-              <button
-                type="button"
-                onClick={handleResetData}
-                className="flex-1 py-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md"
-              >
-                Xác nhận xóa hết
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

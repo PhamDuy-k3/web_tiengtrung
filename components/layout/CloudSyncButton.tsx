@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { Cloud, CloudOff, LogOut, RefreshCw, X } from "lucide-react";
+import { CloudOff, LogIn, LogOut, UserCheck, X } from "lucide-react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabaseClient";
 import { localRepository } from "@/services/localRepository";
 import { useUserStore } from "@/store/useUserStore";
@@ -32,7 +32,7 @@ function translateSupabaseError(raw: string): string {
     return "Không thể kết nối tới Supabase. Vui lòng kiểm tra kết nối mạng.";
   }
   if (msg.includes("permission denied")) {
-    return "Chưa cấp quyền truy cập bảng dữ liệu. Hãy chạy lại file supabase/schema.sql trong SQL Editor.";
+    return "Hệ thống lưu trữ chưa sẵn sàng. Vui lòng thử lại sau.";
   }
   if (msg.includes("signup") && msg.includes("disabled")) {
     return "Tính năng đăng ký tài khoản đang bị tắt trên Supabase.";
@@ -48,26 +48,37 @@ export const CloudSyncButton: React.FC = () => {
   const [isSignUp, setIsSignUp] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const profile = useUserStore((s) => s.profile);
   const loadProfile = useUserStore((s) => s.loadProfile);
+  const updateName = useUserStore((s) => s.updateName);
   const router = useRouter();
-  const syncInFlightRef = useRef(false);
+  const syncPromiseRef = useRef<Promise<{ ok: boolean; action?: "pulled" | "pushed" | "none"; error?: string }> | null>(null);
 
   const configured = isSupabaseConfigured();
 
-  const runAutoSync = useCallback(async () => {
-    if (syncInFlightRef.current) return null;
-    syncInFlightRef.current = true;
-    try {
-      const res = await localRepository.syncWithCloud();
-      await loadProfile();
-      if (res.ok && res.action === "pulled") {
-        router.refresh();
-      }
-      return res;
-    } finally {
-      syncInFlightRef.current = false;
+  const runAutoSync = useCallback(async (emailForDefaultName?: string | null) => {
+    if (syncPromiseRef.current) {
+      return syncPromiseRef.current;
     }
-  }, [loadProfile, router]);
+    const task = (async () => {
+      try {
+        const res = await localRepository.syncWithCloud();
+        await loadProfile();
+        const currentName = useUserStore.getState().profile?.name;
+        if (emailForDefaultName && (!currentName || currentName === "Học viên Hanyu")) {
+          await updateName(emailForDefaultName.split("@")[0]);
+        }
+        if (res.ok && res.action === "pulled") {
+          router.refresh();
+        }
+        return res;
+      } finally {
+        syncPromiseRef.current = null;
+      }
+    })();
+    syncPromiseRef.current = task;
+    return task;
+  }, [loadProfile, updateName, router]);
 
   useEffect(() => {
     const supabase = getSupabaseClient();
@@ -77,7 +88,7 @@ export const CloudSyncButton: React.FC = () => {
       const emailFound = data.user?.email ?? null;
       setUserEmail(emailFound);
       if (emailFound) {
-        void runAutoSync();
+        void runAutoSync(emailFound);
       }
     });
 
@@ -87,7 +98,7 @@ export const CloudSyncButton: React.FC = () => {
       const emailFound = session?.user?.email ?? null;
       setUserEmail(emailFound);
       if (event === "SIGNED_IN" && emailFound) {
-        void runAutoSync();
+        void runAutoSync(emailFound);
       }
     });
     return () => subscription.unsubscribe();
@@ -105,54 +116,20 @@ export const CloudSyncButton: React.FC = () => {
         const { data, error } = await supabase.auth.signUp({ email, password });
         if (error) throw error;
         if (data.session) {
-          const syncRes = await runAutoSync();
-          setMessage(
-            syncRes?.ok
-              ? "Đăng ký thành công & đã tự động đồng bộ lên Cloud!"
-              : syncRes?.error
-              ? translateSupabaseError(syncRes.error)
-              : "Đăng ký thành công!"
-          );
+          await runAutoSync(email);
+          setOpen(false);
         } else {
-          setMessage("Đăng ký thành công! Kiểm tra email để xác nhận rồi bấm Đăng nhập.");
+          setMessage("Đăng ký thành công! Vui lòng kiểm tra email để xác nhận tài khoản rồi đăng nhập.");
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        const syncRes = await runAutoSync();
-        setMessage(
-          syncRes?.ok
-            ? syncRes.action === "pulled"
-              ? "Đã đăng nhập & khôi phục dữ liệu từ Cloud!"
-              : "Đã đăng nhập & tự động đồng bộ lên Cloud!"
-            : syncRes?.error
-            ? translateSupabaseError(syncRes.error)
-            : "Đã đăng nhập."
-        );
+        await runAutoSync(email);
+        setOpen(false);
       }
     } catch (err) {
       const raw = err instanceof Error ? err.message : "";
       setMessage(raw ? translateSupabaseError(raw) : "Đăng nhập hoặc đăng ký thất bại.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleManualSync = async () => {
-    setBusy(true);
-    setMessage(null);
-    try {
-      const res = await localRepository.syncWithCloud();
-      await loadProfile();
-      setMessage(
-        res.ok
-          ? res.action === "pulled"
-            ? "Đã tải tiến độ mới nhất từ Supabase!"
-            : "Đã đồng bộ tiến độ lên Supabase!"
-          : res.error
-          ? translateSupabaseError(res.error)
-          : "Đồng bộ thất bại."
-      );
     } finally {
       setBusy(false);
     }
@@ -164,7 +141,7 @@ export const CloudSyncButton: React.FC = () => {
     setBusy(true);
     await supabase.auth.signOut();
     setUserEmail(null);
-    setMessage("Đã đăng xuất khỏi Cloud.");
+    setMessage(null);
     setBusy(false);
   };
 
@@ -172,16 +149,38 @@ export const CloudSyncButton: React.FC = () => {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Đồng bộ Cloud Supabase"
-        title={userEmail ? `Đã kết nối Cloud (${userEmail})` : "Đồng bộ Cloud (Supabase)"}
-        className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all shrink-0 ${
+        onClick={() => {
+          setMessage(null);
+          setOpen(true);
+        }}
+        aria-label={userEmail ? `Tài khoản (${userEmail})` : "Đăng nhập / Đăng ký"}
+        title={userEmail ? `Tài khoản: ${userEmail}` : "Đăng nhập / Đăng ký"}
+        className={`h-9 px-2.5 rounded-xl border flex items-center justify-center gap-1.5 transition-all shrink-0 text-xs font-bold whitespace-nowrap ${
           userEmail
-            ? "bg-celadon-100 border-celadon-200 text-celadon"
-            : "bg-parchment-100 border-parchment-300 text-ink-light hover:text-ink hover:bg-parchment-200"
+            ? "bg-celadon-100 border-celadon-200 text-celadon-700 hover:bg-celadon-200/70"
+            : "bg-parchment-100 border-parchment-300 text-ink hover:bg-parchment-200"
         }`}
       >
-        {configured ? <Cloud size={16} /> : <CloudOff size={16} />}
+        {!configured ? (
+          <>
+            <CloudOff size={15} className="shrink-0" />
+            <span className="hidden xl:inline">Tài khoản</span>
+          </>
+        ) : userEmail ? (
+          <>
+            <UserCheck size={15} className="shrink-0 text-celadon" />
+            <span className="hidden xl:inline max-w-[110px] truncate">
+              {profile?.name && profile.name !== "Học viên Hanyu"
+                ? profile.name
+                : userEmail.split("@")[0]}
+            </span>
+          </>
+        ) : (
+          <>
+            <LogIn size={15} className="shrink-0 text-celadon" />
+            <span className="hidden xl:inline">Đăng nhập</span>
+          </>
+        )}
       </button>
 
       {open &&
@@ -191,8 +190,18 @@ export const CloudSyncButton: React.FC = () => {
             <div className="bg-white rounded-3xl border border-cream-300 shadow-2xl w-full max-w-md p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Cloud className="text-celadon" size={20} />
-                  <h2 className="font-black text-lg text-ink">Đồng bộ Cloud (Supabase)</h2>
+                  {userEmail ? (
+                    <UserCheck className="text-celadon" size={20} />
+                  ) : (
+                    <LogIn className="text-celadon" size={20} />
+                  )}
+                  <h2 className="font-black text-lg text-ink">
+                    {userEmail
+                      ? "Tài khoản của bạn"
+                      : isSignUp
+                      ? "Đăng ký tài khoản"
+                      : "Đăng nhập"}
+                  </h2>
                 </div>
                 <button
                   type="button"
@@ -204,52 +213,39 @@ export const CloudSyncButton: React.FC = () => {
               </div>
 
               {!configured ? (
-                <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-2">
-                  <p className="font-bold">Chưa cấu hình biến môi trường Supabase</p>
-                  <p>
-                    Thêm <code>NEXT_PUBLIC_SUPABASE_URL</code> và{" "}
-                    <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> vào <code>.env.local</code>, rồi chạy
-                    file <code>supabase/schema.sql</code> trong Supabase SQL Editor.
-                  </p>
+                <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-1.5">
+                  <p className="font-bold">Tính năng tài khoản chưa được kích hoạt</p>
+                  <p>Hiện tại tiến độ học của bạn vẫn đang được lưu an toàn trên trình duyệt này.</p>
                 </div>
               ) : userEmail ? (
                 <div className="space-y-4">
-                  <div className="rounded-2xl bg-celadon-50 border border-celadon-200 p-4 text-sm">
-                    <p className="text-xs text-celadon-700 font-bold uppercase">Đang đồng bộ tài khoản</p>
-                    <p className="font-bold text-ink mt-1">{userEmail}</p>
+                  <div className="rounded-2xl bg-celadon-50 border border-celadon-200 p-4 text-sm space-y-1">
+                    <p className="text-xs text-celadon-700 font-bold uppercase">Đang đăng nhập</p>
+                    <p className="font-bold text-ink">{userEmail}</p>
                   </div>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={handleManualSync}
-                      disabled={busy}
-                      className="flex-1 py-2.5 px-4 rounded-xl bg-celadon text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
-                    >
-                      <RefreshCw size={15} className={busy ? "animate-spin" : ""} />
-                      Đồng bộ ngay
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleSignOut}
-                      disabled={busy}
-                      className="py-2.5 px-4 rounded-xl bg-parchment-200 text-ink font-bold text-sm flex items-center gap-1.5 disabled:opacity-50"
-                    >
-                      <LogOut size={15} />
-                      Thoát
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    disabled={busy}
+                    className="w-full py-2.5 px-4 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-ink font-bold text-sm flex items-center justify-center gap-1.5 disabled:opacity-50"
+                  >
+                    <LogOut size={15} />
+                    Đăng xuất
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleAuth} className="space-y-3">
                   <p className="text-xs text-ink-light">
-                    Đăng nhập để tự động lưu tiến độ học, SRS và lịch sử làm bài lên Supabase Cloud.
+                    {isSignUp
+                      ? "Tạo tài khoản để lưu giữ tiến độ học tập và lịch sử làm bài của bạn."
+                      : "Đăng nhập để tiếp tục học và lưu giữ toàn bộ tiến độ của bạn."}
                   </p>
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Email của bạn"
+                    placeholder="Email"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-parchment-300 text-sm focus:outline-none focus:border-celadon"
                   />
                   <input
@@ -266,7 +262,7 @@ export const CloudSyncButton: React.FC = () => {
                     disabled={busy}
                     className="w-full py-2.5 rounded-xl bg-celadon hover:bg-celadon-600 text-white font-bold text-sm disabled:opacity-50"
                   >
-                    {busy ? "Đang xử lý..." : isSignUp ? "Tạo tài khoản Cloud" : "Đăng nhập & Đồng bộ"}
+                    {busy ? "Đang xử lý..." : isSignUp ? "Đăng ký" : "Đăng nhập"}
                   </button>
                   <button
                     type="button"

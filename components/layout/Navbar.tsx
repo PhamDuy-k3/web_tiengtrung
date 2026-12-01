@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Flame, Zap, User, BookOpen, ShieldCheck, BarChart2, Menu, X, Compass, Mic, Heart, Clock } from "lucide-react";
+import { Flame, Zap, User, BookOpen, ShieldCheck, BarChart2, Menu, X, Compass, Mic, Heart, History } from "lucide-react";
 import { useUserStore } from "@/store/useUserStore";
 import { CloudSyncButton } from "./CloudSyncButton";
 
@@ -33,7 +33,7 @@ export const Navbar: React.FC = () => {
       <header className="fixed top-0 left-0 right-0 z-40 [transform:translate3d(0,0,0)] [backface-visibility:hidden] will-change-transform">
         {/* Top bar: parchment nền rõ ràng, cạnh dưới ornament line */}
         <div className="bg-parchment-50 border-b border-parchment-300 shadow-soft">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
 
             {/* ── LOGO ── */}
             <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
@@ -98,7 +98,7 @@ export const Navbar: React.FC = () => {
               {/* History / Review past attempts */}
               <Link
                 href="/history"
-                aria-label="Xem lại bài đã làm"
+                aria-label="Lịch sử làm bài"
                 title="Xem lại bài đã làm"
                 className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all shrink-0 ${
                   pathname === "/history"
@@ -106,7 +106,7 @@ export const Navbar: React.FC = () => {
                     : "bg-parchment-100 border-parchment-300 text-ink-light hover:text-ink hover:bg-parchment-200"
                 }`}
               >
-                <Clock size={16} />
+                <History size={16} />
               </Link>
 
               {/* Support / Affiliate link */}
@@ -186,7 +186,7 @@ export const Navbar: React.FC = () => {
                       : "text-ink-light hover:bg-parchment-200 hover:text-ink"
                   }`}
                 >
-                  <Clock size={18} />
+                  <History size={18} />
                   <span>Xem lại bài đã làm</span>
                 </Link>
                 <Link
