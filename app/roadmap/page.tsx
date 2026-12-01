@@ -9,11 +9,14 @@ import {
   Sparkles,
   RotateCcw,
   ChevronRight,
+  ChevronDown,
   Copy,
   Check,
   Lock,
   CheckCircle2,
   ShieldCheck,
+  BookMarked,
+  ArrowRight,
 } from "lucide-react";
 import {
   generateAssessmentRoadmap,
@@ -167,6 +170,36 @@ export default function RoadmapPage() {
   const isLocked = !!savedRecord;
   const roadmapKey = savedRecord ? savedRecord.lockedAt : "preview";
 
+  const [expandedWeeks, setExpandedWeeks] = useState<Record<number, boolean>>({});
+  const [didInitExpand, setDidInitExpand] = useState(false);
+
+  useEffect(() => {
+    if (!hydrated || didInitExpand || !activeRoadmap?.weeks.length) return;
+    const firstActiveWeek =
+      activeRoadmap.weeks.find((w) =>
+        w.lessons.some((l) => !roadmapProgress.completedLessonIds.includes(l.id))
+      )?.week ?? activeRoadmap.weeks[0].week;
+    setExpandedWeeks({ [firstActiveWeek]: true });
+    setDidInitExpand(true);
+  }, [hydrated, didInitExpand, activeRoadmap, roadmapProgress.completedLessonIds]);
+
+  const toggleWeek = (weekNum: number) => {
+    setExpandedWeeks((prev) => ({ ...prev, [weekNum]: !prev[weekNum] }));
+  };
+
+  const allExpanded =
+    Boolean(activeRoadmap?.weeks.length) &&
+    activeRoadmap!.weeks.every((w) => expandedWeeks[w.week]);
+
+  const toggleAllWeeks = () => {
+    if (!activeRoadmap?.weeks.length) return;
+    const nextState: Record<number, boolean> = {};
+    for (const w of activeRoadmap.weeks) {
+      nextState[w.week] = !allExpanded;
+    }
+    setExpandedWeeks(nextState);
+  };
+
   useEffect(() => {
     if (!hydrated || isLocked) return;
     try {
@@ -243,140 +276,154 @@ export default function RoadmapPage() {
     );
   }
 
+  const progressPercent = allLessons.length > 0 ? Math.round((completedCount / allLessons.length) * 100) : 0;
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
-      {/* ================= Header Hero ================= */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-parchment-300 shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2.5">
-            <span className="p-2.5 rounded-2xl bg-celadon-100 text-celadon-dark border border-celadon-200">
-              <Compass size={28} />
-            </span>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl sm:text-3xl font-black text-ink">
-                  Lộ trình học cá nhân hóa
-                </h1>
-                {isLocked && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-celadon-100 text-celadon-dark border border-celadon-200">
-                    <Lock size={12} />
-                    Đã lưu cố định
-                  </span>
-                )}
-              </div>
-              <p className="text-xs sm:text-sm text-ink-muted">
-                Thiết kế thông minh theo tuần, tập trung bồi đắp lỗ hổng kiến thức và bám sát chuẩn HSK chính thức.
-              </p>
+      {/* ================= Unified Hero + Progress Card ================= */}
+      <section className="rounded-3xl bg-gradient-to-br from-white via-parchment-50 to-celadon-50/70 border border-parchment-300 shadow-soft p-6 sm:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-celadon-dark">
+                <Compass size={14} />
+                Lộ trình học theo tuần
+              </span>
+              {isLocked && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-celadon-100 text-celadon-dark border border-celadon-200">
+                  <Lock size={11} />
+                  Đã lưu cố định
+                </span>
+              )}
+            </div>
+
+            <h1 className="text-2xl sm:text-3xl font-black text-ink leading-tight">
+              Lộ trình chinh phục HSK cá nhân hóa
+            </h1>
+
+            <p className="text-sm text-ink-light leading-relaxed">
+              {activeRoadmap?.summary ||
+                "Thiết kế thông minh theo tuần, tập trung bồi đắp lỗ hổng kiến thức và bám sát chuẩn HSK chính thức."}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              {nextPendingLesson && (
+                <Link
+                  href={`/roadmap/lesson/${nextPendingLesson.id}`}
+                  className="btn-primary text-sm py-2.5 px-5 rounded-xl inline-flex items-center gap-2"
+                >
+                  <span>{completedCount > 0 ? "Học bài tiếp theo" : "Bắt đầu bài đầu tiên"}</span>
+                  <ArrowRight size={15} />
+                </Link>
+              )}
+
+              <Link
+                href="/pinyin"
+                className="px-4 py-2.5 rounded-xl border border-celadon-200 bg-celadon-50 hover:bg-celadon-100 text-celadon-700 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition-colors"
+              >
+                <BookMarked size={15} />
+                <span>Bảng Pinyin nhập môn</span>
+              </Link>
+
+              <Link
+                href="/placement-test"
+                className="px-4 py-2.5 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-100 text-ink font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition-colors"
+              >
+                <RotateCcw size={14} className="text-ink-light" />
+                <span>{isLocked || hasAssessment ? "Thi xếp lớp lại" : "Thi xếp lớp"}</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={handleCopyJson}
+                className="px-3.5 py-2.5 rounded-xl border border-parchment-300 bg-white hover:bg-parchment-100 text-ink-light hover:text-ink font-bold text-xs inline-flex items-center gap-1.5 transition-colors"
+                title="Sao chép lộ trình chuẩn định dạng JSON"
+              >
+                {copied ? <Check size={14} className="text-celadon" /> : <Copy size={14} />}
+                <span>{copied ? "Đã chép" : "JSON"}</span>
+              </button>
             </div>
           </div>
+
+          {/* Right: Compact Progress Card */}
+          <div className="lg:col-span-5 rounded-2xl bg-white border border-parchment-300 p-5 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-parchment-200 pb-3">
+              <span className="text-xs font-black uppercase tracking-wider text-ink-light">
+                {isLocked ? "Tiến độ hiện tại" : "Bản xem trước lộ trình"}
+              </span>
+              <span className="text-xs font-bold text-celadon-700 bg-celadon-50 px-2.5 py-1 rounded-lg border border-celadon-200">
+                {activeRoadmap?.total_weeks ?? 0} tuần
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-baseline justify-between">
+                <span className="text-2xl font-black text-ink">
+                  {completedCount}
+                  <span className="text-sm font-bold text-ink-light">/{allLessons.length} bài học</span>
+                </span>
+                <span className="text-sm font-black text-celadon-700">{progressPercent}%</span>
+              </div>
+              <div className="h-2.5 rounded-full bg-parchment-200 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-celadon transition-all duration-300"
+                  style={{ width: `${progressPercent}%` }}
+                />
+              </div>
+            </div>
+
+            {isLocked && savedRecord && (
+              <div className="grid grid-cols-3 gap-2 pt-1 text-center">
+                <div className="rounded-xl bg-parchment-50 border border-parchment-200 py-2 px-1">
+                  <div className="text-[10px] font-bold text-ink-muted uppercase">Hiện tại</div>
+                  <div className="text-xs font-black text-ink mt-0.5">
+                    HSK {savedRecord.verifiedLevel}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-celadon-50 border border-celadon-200 py-2 px-1">
+                  <div className="text-[10px] font-bold text-celadon-700 uppercase">Mục tiêu</div>
+                  <div className="text-xs font-black text-celadon-700 mt-0.5">
+                    HSK {savedRecord.targetLevel}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-parchment-50 border border-parchment-200 py-2 px-1">
+                  <div className="text-[10px] font-bold text-ink-muted uppercase">Mỗi ngày</div>
+                  <div className="text-xs font-black text-ink mt-0.5">
+                    {savedRecord.dailyMinutes} phút
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
+      </section>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <Link
-            href="/placement-test"
-            className="px-5 py-3 rounded-2xl bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 text-ink font-bold text-xs sm:text-sm transition-all flex items-center gap-2"
-          >
-            <RotateCcw size={16} className="text-celadon-dark" />
-            <span>{isLocked ? "Thi xếp lớp để cập nhật lộ trình" : hasAssessment ? "Thi xếp lớp lại" : "Làm bài thi xếp lớp"}</span>
-          </Link>
-
-          <button
-            type="button"
-            onClick={handleCopyJson}
-            className="px-5 py-3 rounded-2xl bg-celadon hover:bg-celadon-600 text-white font-bold text-xs sm:text-sm shadow-soft hover:shadow-md transition-all flex items-center gap-2"
-            title="Sao chép lộ trình chuẩn định dạng JSON"
-          >
-            {copied ? <Check size={16} /> : <Copy size={16} />}
-            <span>{copied ? "Đã chép JSON" : "Xuất JSON"}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* ================= Locked Summary OR One-time Setup Card ================= */}
+      {/* ================= Locked Weak-Points Strip OR One-time Setup Card ================= */}
       {isLocked && savedRecord ? (
-        <div className="bg-white rounded-3xl p-6 border border-parchment-300 shadow-soft space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-parchment-200 pb-3">
-            <h2 className="text-base font-black text-ink flex items-center gap-2">
-              <ShieldCheck size={18} className="text-celadon-dark" />
-              <span>Thông số lộ trình đang theo học</span>
-            </h2>
-            <span className="text-xs text-ink-muted">
-              Đã chốt lúc {formatDate(savedRecord.lockedAt)}
+        savedRecord.weakPoints.length > 0 && (
+          <div className="rounded-2xl bg-white border border-parchment-300 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-bold text-ink flex items-center gap-1.5">
+                <AlertTriangle size={14} className="text-amber-600" />
+                Điểm yếu ưu tiên tuần 1:
+              </span>
+              {savedRecord.weakPoints.map((wp, i) => (
+                <span
+                  key={i}
+                  className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 font-semibold border border-amber-200"
+                >
+                  #{wp}
+                </span>
+              ))}
+            </div>
+            <span className="text-ink-muted flex items-center gap-1">
+              <ShieldCheck size={13} className="text-celadon" />
+              Chốt lúc {formatDate(savedRecord.lockedAt)}
             </span>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="rounded-2xl border border-parchment-200 bg-parchment-50 p-4 space-y-1">
-              <div className="text-[11px] font-bold text-ink-muted uppercase tracking-wider flex items-center gap-1.5">
-                <Lock size={12} className="text-celadon-dark" />
-                Trình độ hiện tại
-              </div>
-              <div className="text-lg font-black text-ink">
-                {savedRecord.verifiedLevel === 0 ? "HSK 0 (Mới bắt đầu)" : `HSK ${savedRecord.verifiedLevel}`}
-              </div>
-              <div className="text-xs text-ink-light">
-                {savedRecord.assessmentCompletedAt ? "Đã xác thực qua bài kiểm tra xếp lớp" : "Mặc định khi khởi tạo lộ trình"}
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-parchment-200 bg-parchment-50 p-4 space-y-1">
-              <div className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">
-                Mục tiêu chinh phục
-              </div>
-              <div className="text-lg font-black text-celadon-dark">
-                HSK {savedRecord.targetLevel}
-              </div>
-              <div className="text-xs text-ink-light">
-                Lộ trình {savedRecord.roadmap.total_weeks} tuần liên tục
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-parchment-200 bg-parchment-50 p-4 space-y-1">
-              <div className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">
-                Thời gian học mỗi ngày
-              </div>
-              <div className="text-lg font-black text-ink">
-                {savedRecord.dailyMinutes} phút / ngày
-              </div>
-              <div className="text-xs text-ink-light">
-                Kế hoạch cố định theo mục tiêu
-              </div>
-            </div>
-          </div>
-
-          {savedRecord.weakPoints.length > 0 && (
-            <div className="p-3.5 bg-purple-50/70 rounded-2xl border border-purple-200 text-xs space-y-1.5">
-              <div className="font-bold text-purple-900 flex items-center gap-1.5">
-                <AlertTriangle size={15} />
-                <span>Điểm yếu được ưu tiên củng cố ở tuần 1:</span>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {savedRecord.weakPoints.map((wp, i) => (
-                  <span
-                    key={i}
-                    className="px-2.5 py-0.5 rounded-full bg-white text-purple-800 font-semibold border border-purple-200 text-[11px]"
-                  >
-                    #{wp}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-parchment-100 border border-parchment-200 px-4 py-3 text-xs text-ink-light">
-            <span>
-              Lộ trình đã được khóa cố định để bạn theo sát tiến độ. Muốn thay đổi trình độ hoặc lập lộ trình mới, hãy làm bài kiểm tra xếp lớp.
-            </span>
-            <Link
-              href="/placement-test"
-              className="shrink-0 font-bold text-celadon-dark hover:underline inline-flex items-center gap-1"
-            >
-              Thi xếp lớp lại <ChevronRight size={14} />
-            </Link>
-          </div>
-        </div>
+        )
       ) : (
-        <div className="bg-white rounded-3xl p-6 border-2 border-celadon-200 shadow-soft space-y-6">
+        <div className="bg-white rounded-3xl p-6 border-2 border-celadon-200 shadow-soft space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-parchment-200 pb-3">
             <h2 className="text-base font-black text-ink flex items-center gap-2">
               <Sparkles size={18} className="text-celadon-dark" />
@@ -392,10 +439,9 @@ export default function RoadmapPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {/* Trình độ hiện tại (khóa theo kết quả thi xếp lớp) */}
             <div>
               <label className="block text-xs font-bold text-ink-muted mb-1.5 uppercase tracking-wider">
-                Trình độ hiện tại (theo bài test):
+                Trình độ hiện tại
               </label>
               <div className="w-full bg-parchment-100 border border-parchment-300 text-ink rounded-2xl px-4 py-2.5 text-sm font-semibold flex items-center justify-between gap-2">
                 <span className="truncate">
@@ -411,17 +457,16 @@ export default function RoadmapPage() {
                     Chưa làm bài test?{" "}
                     <Link href="/placement-test" className="font-bold text-celadon-dark underline">
                       Thi xếp lớp ngay
-                    </Link>{" "}
-                    để xác định đúng trình độ.
+                    </Link>
+                    .
                   </>
                 )}
               </p>
             </div>
 
-            {/* Mục tiêu mong muốn */}
             <div>
               <label className="block text-xs font-bold text-ink-muted mb-1.5 uppercase tracking-wider">
-                Mục tiêu chinh phục:
+                Mục tiêu chinh phục
               </label>
               <CustomSelect
                 ariaLabel="Mục tiêu chinh phục"
@@ -431,10 +476,9 @@ export default function RoadmapPage() {
               />
             </div>
 
-            {/* Thời gian học mỗi ngày */}
             <div>
               <label className="block text-xs font-bold text-ink-muted mb-1.5 uppercase tracking-wider">
-                Thời gian học mỗi ngày:
+                Thời gian mỗi ngày
               </label>
               <CustomSelect
                 ariaLabel="Thời gian học mỗi ngày"
@@ -450,34 +494,30 @@ export default function RoadmapPage() {
             </div>
           </div>
 
-          {/* Weak points chips if present */}
           {weakPoints.length > 0 && (
-            <div className="p-3.5 bg-purple-50/70 rounded-2xl border border-purple-200 text-xs space-y-1.5">
-              <div className="font-bold text-purple-900 flex items-center gap-1.5">
-                <AlertTriangle size={15} />
-                <span>Điểm yếu cần củng cố (sẽ được ưu tiên đưa vào tuần 1):</span>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {weakPoints.map((wp, i) => (
-                  <span
-                    key={i}
-                    className="px-2.5 py-0.5 rounded-full bg-white text-purple-800 font-semibold border border-purple-200 text-[11px]"
-                  >
-                    #{wp}
-                  </span>
-                ))}
-              </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-bold text-amber-800 flex items-center gap-1">
+                <AlertTriangle size={14} /> Điểm yếu ưu tiên tuần 1:
+              </span>
+              {weakPoints.map((wp, i) => (
+                <span
+                  key={i}
+                  className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 font-semibold border border-amber-200"
+                >
+                  #{wp}
+                </span>
+              ))}
             </div>
           )}
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-parchment-200">
             <p className="text-xs text-ink-light">
-              Xem trước bản kế hoạch bên dưới rồi bấm xác nhận. Sau khi lưu, chỉ có thể cập nhật lại sau khi thi xếp lớp lại.
+              Xem trước bản kế hoạch bên dưới rồi bấm xác nhận để lưu cố định.
             </p>
             <button
               type="button"
               onClick={handleConfirmAndSave}
-              className="px-6 py-3 rounded-2xl bg-celadon hover:bg-celadon-600 text-white font-bold text-sm shadow-soft hover:shadow-md transition-all inline-flex items-center justify-center gap-2 shrink-0"
+              className="px-6 py-2.5 rounded-xl bg-celadon hover:bg-celadon-600 text-white font-bold text-sm shadow-soft transition-all inline-flex items-center justify-center gap-2 shrink-0"
             >
               <CheckCircle2 size={17} />
               <span>Xác nhận &amp; Lưu lộ trình</span>
@@ -486,164 +526,139 @@ export default function RoadmapPage() {
         </div>
       )}
 
-      {/* ================= Roadmap Summary Banner ================= */}
-      {activeRoadmap && (
-        <div className="bg-celadon-50 rounded-3xl p-6 border border-celadon-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-2 flex-1">
-            <span className="text-xs font-bold text-celadon-dark uppercase tracking-wider">
-              {isLocked ? "Tổng quan kế hoạch học tập:" : "Bản xem trước kế hoạch học tập:"}
-            </span>
-            <p className="text-sm sm:text-base font-semibold text-ink leading-relaxed">
-              {activeRoadmap.summary}
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-bold text-celadon-dark">
-              <span>Tiến độ: {completedCount}/{allLessons.length} bài học</span>
-              {nextPendingLesson && (
-                <Link
-                  href={`/roadmap/lesson/${nextPendingLesson.id}`}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-celadon text-white hover:bg-celadon-600 transition-colors"
-                >
-                  <span>{completedCount > 0 ? "Học bài tiếp theo" : "Bắt đầu bài đầu tiên"}</span>
-                  <ChevronRight size={14} />
-                </Link>
-              )}
-            </div>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="text-center px-4 py-2 bg-white rounded-2xl border border-celadon-200">
-              <div className="text-[11px] text-ink-muted">Hoàn thành</div>
-              <div className="text-xl font-black text-celadon-dark">{completedCount}/{allLessons.length}</div>
-            </div>
-            <div className="text-center px-4 py-2 bg-white rounded-2xl border border-celadon-200">
-              <div className="text-[11px] text-ink-muted">Tổng thời gian</div>
-              <div className="text-xl font-black text-celadon-dark">{activeRoadmap.total_weeks} Tuần</div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {activeRoadmap && (
-        <div className="rounded-3xl bg-white border border-celadon-200 p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-celadon-700 bg-celadon-50 px-2.5 py-0.5 rounded-full border border-celadon-200">
-              Bài học nhập môn trong lộ trình
-            </span>
-            <h2 className="text-base sm:text-lg font-black text-ink">
-              Bảng chữ cái Pinyin (Thanh mẫu, Vận mẫu, 4 Thanh điệu) & Cách phát âm chuẩn
+      {/* ================= Timeline of Weeks (Expandable Accordion) ================= */}
+      <div className="space-y-4">
+        {activeRoadmap?.weeks.length ? (
+          <div className="flex items-center justify-between px-1">
+            <h2 className="text-sm font-black uppercase tracking-wider text-ink-light">
+              Chi tiết lộ trình ({activeRoadmap.weeks.length} tuần)
             </h2>
-            <p className="text-xs sm:text-sm text-ink-light">
-              Nghe phát âm mẫu từng chữ cái, xem hướng dẫn đặt lưỡi – bật hơi và tránh các lỗi người Việt hay mắc.
-            </p>
+            <button
+              type="button"
+              onClick={toggleAllWeeks}
+              className="text-xs font-bold text-celadon-700 hover:underline"
+            >
+              {allExpanded ? "Thu gọn tất cả" : "Mở tất cả các tuần"}
+            </button>
           </div>
-          <Link
-            href="/pinyin"
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-celadon hover:bg-celadon-600 text-white font-bold text-xs sm:text-sm shrink-0 transition-colors"
-          >
-            <span>Mở bảng Pinyin</span>
-            <ChevronRight size={15} />
-          </Link>
-        </div>
-      )}
+        ) : null}
 
-      {/* ================= Timeline of Weeks ================= */}
-      <div className="space-y-6">
-        {activeRoadmap?.weeks.map((week) => (
-          <div
-            key={week.week}
-            className="bg-white rounded-3xl p-6 sm:p-7 border border-parchment-300 shadow-soft space-y-5"
-          >
-            {/* Week Title & Goal */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-parchment-200 pb-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full text-xs font-black bg-ink text-white">
-                    TUẦN {week.week}
-                  </span>
-                  <span className="text-xs font-bold text-ink-muted">
-                    {week.lessons.length} bài học
-                  </span>
-                </div>
-                <h3 className="text-base sm:text-lg font-black text-ink mt-1">
-                  Mục tiêu: {week.goal}
-                </h3>
-              </div>
-            </div>
+        {activeRoadmap?.weeks.map((week) => {
+          const weekDone = week.lessons.filter((l) =>
+            roadmapProgress.completedLessonIds.includes(l.id)
+          ).length;
+          const isExpanded = Boolean(expandedWeeks[week.week]);
+          const isWeekCompleted = weekDone === week.lessons.length && week.lessons.length > 0;
 
-            {/* Lessons List in Week */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              {week.lessons.map((lesson, lIdx) => {
-                const isLessonDone = roadmapProgress.completedLessonIds.includes(lesson.id);
-                const bestScore = roadmapProgress.scores[lesson.id];
-
-                return (
-                <div
-                  key={lesson.id}
-                  className={`p-4 rounded-2xl border transition-all space-y-3 flex flex-col justify-between ${
-                    isLessonDone
-                      ? "border-celadon-200 bg-celadon-50/40 hover:bg-white"
-                      : "border-parchment-200 hover:border-celadon/50 bg-parchment-50/60 hover:bg-white"
+          return (
+            <section
+              key={week.week}
+              className="bg-white rounded-3xl border border-parchment-300 shadow-soft overflow-hidden transition-colors"
+            >
+              <button
+                type="button"
+                onClick={() => toggleWeek(week.week)}
+                aria-expanded={isExpanded}
+                className="w-full p-5 sm:p-6 text-left flex items-center gap-4 hover:bg-parchment-50/70 transition-colors"
+              >
+                <span
+                  className={`w-9 h-9 rounded-xl border border-parchment-300 bg-parchment-50 flex items-center justify-center text-ink-light shrink-0 transition-transform duration-200 ${
+                    isExpanded ? "rotate-180 bg-celadon-50 border-celadon-200 text-celadon-700" : ""
                   }`}
                 >
-                  <div className="space-y-2">
-                    {/* Header */}
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-parchment-200 text-ink font-bold text-xs flex items-center justify-center">
-                          {lIdx + 1}
-                        </span>
-                        {getLessonBadge(lesson.type)}
-                        {isLessonDone && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-celadon-100 text-celadon-dark border border-celadon-200">
-                            <CheckCircle2 size={11} />
-                            {typeof bestScore === "number" ? `Đã xong · ${bestScore}%` : "Đã xong"}
+                  <ChevronDown size={18} />
+                </span>
+
+                <div className="space-y-1.5 min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`px-2.5 py-0.5 rounded-lg text-[11px] font-black ${
+                        isWeekCompleted ? "bg-celadon text-white" : "bg-ink text-white"
+                      }`}
+                    >
+                      TUẦN {week.week}
+                    </span>
+                    <span className="text-xs font-bold text-ink-muted">
+                      {weekDone}/{week.lessons.length} bài hoàn thành
+                    </span>
+                    {isWeekCompleted && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-celadon-700">
+                        <CheckCircle2 size={13} /> Hoàn tất
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-base sm:text-lg font-black text-ink">
+                    {week.goal}
+                  </h3>
+                </div>
+              </button>
+
+              {isExpanded && (
+                <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 border-t border-parchment-200 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {week.lessons.map((lesson, lIdx) => {
+                  const isLessonDone = roadmapProgress.completedLessonIds.includes(lesson.id);
+                  const bestScore = roadmapProgress.scores[lesson.id];
+
+                  return (
+                    <Link
+                      key={lesson.id}
+                      href={`/roadmap/lesson/${lesson.id}`}
+                      className={`group p-4 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${
+                        isLessonDone
+                          ? "border-celadon-200 bg-celadon-50/35 hover:bg-white hover:border-celadon"
+                          : "border-parchment-200 bg-parchment-50/50 hover:bg-white hover:border-celadon/60"
+                      }`}
+                    >
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="w-6 h-6 rounded-lg bg-white border border-parchment-300 text-ink font-black text-xs flex items-center justify-center">
+                              {lIdx + 1}
+                            </span>
+                            {getLessonBadge(lesson.type)}
+                            {isLessonDone && (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-celadon-100 text-celadon-dark border border-celadon-200">
+                                <CheckCircle2 size={11} />
+                                {typeof bestScore === "number" ? `${bestScore}%` : "Xong"}
+                              </span>
+                            )}
+                          </div>
+                          <span className="text-[11px] text-ink-muted font-semibold flex items-center gap-1 shrink-0">
+                            <Clock size={12} />
+                            {lesson.estimated_minutes} phút
                           </span>
+                        </div>
+
+                        <h3 className="font-bold text-sm text-ink leading-snug group-hover:text-celadon-700 transition-colors">
+                          {lesson.topic}
+                        </h3>
+
+                        {(lesson.new_words > 0 || lesson.grammar.length > 0) && (
+                          <p className="text-xs text-ink-light line-clamp-1">
+                            {lesson.new_words > 0 ? `${lesson.new_words} từ mới` : ""}
+                            {lesson.new_words > 0 && lesson.grammar.length > 0 ? " · " : ""}
+                            {lesson.grammar.length > 0 ? lesson.grammar.join(", ") : ""}
+                          </p>
                         )}
                       </div>
-                      <span className="text-[11px] text-ink-muted font-semibold flex items-center gap-1 shrink-0">
-                        <Clock size={12} />
-                        {lesson.estimated_minutes} phút
-                      </span>
-                    </div>
 
-                    {/* Lesson Topic */}
-                    <h4 className="font-bold text-sm text-ink leading-snug">
-                      {lesson.topic}
-                    </h4>
-
-                    {/* Meta info */}
-                    <div className="text-xs space-y-1 text-ink-muted">
-                      {lesson.new_words > 0 && (
-                        <div>
-                          📚 <strong>{lesson.new_words} từ mới</strong>
-                        </div>
-                      )}
-                      {lesson.grammar.length > 0 && (
-                        <div className="line-clamp-2">
-                          📐 <strong>Ngữ pháp:</strong> {lesson.grammar.join(" • ")}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Start learning button */}
-                  <div className="pt-2 border-t border-parchment-200/70 flex items-center justify-between">
-                    <span className="text-[11px] text-ink-muted uppercase font-bold">
-                      Kỹ năng: {lesson.skills.join(", ")}
-                    </span>
-                    <Link
-                      href={`/roadmap/lesson/${lesson.id}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-celadon-dark hover:underline"
-                    >
-                      <span>{isLessonDone ? "Ôn lại bài" : "Học ngay"}</span>
-                      <ChevronRight size={14} />
+                      <div className="flex items-center justify-between pt-2 border-t border-parchment-200/70 text-xs">
+                        <span className="text-[11px] text-ink-muted font-semibold uppercase">
+                          {lesson.skills.join(" · ")}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-bold text-celadon-dark group-hover:translate-x-0.5 transition-transform">
+                          {isLessonDone ? "Ôn lại" : "Học ngay"}
+                          <ChevronRight size={14} />
+                        </span>
+                      </div>
                     </Link>
-                  </div>
+                  );
+                })}
                 </div>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+              )}
+            </section>
+          );
+        })}
       </div>
     </div>
   );
