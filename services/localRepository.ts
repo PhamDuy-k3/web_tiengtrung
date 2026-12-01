@@ -34,7 +34,12 @@ import { migrateStorageData } from "@/lib/storageMigration";
 import { createSrsCard, getSrsItemId, isSrsMastered, scheduleSrsReview } from "@/lib/srs";
 import { selectAdaptiveQuestions } from "@/services/adaptiveExamGenerator";
 import { generateVocabularyExam as buildVocabularyExam } from "@/services/vocabularyQuestionGenerator";
-import { scheduleCloudPush, syncWithSupabase } from "@/services/supabaseSync";
+import {
+  cancelPendingCloudPush,
+  pushLearningDataToSupabase,
+  scheduleCloudPush,
+  syncWithSupabase,
+} from "@/services/supabaseSync";
 import type { GrammarLesson } from "@/types/grammar";
 import type { ContentReviewItem } from "@/types/contentReview";
 import type { SrsCard, SrsQuality, SrsReviewItem } from "@/types/srs";
@@ -955,7 +960,9 @@ class LocalRepository implements IRepository {
     await this.artificialDelay(120);
     const store = this.loadStorage();
     store.profile = { ...store.profile, ...profile };
-    this.saveStorage(store);
+    this.saveStorage(store, true);
+    cancelPendingCloudPush();
+    void pushLearningDataToSupabase(store);
     return store.profile;
   }
 

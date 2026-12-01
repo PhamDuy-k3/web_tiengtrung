@@ -6,6 +6,8 @@ const TABLE_NAME = "user_learning_data";
 const LEADERBOARD_TABLE = "leaderboard_entries";
 const LAST_USER_KEY = "hanyu_last_user_id";
 let syncTimer: ReturnType<typeof setTimeout> | null = null;
+let activeSyncPromise: Promise<CloudSyncResult> | null = null;
+let isSyncing = false;
 
 export interface LeaderboardEntry {
   user_id: string;
@@ -234,88 +236,104 @@ export function cancelPendingCloudPush(): void {
 }
 
 export async function syncWithSupabase(localData: LocalStorageData): Promise<CloudSyncResult> {
-  cancelPendingCloudPush();
-  const supabase = getSupabaseClient();
-  if (!supabase) return { ok: false, data: null, error: "Supabase chưa được cấu hình." };
-
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-  if (authError || !user) {
-    return { ok: false, data: null, error: authError?.message || "Người dùng chưa đăng nhập." };
+  if (activeSyncPromise) {
+    return activeSyncPromise;
   }
 
-  const lastUserId = typeof window !== "undefined" ? localStorage.getItem(LAST_USER_KEY) : null;
-  const switchedAccount = Boolean(lastUserId && lastUserId !== user.id);
+  const run = async (): Promise<CloudSyncResult> => {
+    isSyncing = true;
+    cancelPendingCloudPush();
+    try {
+      const supabase = getSupabaseClient();
+      if (!supabase) return { ok: false, data: null, error: "Supabase chưa được cấu hình." };
 
-  if (switchedAccount && typeof window !== "undefined") {
-    localStorage.removeItem("hanyu_game_shooter_best");
-    localStorage.removeItem("hanyu_game_match_best");
-    localStorage.removeItem("hanyu_game_listen_best");
-  }
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
+      if (authError || !user) {
+        return { ok: false, data: null, error: authError?.message || "Người dùng chưa đăng nhập." };
+      }
 
-  const pulled = await pullLearningDataFromSupabase();
-  if (!pulled.ok) {
-    return pulled;
-  }
+      const lastUserId = typeof window !== "undefined" ? localStorage.getItem(LAST_USER_KEY) : null;
+      const switchedAccount = Boolean(lastUserId && lastUserId !== user.id);
 
-  if (typeof window !== "undefined") {
-    localStorage.setItem(LAST_USER_KEY, user.id);
-  }
+      if (switchedAccount && typeof window !== "undefined") {
+        localStorage.removeItem("hanyu_game_shooter_best");
+        localStorage.removeItem("hanyu_game_match_best");
+        localStorage.removeItem("hanyu_game_listen_best");
+      }
 
-  const cloudData = pulled.data;
+      const pulled = await pullLearningDataFromSupabase();
+      if (!pulled.ok) {
+        return pulled;
+      }
 
-  // Switching to a different account on this browser: never push the previous user's local data
-  if (switchedAccount) {
-    if (cloudData) {
-      return { ok: true, action: "pulled", data: cloudData };
+      if (typeof window !== "undefined") {
+        localStorage.setItem(LAST_USER_KEY, user.id);
+      }
+
+      const cloudData = pulled.data;
+
+      // Switching to a different account on this browser: never push the previous user's local data
+      if (switchedAccount) {
+        if (cloudData) {
+          return { ok: true, action: "pulled", data: cloudData };
+        }
+        const freshData = migrateStorageData({});
+        if (freshData) {
+          freshData.profile.name = user.email?.split("@")[0] || "Học viên Hanyu";
+          await pushLearningDataToSupabase(freshData);
+          return { ok: true, action: "pulled", data: freshData };
+        }
+      }
+
+      if (!cloudData) {
+        const pushed = await pushLearningDataToSupabase(localData);
+        return pushed.ok
+          ? { ok: true, action: "pushed", data: localData }
+          : { ok: false, error: pushed.error };
+      }
+
+      const localEmpty =
+        localData.attempts.length === 0 &&
+        Object.keys(localData.progress).length === 0 &&
+        localData.profile.totalXp === 0;
+
+      const cloudScore = cloudData.attempts.length * 1000 + cloudData.profile.totalXp;
+      const localScore = localData.attempts.length * 1000 + localData.profile.totalXp;
+      const localBelongsToDifferentNamedProfile =
+        !lastUserId &&
+        localData.profile.name !== "Học viên Hanyu" &&
+        cloudData.profile.name !== "Học viên Hanyu" &&
+        localData.profile.name !== cloudData.profile.name;
+
+      if (localEmpty || localBelongsToDifferentNamedProfile || cloudScore >= localScore) {
+        return { ok: true, action: "pulled", data: cloudData };
+      }
+
+      const pushed = await pushLearningDataToSupabase(localData);
+      return pushed.ok
+        ? { ok: true, action: "pushed", data: localData }
+        : { ok: false, error: pushed.error };
+    } finally {
+      isSyncing = false;
+      activeSyncPromise = null;
     }
-    const freshData = migrateStorageData({});
-    if (freshData) {
-      freshData.profile.name = user.email?.split("@")[0] || "Học viên Hanyu";
-      await pushLearningDataToSupabase(freshData);
-      return { ok: true, action: "pulled", data: freshData };
-    }
-  }
+  };
 
-  if (!cloudData) {
-    const pushed = await pushLearningDataToSupabase(localData);
-    return pushed.ok
-      ? { ok: true, action: "pushed", data: localData }
-      : { ok: false, error: pushed.error };
-  }
-
-  const localEmpty =
-    localData.attempts.length === 0 &&
-    Object.keys(localData.progress).length === 0 &&
-    localData.profile.totalXp === 0;
-
-  const cloudScore = cloudData.attempts.length * 1000 + cloudData.profile.totalXp;
-  const localScore = localData.attempts.length * 1000 + localData.profile.totalXp;
-  const localBelongsToDifferentNamedProfile =
-    !lastUserId &&
-    localData.profile.name !== "Học viên Hanyu" &&
-    cloudData.profile.name !== "Học viên Hanyu" &&
-    localData.profile.name !== cloudData.profile.name;
-
-  if (localEmpty || localBelongsToDifferentNamedProfile || cloudScore >= localScore) {
-    return { ok: true, action: "pulled", data: cloudData };
-  }
-
-  const pushed = await pushLearningDataToSupabase(localData);
-  return pushed.ok
-    ? { ok: true, action: "pushed", data: localData }
-    : { ok: false, error: pushed.error };
+  activeSyncPromise = run();
+  return activeSyncPromise;
 }
 
 /**
  * Schedules a debounced background upload whenever local storage changes.
  */
 export function scheduleCloudPush(data: LocalStorageData): void {
-  if (typeof window === "undefined" || !isSupabaseConfigured()) return;
+  if (typeof window === "undefined" || !isSupabaseConfigured() || isSyncing) return;
   if (syncTimer) clearTimeout(syncTimer);
   syncTimer = setTimeout(() => {
+    if (isSyncing) return;
     void pushLearningDataToSupabase(data);
   }, 400);
 }

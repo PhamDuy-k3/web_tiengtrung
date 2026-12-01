@@ -137,6 +137,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
             : "Đăng ký thành công! Vui lòng xác nhận email (nếu có) rồi đăng nhập."
         );
       } else {
+        suppressAutoLoginRef.current = true;
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         if (data.user) {
@@ -151,6 +152,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
           setAuthenticated(true);
           setPassword("");
         }
+        suppressAutoLoginRef.current = false;
       }
     } catch (err) {
       suppressAutoLoginRef.current = false;

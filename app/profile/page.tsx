@@ -32,15 +32,14 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (!profile) return;
-    const isDefaultName = !profile.name || profile.name === "Học viên Hanyu";
-    if (isDefaultName && accountEmail) {
-      const derivedName = accountEmail.split("@")[0];
-      setInputName(derivedName);
-      void updateName(derivedName);
+    if (profile.name && profile.name !== "Học viên Hanyu") {
+      setInputName(profile.name);
+    } else if (accountEmail) {
+      setInputName(accountEmail.split("@")[0]);
     } else if (profile.name) {
       setInputName(profile.name);
     }
-  }, [profile, accountEmail, updateName]);
+  }, [profile, accountEmail]);
 
   const handleSaveName = async (e: React.FormEvent) => {
     e.preventDefault();
