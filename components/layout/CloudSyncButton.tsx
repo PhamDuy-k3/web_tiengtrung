@@ -85,11 +85,20 @@ export const CloudSyncButton: React.FC = () => {
     const supabase = getSupabaseClient();
     if (!supabase) return;
 
-    void supabase.auth.getUser().then(({ data }) => {
+    void supabase.auth.getUser().then(async ({ data }) => {
       const emailFound = data.user?.email ?? null;
       setUserEmail(emailFound);
       if (emailFound) {
         void runAutoSync(emailFound);
+      } else if (typeof window !== "undefined" && localStorage.getItem("hanyu_last_user_id")) {
+        // Previous signed-in session expired/signed out elsewhere: clear stale account local data
+        cancelPendingCloudPush();
+        localStorage.removeItem("hanyu_last_user_id");
+        localStorage.removeItem("hanyu_game_shooter_best");
+        localStorage.removeItem("hanyu_game_match_best");
+        localStorage.removeItem("hanyu_game_listen_best");
+        await localRepository.resetData(true);
+        await loadProfile();
       }
     });
 
@@ -103,7 +112,7 @@ export const CloudSyncButton: React.FC = () => {
       }
     });
     return () => subscription.unsubscribe();
-  }, [runAutoSync]);
+  }, [runAutoSync, loadProfile]);
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
