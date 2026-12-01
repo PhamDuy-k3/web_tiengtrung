@@ -5,6 +5,7 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { Footer } from "@/components/layout/Footer";
 import { DailyGreetingMascot } from "@/components/mascot/DailyGreetingMascot";
 import { SupportWelcomeBanner } from "@/components/layout/SupportWelcomeBanner";
+import { AuthGate } from "@/components/layout/AuthGate";
 
 // Both fonts loaded via <link> to avoid next/font Google Fonts fetch bug on Vercel (Next.js 14.2.x)
 // See: https://github.com/vercel/next.js/issues/55682
@@ -33,12 +34,14 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-parchment-50 text-ink font-sans selection:bg-celadon/20 selection:text-celadon-dark">
-        <Navbar />
-        <main className="flex-1 pb-16 lg:pb-8">{children}</main>
-        <Footer />
-        <BottomNav />
-        <DailyGreetingMascot />
-        <SupportWelcomeBanner />
+        <AuthGate>
+          <Navbar />
+          <main className="flex-1 pb-16 lg:pb-8">{children}</main>
+          <Footer />
+          <BottomNav />
+          <DailyGreetingMascot />
+          <SupportWelcomeBanner />
+        </AuthGate>
       </body>
     </html>
   );

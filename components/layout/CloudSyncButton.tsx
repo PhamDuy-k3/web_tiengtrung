@@ -6,40 +6,8 @@ import { useRouter } from "next/navigation";
 import { CloudOff, LogIn, LogOut, UserCheck, X } from "lucide-react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabaseClient";
 import { localRepository } from "@/services/localRepository";
-import { cancelPendingCloudPush } from "@/services/supabaseSync";
+import { cancelPendingCloudPush, translateSupabaseError } from "@/services/supabaseSync";
 import { useUserStore } from "@/store/useUserStore";
-
-function translateSupabaseError(raw: string): string {
-  const msg = raw.toLowerCase();
-  if (msg.includes("invalid login credentials")) {
-    return "Email hoặc mật khẩu không chính xác.";
-  }
-  if (msg.includes("email not confirmed")) {
-    return "Email chưa được xác nhận. Vui lòng kiểm tra hộp thư để xác nhận tài khoản.";
-  }
-  if (msg.includes("user already registered") || msg.includes("already been registered")) {
-    return "Email này đã được đăng ký. Vui lòng chuyển sang tab Đăng nhập.";
-  }
-  if (msg.includes("password should be at least")) {
-    return "Mật khẩu phải có ít nhất 6 ký tự.";
-  }
-  if (msg.includes("invalid email") || msg.includes("unable to validate email")) {
-    return "Địa chỉ email không hợp lệ.";
-  }
-  if (msg.includes("rate limit") || msg.includes("security purposes")) {
-    return "Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.";
-  }
-  if (msg.includes("failed to fetch") || msg.includes("network")) {
-    return "Không thể kết nối tới Supabase. Vui lòng kiểm tra kết nối mạng.";
-  }
-  if (msg.includes("permission denied")) {
-    return "Hệ thống lưu trữ chưa sẵn sàng. Vui lòng thử lại sau.";
-  }
-  if (msg.includes("signup") && msg.includes("disabled")) {
-    return "Tính năng đăng ký tài khoản đang bị tắt trên Supabase.";
-  }
-  return "Có lỗi xảy ra khi đăng nhập/đăng ký. Vui lòng kiểm tra lại thông tin và thử lại.";
-}
 
 export const CloudSyncButton: React.FC = () => {
   const [open, setOpen] = useState(false);

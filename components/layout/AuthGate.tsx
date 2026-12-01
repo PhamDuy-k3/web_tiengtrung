@@ -1,0 +1,227 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { LogIn, Sparkles, UserPlus } from "lucide-react";
+import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabaseClient";
+import { localRepository } from "@/services/localRepository";
+import { cancelPendingCloudPush, translateSupabaseError } from "@/services/supabaseSync";
+import { useUserStore } from "@/store/useUserStore";
+import { PandaMascot } from "@/components/mascot/PandaMascot";
+
+interface AuthGateProps {
+  children: React.ReactNode;
+}
+
+export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
+  const configured = isSupabaseConfigured();
+  const [checking, setChecking] = useState(configured);
+  const [authenticated, setAuthenticated] = useState(!configured);
+  const [isSignUp, setIsSignUp] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const loadProfile = useUserStore((s) => s.loadProfile);
+  const updateName = useUserStore((s) => s.updateName);
+
+  useEffect(() => {
+    if (!configured) return;
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      setChecking(false);
+      setAuthenticated(true);
+      return;
+    }
+
+    let mounted = true;
+
+    const clearStaleLocalIfLoggedOut = async () => {
+      if (typeof window !== "undefined" && localStorage.getItem("hanyu_last_user_id")) {
+        cancelPendingCloudPush();
+        localStorage.removeItem("hanyu_last_user_id");
+        localStorage.removeItem("hanyu_game_shooter_best");
+        localStorage.removeItem("hanyu_game_match_best");
+        localStorage.removeItem("hanyu_game_listen_best");
+        await localRepository.resetData(true);
+        await loadProfile();
+      }
+    };
+
+    void supabase.auth.getUser().then(async ({ data }) => {
+      if (!mounted) return;
+      if (data.user) {
+        setAuthenticated(true);
+      } else {
+        await clearStaleLocalIfLoggedOut();
+        setAuthenticated(false);
+      }
+      setChecking(false);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!mounted) return;
+      if (session?.user) {
+        setAuthenticated(true);
+        if (event === "SIGNED_IN") {
+          void (async () => {
+            await localRepository.syncWithCloud();
+            await loadProfile();
+            const currentName = useUserStore.getState().profile?.name;
+            const userEmail = session.user.email;
+            if (userEmail && (!currentName || currentName === "Học viên Hanyu")) {
+              await updateName(userEmail.split("@")[0]);
+            }
+          })();
+        }
+      } else {
+        setAuthenticated(false);
+      }
+      setChecking(false);
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, [configured, loadProfile, updateName]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+
+    setBusy(true);
+    setMessage(null);
+    try {
+      if (isSignUp) {
+        const { data, error } = await supabase.auth.signUp({ email, password });
+        if (error) throw error;
+        if (data.session) {
+          setAuthenticated(true);
+        } else {
+          setMessage("Đăng ký thành công! Vui lòng kiểm tra email để xác nhận tài khoản rồi đăng nhập.");
+        }
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        setAuthenticated(true);
+      }
+    } catch (err) {
+      const raw = err instanceof Error ? err.message : "";
+      setMessage(raw ? translateSupabaseError(raw) : "Đăng nhập hoặc đăng ký thất bại.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      {children}
+
+      {!checking && !authenticated && (
+        <div
+          className="fixed inset-0 z-[100] bg-ink/45 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Đăng nhập để tiếp tục"
+        >
+          <div className="w-full max-w-md bg-white rounded-3xl border border-parchment-300 shadow-2xl p-6 sm:p-8 space-y-6 my-auto">
+            <div className="text-center space-y-2">
+              <div className="flex justify-center">
+                <PandaMascot action="wave" className="w-24 h-20" />
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-celadon-50 border border-celadon-200 text-celadon-700 text-[11px] font-black uppercase tracking-wider">
+                <Sparkles size={12} />
+                <span>汉语 Practice · HSK 1–6</span>
+              </div>
+              <h1 className="text-2xl font-black text-ink">
+                {isSignUp ? "Tạo tài khoản học tập" : "Đăng nhập để bắt đầu học"}
+              </h1>
+              <p className="text-xs sm:text-sm text-ink-light">
+                Lưu tiến độ HSK, sổ lỗi SRS và tranh tài trên Bảng xếp hạng cùng mọi người.
+              </p>
+            </div>
+
+            <div className="flex rounded-2xl bg-parchment-100 p-1 border border-parchment-300 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsSignUp(false);
+                  setMessage(null);
+                }}
+                className={`flex-1 py-2.5 rounded-xl transition-all inline-flex items-center justify-center gap-1.5 ${
+                  !isSignUp ? "bg-white text-ink shadow-sm" : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                <LogIn size={14} />
+                <span>Đăng nhập</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsSignUp(true);
+                  setMessage(null);
+                }}
+                className={`flex-1 py-2.5 rounded-xl transition-all inline-flex items-center justify-center gap-1.5 ${
+                  isSignUp ? "bg-white text-ink shadow-sm" : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                <UserPlus size={14} />
+                <span>Đăng ký</span>
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <label htmlFor="gate-email" className="text-xs font-bold text-ink-light block">
+                  Email
+                </label>
+                <input
+                  id="gate-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="tenban@gmail.com"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-parchment-300 bg-parchment-50 text-sm text-ink focus:outline-none focus:border-celadon focus:bg-white transition-colors"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="gate-password" className="text-xs font-bold text-ink-light block">
+                  Mật khẩu
+                </label>
+                <input
+                  id="gate-password"
+                  type="password"
+                  required
+                  minLength={6}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Ít nhất 6 ký tự"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-parchment-300 bg-parchment-50 text-sm text-ink focus:outline-none focus:border-celadon focus:bg-white transition-colors"
+                />
+              </div>
+
+              {message && (
+                <div className="text-xs text-celadon-dark bg-celadon-50 border border-celadon-200 rounded-xl px-3.5 py-2.5">
+                  {message}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={busy}
+                className="w-full py-3 rounded-xl bg-celadon hover:bg-celadon-600 text-white font-black text-sm shadow-soft transition-colors disabled:opacity-50"
+              >
+                {busy ? "Đang xử lý..." : isSignUp ? "Đăng ký & Bắt đầu học" : "Đăng nhập"}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
