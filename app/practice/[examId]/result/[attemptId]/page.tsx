@@ -15,10 +15,13 @@ import {
   Award,
   Target,
   AlertTriangle,
+  Bookmark,
+  BookmarkCheck,
 } from "lucide-react";
 import { repository } from "@/services";
 import { AnswerValue, ExamAttempt } from "@/types";
 import { formatTime, formatDate } from "@/lib/utils";
+import { getBookmarkedIds, toggleBookmarkId } from "@/lib/bookmarks";
 import { triggerConfetti } from "@/components/ui/Confetti";
 import { AudioButton, AnswerDiffViewer } from "@/features/quiz";
 import { buildWrongAnswerFeedback } from "@/lib/grading";
@@ -32,6 +35,12 @@ export default function ExamResultPage() {
 
   const [attempt, setAttempt] = useState<ExamAttempt | null>(null);
   const [loading, setLoading] = useState(true);
+  const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(() => new Set(getBookmarkedIds()));
+
+  const handleToggleBookmark = (questionId: string) => {
+    const next = toggleBookmarkId(questionId);
+    setBookmarkedIds(new Set(next));
+  };
 
   useEffect(() => {
     async function load() {
@@ -319,6 +328,28 @@ export default function ExamResultPage() {
                         {formatTime(attempt.questionDurations[q.id])}{slowQuestionIds.has(q.id) ? " · câu làm chậm" : ""}
                       </span>
                     )}
+                    <button
+                      type="button"
+                      onClick={() => handleToggleBookmark(q.id)}
+                      title={bookmarkedIds.has(q.id) ? "Bỏ ghim câu này" : "Ghim câu hỏi này"}
+                      className={`px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition-colors ${
+                        bookmarkedIds.has(q.id)
+                          ? "bg-gilt text-white border-gilt shadow-soft"
+                          : "bg-parchment-100 hover:bg-parchment-200 text-ink-light border-parchment-300"
+                      }`}
+                    >
+                      {bookmarkedIds.has(q.id) ? (
+                        <>
+                          <BookmarkCheck size={14} />
+                          <span>Đã ghim</span>
+                        </>
+                      ) : (
+                        <>
+                          <Bookmark size={14} />
+                          <span>Ghim câu</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
 

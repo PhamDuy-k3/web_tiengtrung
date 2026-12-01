@@ -14,6 +14,7 @@ import { HanziWriteQuestion } from "./HanziWriteQuestion";
 import Link from "next/link";
 import type { QuestionReport } from "@/types";
 import { AudioButton } from "./AudioButton";
+import { getBookmarkedIds, toggleBookmarkId } from "@/lib/bookmarks";
 import { getLevelDifficultyConfig } from "@/lib/difficulty";
 import { Eye, EyeOff, Bookmark, BookmarkCheck, Command } from "lucide-react";
 import { CustomSelect } from "@/components/ui/CustomSelect";
@@ -59,6 +60,7 @@ export const QuizRenderer: React.FC<QuizRendererProps> = ({
   const [reportReason, setReportReason] = useState("Sai đáp án");
   const [reportDetails, setReportDetails] = useState("");
   const [reportState, setReportState] = useState("");
+  const [localBookmarked, setLocalBookmarked] = useState(false);
 
   useEffect(() => {
     setShowPinyinHint(diffConfig.showPinyinByDefault);
@@ -66,7 +68,18 @@ export const QuizRenderer: React.FC<QuizRendererProps> = ({
     setReportReason("Sai đáp án");
     setReportDetails("");
     setReportState("");
+    setLocalBookmarked(getBookmarkedIds().includes(question.id));
   }, [question.id, diffConfig.showPinyinByDefault]);
+
+  const effectiveBookmarked = onToggleBookmark ? isBookmarked : localBookmarked;
+  const handleBookmarkClick = () => {
+    if (onToggleBookmark) {
+      onToggleBookmark();
+    } else {
+      const next = toggleBookmarkId(question.id);
+      setLocalBookmarked(next.includes(question.id));
+    }
+  };
 
   const badgeClass = getLevelBadgeClass(question.hskLevel);
   const levelLabel = getLevelLabel(question.hskLevel);
@@ -102,30 +115,28 @@ export const QuizRenderer: React.FC<QuizRendererProps> = ({
           )}
 
           {/* Bookmark Button */}
-          {onToggleBookmark && (
-            <button
-              type="button"
-              onClick={onToggleBookmark}
-              title={isBookmarked ? "Đã ghim để ôn lại" : "Ghim câu hỏi này"}
-              className={`p-2 rounded-2xl border transition-all duration-150 flex items-center gap-1.5 text-xs font-bold ${
-                isBookmarked
-                  ? "bg-gilt text-white border-gilt shadow-soft"
-                  : "bg-parchment-100 hover:bg-parchment-200 text-ink-muted border-parchment-300"
-              }`}
-            >
-              {isBookmarked ? (
-                <>
-                  <BookmarkCheck size={16} />
-                  <span className="hidden sm:inline">Đã ghim</span>
-                </>
-              ) : (
-                <>
-                  <Bookmark size={16} />
-                  <span className="hidden sm:inline">Ghim câu</span>
-                </>
-              )}
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={handleBookmarkClick}
+            title={effectiveBookmarked ? "Đã ghim để ôn lại" : "Ghim câu hỏi này"}
+            className={`p-2 rounded-2xl border transition-all duration-150 flex items-center gap-1.5 text-xs font-bold ${
+              effectiveBookmarked
+                ? "bg-gilt text-white border-gilt shadow-soft"
+                : "bg-parchment-100 hover:bg-parchment-200 text-ink-muted border-parchment-300"
+            }`}
+          >
+            {effectiveBookmarked ? (
+              <>
+                <BookmarkCheck size={16} />
+                <span className="hidden sm:inline">Đã ghim</span>
+              </>
+            ) : (
+              <>
+                <Bookmark size={16} />
+                <span className="hidden sm:inline">Ghim câu</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 

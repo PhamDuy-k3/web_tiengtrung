@@ -13,12 +13,14 @@ import {
   HelpCircle,
   Sparkles,
   Bookmark,
+  BookmarkCheck,
   Star,
 } from "lucide-react";
 import { repository } from "@/services";
 import { MistakeEntry, LevelId, Question } from "@/types";
 import { AudioButton, AnswerDiffViewer } from "@/features/quiz";
 import { CustomSelect } from "@/components/ui/CustomSelect";
+import { getBookmarkedIds, toggleBookmarkId } from "@/lib/bookmarks";
 
 interface BookmarkedItem {
   question: Question;
@@ -90,16 +92,27 @@ export default function MistakesPage() {
     await loadData();
   };
 
-  const handleRemoveBookmark = (questionId: string) => {
-    try {
-      const raw = localStorage.getItem("hanyu:bookmarks");
-      let list: string[] = raw ? JSON.parse(raw) : [];
-      list = list.filter((id) => id !== questionId);
-      localStorage.setItem("hanyu:bookmarks", JSON.stringify(list));
-      setBookmarkedItems((prev) => prev.filter((item) => item.question.id !== questionId));
-    } catch (e) {
-      console.error(e);
+  const bookmarkedIdSet = useMemo(
+    () => new Set(bookmarkedItems.map((item) => item.question.id)),
+    [bookmarkedItems]
+  );
+
+  const handleToggleBookmark = (question: Question, examTitle?: string) => {
+    const next = toggleBookmarkId(question.id);
+    if (next.includes(question.id)) {
+      setBookmarkedItems((prev) =>
+        prev.some((item) => item.question.id === question.id)
+          ? prev
+          : [{ question, examTitle }, ...prev]
+      );
+    } else {
+      setBookmarkedItems((prev) => prev.filter((item) => item.question.id !== question.id));
     }
+  };
+
+  const handleRemoveBookmark = (questionId: string) => {
+    toggleBookmarkId(questionId);
+    setBookmarkedItems((prev) => prev.filter((item) => item.question.id !== questionId));
   };
 
   // Helper to extract level from mistake entry
@@ -442,14 +455,38 @@ export default function MistakesPage() {
                     )}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => handleReset(item.questionId)}
-                    title="Xóa câu này khỏi sổ sai"
-                    className="p-1.5 rounded-xl text-ink-muted hover:text-vermillion hover:bg-vermillion-light transition-colors"
-                  >
-                    <Trash2 size={16} />
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleBookmark(q, item.examTitle)}
+                      title={bookmarkedIdSet.has(item.questionId) ? "Bỏ ghim câu này" : "Ghim câu hỏi này"}
+                      className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition-colors ${
+                        bookmarkedIdSet.has(item.questionId)
+                          ? "bg-gilt text-white border-gilt shadow-soft"
+                          : "bg-parchment-100 hover:bg-parchment-200 text-ink-light border-parchment-300"
+                      }`}
+                    >
+                      {bookmarkedIdSet.has(item.questionId) ? (
+                        <>
+                          <BookmarkCheck size={14} />
+                          <span>Đã ghim</span>
+                        </>
+                      ) : (
+                        <>
+                          <Bookmark size={14} />
+                          <span>Ghim câu</span>
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleReset(item.questionId)}
+                      title="Xóa câu này khỏi sổ sai"
+                      className="p-1.5 rounded-xl text-ink-muted hover:text-vermillion hover:bg-vermillion-light transition-colors"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
                 </div>
 
                 {/* Question Prompt */}
